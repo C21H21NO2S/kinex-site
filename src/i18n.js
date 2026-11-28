@@ -90,7 +90,7 @@ export const DICT = {
     'final.body': '安装包即将发布。现在加入内测，率先体验 KineX。',
     'final.cta': '加入内测', 'final.film': '观看宣传片',
 
-    'foot.product': '产品', 'foot.more': '更多', 'foot.film': '宣传片', 'foot.privacy': '隐私政策', 'foot.terms': '用户协议', 'foot.download': '下载', 'foot.top': '回到顶部',
+    'foot.product': '产品', 'foot.more': '更多', 'foot.film': '宣传片', 'foot.privacy': '隐私政策', 'foot.terms': '用户协议', 'foot.download': '下载', 'foot.developers': '插件与接口', 'foot.top': '回到顶部',
     'foot.rights': '© 2026 KineX 跃知', 'foot.made': '献给认真读书的人',
 
     'modal.beta': '内测申请即将开放，敬请期待。',
@@ -188,7 +188,7 @@ export const DICT = {
     'final.body': 'Installers are on the way. Join the beta to be among the first on KineX.',
     'final.cta': 'Join the beta', 'final.film': 'Watch the film',
 
-    'foot.product': 'Product', 'foot.more': 'More', 'foot.film': 'Film', 'foot.privacy': 'Privacy Policy', 'foot.terms': 'User Agreement', 'foot.download': 'Download', 'foot.top': 'Back to top',
+    'foot.product': 'Product', 'foot.more': 'More', 'foot.film': 'Film', 'foot.privacy': 'Privacy Policy', 'foot.terms': 'User Agreement', 'foot.download': 'Download', 'foot.developers': 'Plugins & API', 'foot.top': 'Back to top',
     'foot.rights': '© 2026 KineX', 'foot.made': 'Made for people who read seriously',
 
     'modal.beta': 'Beta sign-ups open soon.',

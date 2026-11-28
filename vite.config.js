@@ -63,8 +63,25 @@ export default defineConfig({
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 900,
     rollupOptions: {
-      // A644: the terms and privacy pages beside the home page (kinexnote.com/terms/, /privacy/); A660: 动态 and 下载; 手册 (guide/, built from Markdown by npm run guide)
-      input: { main: 'index.html', terms: 'terms/index.html', privacy: 'privacy/index.html', updates: 'updates/index.html', download: 'download/index.html', guide: 'guide/index.html' },
+      // A644: terms & privacy; A660: updates & download; Multi-page guide (guide/*) & developer docs (developers/*)
+      input: {
+        main: 'index.html',
+        terms: 'terms/index.html',
+        privacy: 'privacy/index.html',
+        updates: 'updates/index.html',
+        download: 'download/index.html',
+        guide: 'guide/index.html',
+        guideReading: 'guide/reading/index.html',
+        guideWhiteboard: 'guide/whiteboard/index.html',
+        guideRecall: 'guide/recall/index.html',
+        guideAi: 'guide/ai/index.html',
+        guideMedia: 'guide/media/index.html',
+        guideSync: 'guide/sync/index.html',
+        guideSettings: 'guide/settings/index.html',
+        developers: 'developers/index.html',
+        developersPluginApi: 'developers/plugin-api/index.html',
+        developersMcp: 'developers/mcp/index.html',
+      },
       output: { manualChunks: id => (id.includes('node_modules/three') ? 'three' : undefined) },
     },
   },

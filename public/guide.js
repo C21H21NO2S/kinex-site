@@ -1,12 +1,45 @@
-// 使用手册 (guide/): the forgetting curve in each language's copy, and links that keep their place across the language
-// switch. legal.js (loaded first) does the switches and the contents. A classic script for the same reason as legal.js.
+// 使用手册 & 开发者文档 (guide/, developers/): live FSRS curve, cross-language anchor tracking,
+// legacy single-page hash redirects, sidebar chapter filter, and click-to-zoom screenshot lightbox.
 (function () {
   const root = document.documentElement;
   const isEn = () => root.dataset.lang === 'en';
 
-  // ---------------------------------------------------------------- forgetting curve: the home page's model
-  // (src/sections/recall.js). Retention R(t) = (1 + 19/81 · t/S)^-0.5 falls to 90% after S days, when FSRS schedules
-  // the review. X: days on a square-root scale; Y: retention 40–100%. Four reviews: Hard, Good, Good, Easy.
+  // ---------------------------------------------------------------- legacy /guide/#anchor redirect
+  // Old bookmarks like kinexnote.com/guide/#sync or #en-flashcards redirect cleanly to the new subpages.
+  const LEGACY_MAP = {
+    'materials': 'reading/#materials',
+    'reading': 'reading/#reading',
+    'whiteboard': 'whiteboard/#whiteboard',
+    'flashcards': 'recall/#flashcards',
+    'incremental-reading': 'recall/#incremental-reading',
+    'incremental-writing': 'recall/#incremental-writing',
+    'media': 'media/#media',
+    'read-aloud': 'media/#read-aloud',
+    'recording': 'media/#recording',
+    'search': 'media/#search',
+    'learning': 'media/#learning',
+    'sync': 'sync/#sync',
+    'self-hosted-sync': 'sync/#self-hosted-sync',
+    'backup': 'sync/#backup',
+    'account': 'settings/#account',
+    'feedback': 'settings/#feedback',
+    'updates': 'settings/#updates',
+    'settings': 'settings/#settings',
+    'faq': 'settings/#faq',
+  };
+  if (/\/guide\/?(?:index\.html)?$/.test(location.pathname) && location.hash) {
+    const raw = decodeURIComponent(location.hash.slice(1));
+    const bare = raw.replace(/^en-/, '');
+    const dest = LEGACY_MAP[bare];
+    if (dest) {
+      const [sub, hash] = dest.split('#');
+      const finalHash = raw.startsWith('en-') ? `en-${hash}` : hash;
+      location.replace(`${sub}${location.search}#${finalHash}`);
+      return;
+    }
+  }
+
+  // ---------------------------------------------------------------- forgetting curve (recall/ page)
   const R = (t, S) => Math.pow(1 + 19 / 81 * t / S, -.5);
   const GROW = { 1: .45, 2: 1.4, 3: 2.6, 4: 3.8 };
   const S0 = 3.2, DMAX = 180, YMIN = .4, GRADES = [2, 3, 3, 4];
@@ -55,14 +88,12 @@
       <text class="ct" x="${L + pw}" y="${base - 8}" text-anchor="end">${T_.time}</text>`;
     if (!fig.querySelector('.lgd')) fig.insertAdjacentHTML('beforeend', `<figcaption class="lgd"><span class="lg on"><i></i>${T_.on}</span><span class="lg off"><i></i>${T_.off}</span><span class="lg-note">${T_.note}</span></figcaption>`);
   }
-  // only the copy on screen has a size; the other is drawn when the language switches to it
   const drawShown = () => document.querySelectorAll('.curve').forEach(fig => { if (fig.offsetParent) draw(fig); });
   drawShown();
   let w = innerWidth;
   addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 2) { w = innerWidth; drawShown(); } });
 
-  // ---------------------------------------------------------------- the same place in the other language
-  // Chinese ids are plain (#sync), English ones carry "en-" (#en-sync). On a switch, the chapter in view comes along.
+  // ---------------------------------------------------------------- cross-language section tracking
   const idFor = id => (isEn() ? (id.startsWith('en-') ? id : 'en-' + id) : id.replace(/^en-/, ''));
   function follow() {
     if (location.hash) {
@@ -72,7 +103,6 @@
     }
   }
   if (location.hash) requestAnimationFrame(follow);
-  // capture phase: runs before legal.js switches the language, while the current copy is still laid out
   document.addEventListener('click', e => {
     const pick = e.target.closest('[data-set-lang]');
     if (!pick || (pick.dataset.setLang === 'en') === isEn()) return;
@@ -85,4 +115,115 @@
       else if (location.hash) follow();
     });
   }, true);
+
+  // ---------------------------------------------------------------- sidebar chapter filter
+  document.addEventListener('input', e => {
+    const input = e.target.closest('.gd-filter');
+    if (!input) return;
+    const q = input.value.trim().toLowerCase();
+    const doc = input.closest('.gd-doc');
+    doc?.querySelectorAll('[data-nav-item]').forEach(li => {
+      li.hidden = q ? !li.textContent.toLowerCase().includes(q) : false;
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && e.target.matches?.('.gd-filter') && e.target.value) {
+      e.target.value = '';
+      e.target.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+
+  // ---------------------------------------------------------------- screenshot lightbox
+  const lb = document.createElement('div');
+  lb.className = 'gd-lightbox';
+  lb.hidden = true;
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML = '<button class="gd-lightbox-close" type="button" aria-label="Close">×</button><div style="display:grid;place-items:center"><img alt=""><p class="gd-lightbox-cap"></p></div>';
+  document.body.append(lb);
+  const lbImg = lb.querySelector('img');
+  const lbCap = lb.querySelector('.gd-lightbox-cap');
+  const closeLb = () => { lb.hidden = true; lbImg.removeAttribute('src'); };
+
+  document.addEventListener('click', e => {
+    if (!lb.hidden) {
+      if (e.target === lb || e.target.closest('.gd-lightbox-close')) { closeLb(); }
+      return;
+    }
+    const img = e.target.closest('.lg-doc img');
+    if (!img) return;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    const nextCap = img.closest('p')?.nextElementSibling;
+    lbCap.textContent = nextCap?.classList.contains('gd-cap') ? nextCap.textContent : (img.alt || '');
+    lbCap.hidden = !lbCap.textContent;
+    lb.hidden = false;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !lb.hidden) closeLb();
+  });
+
+  // ---- code block top-right copy buttons (Material Symbols SVGs) ----
+  const isZh = /^zh/i.test(document.documentElement.lang || '');
+  const labelCopy = isZh ? '复制' : 'Copy';
+  const labelCopied = isZh ? '已复制' : 'Copied';
+  const iconCopy = '<svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg>';
+  const iconCheck = '<svg width="16" height="16" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>';
+
+  async function writeClipboard(text) {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {}
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.append(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
+  document.querySelectorAll('.lg-doc pre').forEach(pre => {
+    if (pre.parentElement?.classList.contains('gd-pre-wrap')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'gd-pre-wrap';
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.append(pre);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gd-copy';
+    btn.title = labelCopy;
+    btn.setAttribute('aria-label', labelCopy);
+    btn.innerHTML = iconCopy;
+
+    let resetTimer = 0;
+    btn.addEventListener('click', async () => {
+      const codeEl = pre.querySelector('code');
+      const text = (codeEl ? codeEl.textContent : pre.textContent) || '';
+      const ok = await writeClipboard(text);
+      if (!ok) return;
+      clearTimeout(resetTimer);
+      btn.classList.add('is-copied');
+      btn.title = labelCopied;
+      btn.setAttribute('aria-label', labelCopied);
+      btn.innerHTML = iconCheck;
+      resetTimer = setTimeout(() => {
+        btn.classList.remove('is-copied');
+        btn.title = labelCopy;
+        btn.setAttribute('aria-label', labelCopy);
+        btn.innerHTML = iconCopy;
+      }, 1800);
+    });
+    wrap.append(btn);
+  });
 })();
