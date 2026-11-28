@@ -101,7 +101,7 @@ flowchart TB
   <a class="gd-card" href="sync/">
     <small>CHAPTER · 07</small>
     <strong>工作空间、同步与备份恢复</strong>
-    <span>桌面本地文件夹与 JSON/AI-Study 镜像、E2EE 云同步/S3/WebDAV、零配置局域网互传、自建 Docker 与数据历史。</span>
+    <span>桌面本地文件夹与 JSON/AI-Study 镜像、E2EE 云同步/S3/WebDAV、零配置局域网互传与数据历史。</span>
   </a>
   <a class="gd-card" href="settings/">
     <small>CHAPTER · 08</small>

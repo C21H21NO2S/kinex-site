@@ -1,6 +1,6 @@
 # 工作空间、同步与备份恢复
 
-本地桌面工作空间文件夹、双向 JSON / AI-Study 镜像、全平台端到端加密云同步、WebDAV、自建 Docker 服务，以及增量分层的数据历史。
+本地桌面工作空间文件夹、双向 JSON / AI-Study 镜像、全平台端到端加密云同步、WebDAV、零配置局域网直连，以及增量分层的数据历史。
 
 <a id="workspace-sync"></a>
 ## 1. 本地工作空间文件夹与可读 JSON / AI-Study 镜像
@@ -35,13 +35,9 @@
 *在 **更多 → 资料库同步** 打开同步中心：可直观看到本机与云端状态对比、单主题校验以及手动拉取/推送。*
 
 <a id="self-hosted-sync"></a>
-## 3. 自建 Docker 同步服务（`kinex-sync`）
+## 3. 自建 Docker 同步服务（暂不开放）
 
-如果你想把全部学习数据托管在自己的 VPS 或 NAS 上，KineX 开源提供单容器自建服务端 [`kinex-sync`](https://github.com/Goffin22/kinex-sync)（基于 PocketBase v0.40.5 构建，支持标准认证、实时 SSE 与多端端到端密文同步）：
-
-1. 在 Linux / NAS 上运行 Docker 启动 `kinex-sync` 并映射数据卷与 HTTPS 反向代理；
-2. 回到 **设置 → 同步** 将同步服务类型切换为 **KineX 云 / 自建服务**，填入你的服务器地址（如 `https://sync.example.com`）；
-3. 各端登录并输入同一份 **端到端加密口令** 后，即可完全脱离第三方云服务器完成全量同步。
+自建 Docker 同步服务端（`kinex-sync`）目前**暂不对外开放**。如需将学习数据存放在个人网盘、NAS 或对象存储上，建议直接使用上方的 **S3 兼容对象存储**、**WebDAV** 或 **零配置局域网直连（LAN Sync）** 完成多端同步。
 
 <a id="backup"></a>
 ## 4. 数据历史（分层增量快照）与整库压缩备份

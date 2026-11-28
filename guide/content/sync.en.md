@@ -1,6 +1,6 @@
 # Workspace, Sync & Backup Recovery
 
-Mount desktop workspace folders with readable JSON mirrors, configure zero-knowledge E2EE cloud sync or WebDAV, self-host with Docker, and restore confidently from incremental Data History.
+Mount desktop workspace folders with readable JSON mirrors, configure zero-knowledge E2EE cloud sync, S3/WebDAV, or zero-config LAN sync, and restore confidently from incremental Data History.
 
 <a id="workspace-sync"></a>
 ## 1. Desktop Workspace Folders & Readable JSON Mirrors
@@ -35,13 +35,9 @@ On Windows and macOS, KineX can mirror your study repository to any chosen local
 *Open **Library Sync** from the header tray to verify sync status per theme or force a manual check.*
 
 <a id="self-hosted-sync"></a>
-## 3. Self-Hosted Sync Server (`kinex-sync`)
+## 3. Self-Hosted Docker Sync Server (Not Yet Available)
 
-Run your own private backend using the open-source [`kinex-sync`](https://github.com/Goffin22/kinex-sync) Docker image (built on PocketBase v0.40.5):
-
-1. Start the `kinex-sync` container with a persistent volume behind your HTTPS reverse proxy;
-2. Select **KineX / Self-Hosted Server** under **Settings → Sync** and enter your server URL (e.g. `https://sync.example.com`);
-3. Sign in on each device using the same **end-to-end encryption passphrase** so the server stores only ciphertext.
+The self-hosted Docker sync server (`kinex-sync`) is **currently not available**. To keep your data under your own storage or local network, use **S3-Compatible Storage**, **WebDAV**, or **Zero-Config LAN Sync** described above.
 
 <a id="backup"></a>
 ## 4. Incremental Data History & Archive Backups

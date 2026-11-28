@@ -81,7 +81,7 @@ Open **Settings (`Ctrl+,`)** to configure **General, Reading, Read-Aloud, Appear
 ## 7. Frequently Asked Questions (FAQ)
 
 - **Can I use core reading, whiteboards, flashcards, LAN transfer, BYOK, and local MCP without signing in?**
-  Yes. Local libraries, WebDAV, LAN sync, self-hosted `kinex-sync`, BYOK keys, and loopback MCP operate fully locally without mandatory cloud sign-in.
+  Yes. Local libraries, WebDAV, LAN sync, BYOK keys, and loopback MCP operate fully locally without mandatory cloud sign-in.
 - **Can an external MCP client leak my unrevealed quiz answers or API keys?**
   No. Unrevealed quiz keys live inside encrypted `.kxa` vaults and API credentials live inside the OS Keychain—neither is exposed over MCP.
 - **How do I migrate an entire library to a new laptop or tablet?**

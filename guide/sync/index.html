@@ -3,12 +3,12 @@
      `npm run guide`. -->
 <html lang="zh-CN" class="legal guide" data-lang="zh" data-theme="dark"
   data-title-zh="工作空间、同步与备份恢复 — KineX 使用手册" data-title-en="Workspace, Sync & Backup — KineX Guide"
-  data-desc-zh="本地工作空间文件夹与 JSON/AI-Study 镜像、KineX 实时同步/S3/WebDAV、零配置局域网直连、自建 Docker 服务、压缩包备份与数据历史。" data-desc-en="Desktop workspace folders & JSON mirrors, KineX Sync/S3/WebDAV, zero-config LAN sync, self-hosting, archive backups, and Data History.">
+  data-desc-zh="本地工作空间文件夹与 JSON/AI-Study 镜像、KineX 实时同步/S3/WebDAV、零配置局域网直连、压缩包备份与数据历史。" data-desc-en="Desktop workspace folders & JSON mirrors, KineX Sync/S3/WebDAV, zero-config LAN sync, archive backups, and Data History.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>工作空间、同步与备份恢复 — KineX 使用手册</title>
-<meta name="description" content="本地工作空间文件夹与 JSON/AI-Study 镜像、KineX 实时同步/S3/WebDAV、零配置局域网直连、自建 Docker 服务、压缩包备份与数据历史。">
+<meta name="description" content="本地工作空间文件夹与 JSON/AI-Study 镜像、KineX 实时同步/S3/WebDAV、零配置局域网直连、压缩包备份与数据历史。">
 <meta name="theme-color" content="#262626" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#EFEFEF" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://kinexnote.com/guide/sync/">
@@ -78,7 +78,7 @@
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · 使用手册 · 07</span></p>
     <h1>工作空间、同步与备份恢复</h1>
-    <p class="lg-lead gd-tag">本地桌面工作空间文件夹、双向 JSON / AI-Study 镜像、全平台端到端加密云同步、WebDAV、自建 Docker 服务，以及增量分层的数据历史。</p>
+    <p class="lg-lead gd-tag">本地桌面工作空间文件夹、双向 JSON / AI-Study 镜像、全平台端到端加密云同步、WebDAV、零配置局域网直连，以及增量分层的数据历史。</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -100,7 +100,7 @@
     <ol>
         <li><a href="#workspace-sync"><i>01</i><span>本地工作空间文件夹与可读 JSON / AI-Study 镜像</span></a></li>
         <li><a href="#sync"><i>02</i><span>端到端加密云同步、WebDAV 与零配置局域网互传</span></a></li>
-        <li><a href="#self-hosted-sync"><i>03</i><span>自建 Docker 同步服务（<code>kinex-sync</code>）</span></a></li>
+        <li><a href="#self-hosted-sync"><i>03</i><span>自建 Docker 同步服务（暂不开放）</span></a></li>
         <li><a href="#backup"><i>04</i><span>数据历史（分层增量快照）与整库压缩备份</span></a></li>
     </ol>
   </nav>
@@ -151,13 +151,8 @@
     </section>
 
     <section id="self-hosted-sync">
-      <h2><span class="no">03</span><span class="h2-txt">自建 Docker 同步服务（<code>kinex-sync</code>）</span></h2>
-<p>如果你想把全部学习数据托管在自己的 VPS 或 NAS 上，KineX 开源提供单容器自建服务端 <a href="https://github.com/Goffin22/kinex-sync" rel="noopener"><code>kinex-sync</code></a>（基于 PocketBase v0.40.5 构建，支持标准认证、实时 SSE 与多端端到端密文同步）：</p>
-<ol>
-<li>在 Linux / NAS 上运行 Docker 启动 <code>kinex-sync</code> 并映射数据卷与 HTTPS 反向代理；</li>
-<li>回到 <strong>设置 → 同步</strong> 将同步服务类型切换为 <strong>KineX 云 / 自建服务</strong>，填入你的服务器地址（如 <code>https://sync.example.com</code>）；</li>
-<li>各端登录并输入同一份 <strong>端到端加密口令</strong> 后，即可完全脱离第三方云服务器完成全量同步。</li>
-</ol>
+      <h2><span class="no">03</span><span class="h2-txt">自建 Docker 同步服务（暂不开放）</span></h2>
+<p>自建 Docker 同步服务端（<code>kinex-sync</code>）目前<strong>暂不对外开放</strong>。如需将学习数据存放在个人网盘、NAS 或对象存储上，建议直接使用上方的 <strong>S3 兼容对象存储</strong>、<strong>WebDAV</strong> 或 <strong>零配置局域网直连（LAN Sync）</strong> 完成多端同步。</p>
     </section>
 
     <section id="backup">
@@ -202,7 +197,7 @@
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · User Guide · 07</span></p>
     <h1>Workspace, Sync &amp; Backup Recovery</h1>
-    <p class="lg-lead gd-tag">Mount desktop workspace folders with readable JSON mirrors, configure zero-knowledge E2EE cloud sync or WebDAV, self-host with Docker, and restore confidently from incremental Data History.</p>
+    <p class="lg-lead gd-tag">Mount desktop workspace folders with readable JSON mirrors, configure zero-knowledge E2EE cloud sync, S3/WebDAV, or zero-config LAN sync, and restore confidently from incremental Data History.</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -224,7 +219,7 @@
     <ol>
         <li><a href="#en-workspace-sync"><i>01</i><span>Desktop Workspace Folders &amp; Readable JSON Mirrors</span></a></li>
         <li><a href="#en-sync"><i>02</i><span>E2EE Cloud Sync, S3/WebDAV &amp; Zero-Config LAN Sync</span></a></li>
-        <li><a href="#en-self-hosted-sync"><i>03</i><span>Self-Hosted Sync Server (<code>kinex-sync</code>)</span></a></li>
+        <li><a href="#en-self-hosted-sync"><i>03</i><span>Self-Hosted Docker Sync Server (Not Yet Available)</span></a></li>
         <li><a href="#en-backup"><i>04</i><span>Incremental Data History &amp; Archive Backups</span></a></li>
     </ol>
   </nav>
@@ -275,13 +270,8 @@
     </section>
 
     <section id="en-self-hosted-sync">
-      <h2><span class="no">03</span><span class="h2-txt">Self-Hosted Sync Server (<code>kinex-sync</code>)</span></h2>
-<p>Run your own private backend using the open-source <a href="https://github.com/Goffin22/kinex-sync" rel="noopener"><code>kinex-sync</code></a> Docker image (built on PocketBase v0.40.5):</p>
-<ol>
-<li>Start the <code>kinex-sync</code> container with a persistent volume behind your HTTPS reverse proxy;</li>
-<li>Select <strong>KineX / Self-Hosted Server</strong> under <strong>Settings → Sync</strong> and enter your server URL (e.g. <code>https://sync.example.com</code>);</li>
-<li>Sign in on each device using the same <strong>end-to-end encryption passphrase</strong> so the server stores only ciphertext.</li>
-</ol>
+      <h2><span class="no">03</span><span class="h2-txt">Self-Hosted Docker Sync Server (Not Yet Available)</span></h2>
+<p>The self-hosted Docker sync server (<code>kinex-sync</code>) is <strong>currently not available</strong>. To keep your data under your own storage or local network, use <strong>S3-Compatible Storage</strong>, <strong>WebDAV</strong>, or <strong>Zero-Config LAN Sync</strong> described above.</p>
     </section>
 
     <section id="en-backup">

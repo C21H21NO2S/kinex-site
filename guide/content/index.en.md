@@ -101,7 +101,7 @@ flowchart TB
   <a class="gd-card" href="sync/">
     <small>CHAPTER · 07</small>
     <strong>Workspace, Sync & Backup</strong>
-    <span>Desktop workspace folders & JSON mirrors, KineX E2EE Cloud/S3/WebDAV, zero-config LAN transfer, Docker self-hosting & Data History.</span>
+    <span>Desktop workspace folders & JSON mirrors, KineX E2EE Cloud/S3/WebDAV, zero-config LAN transfer & Data History.</span>
   </a>
   <a class="gd-card" href="settings/">
     <small>CHAPTER · 08</small>

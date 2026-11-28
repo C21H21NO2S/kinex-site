@@ -110,8 +110,8 @@ const GUIDE_PAGES = [
     navEn: 'Workspace, Sync & Backup',
     titleZh: '工作空间、同步与备份恢复 — KineX 使用手册',
     titleEn: 'Workspace, Sync & Backup — KineX Guide',
-    descZh: '本地工作空间文件夹与 JSON/AI-Study 镜像、KineX 实时同步/S3/WebDAV、零配置局域网直连、自建 Docker 服务、压缩包备份与数据历史。',
-    descEn: 'Desktop workspace folders & JSON mirrors, KineX Sync/S3/WebDAV, zero-config LAN sync, self-hosting, archive backups, and Data History.',
+    descZh: '本地工作空间文件夹与 JSON/AI-Study 镜像、KineX 实时同步/S3/WebDAV、零配置局域网直连、压缩包备份与数据历史。',
+    descEn: 'Desktop workspace folders & JSON mirrors, KineX Sync/S3/WebDAV, zero-config LAN sync, archive backups, and Data History.',
   },
   {
     slug: 'settings',
