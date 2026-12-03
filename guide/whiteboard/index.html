@@ -3,12 +3,12 @@
      `npm run guide`. -->
 <html lang="zh-CN" class="legal guide" data-lang="zh" data-theme="dark"
   data-title-zh="白板与手写笔迹 — KineX 使用手册" data-title-en="Whiteboard & Ink — KineX Guide"
-  data-desc-zh="无限白板、卡片折叠与尺寸设置、编组外观、结构树拖放、快速手绘双向连接、智能对齐与等距辅助线、7 种真实笔刷与导出。" data-desc-en="Infinite board, card body folding & sizing, groups, structure trees, quick hand-drawn links, smart alignment guides, 7 brushes, and exports.">
+  data-desc-zh="无限多白板、结构树 Alt/触屏拖放重组、卡片折叠与 Markdown 编辑器、画纸与 6 类 9 笔型、4 种双向连接、智能辅助线与 7 格式导出。" data-desc-en="Infinite multi-board canvas, Alt/touch structure tree drag, card folding & Markdown editor, paper cards & 6 brush families (9 pens), 4 link types, smart guides, and 7 export formats.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>白板与手写笔迹 — KineX 使用手册</title>
-<meta name="description" content="无限白板、卡片折叠与尺寸设置、编组外观、结构树拖放、快速手绘双向连接、智能对齐与等距辅助线、7 种真实笔刷与导出。">
+<meta name="description" content="无限多白板、结构树 Alt/触屏拖放重组、卡片折叠与 Markdown 编辑器、画纸与 6 类 9 笔型、4 种双向连接、智能辅助线与 7 格式导出。">
 <meta name="theme-color" content="#262626" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#EFEFEF" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://kinexnote.com/guide/whiteboard/">
@@ -78,7 +78,7 @@
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · 使用手册 · 03</span></p>
     <h1>白板与手写笔迹</h1>
-    <p class="lg-lead gd-tag">无限缩放的多白板画布、卡片正文折叠与尺寸记忆、分组外观定制、结构树梳理、快速双向连接、智能辅助线与 7 种压感笔刷。</p>
+    <p class="lg-lead gd-tag">无限缩放的多白板画布、<strong><code>Alt</code>/触屏结构树拖拽重组</strong>、画纸与 6 类 9 种压感笔型、Markdown 斜杠编辑器、4 种双向知识连线、智能对齐辅助线，以及 7 种格式的专业导出。</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -98,79 +98,294 @@
   <nav class="toc gd-ontoc" aria-label="本页目录">
     <h2>本页目录</h2>
     <ol>
-        <li><a href="#whiteboard"><i>01</i><span>多白板工作区与同时分屏（最多 4 块）</span></a></li>
-        <li><a href="#cards-groups"><i>02</i><span>卡片折叠、分组虚线框、结构移动与选中工具栏</span></a></li>
-        <li><a href="#quick-link"><i>03</i><span>快速手绘双向连接（Quick Link）与智能对齐辅助线</span></a></li>
-        <li><a href="#ink"><i>04</i><span>7 种压感笔刷、激光笔与一键导出</span></a></li>
+        <li><a href="#whiteboard"><i>01</i><span>多白板工作区、分屏协同与画布操作技巧</span></a></li>
+        <li><a href="#structure-drag"><i>02</i><span>结构树节点拖拽与重组（<code>Alt</code> 拖放与触屏手势）</span></a></li>
+        <li><a href="#cards-groups"><i>03</i><span>卡片类型、画纸卡片、编组外观与选区工具栏</span></a></li>
+        <li><a href="#markdown-editor"><i>04</i><span>卡片内 Markdown 编辑器与 <code>/</code> 斜杠命令</span></a></li>
+        <li><a href="#quick-link"><i>05</i><span>四种双向连接与智能对齐辅助线</span></a></li>
+        <li><a href="#ink"><i>06</i><span>6 类 9 种压感笔刷、常驻栏、压感曲线与橡皮</span></a></li>
+        <li><a href="#export"><i>07</i><span>白板导出（4 种范围 × 7 种格式）</span></a></li>
     </ol>
   </nav>
   <div class="lg-body">
 
     <section id="whiteboard">
-      <h2><span class="no">01</span><span class="h2-txt">多白板工作区与同时分屏（最多 4 块）</span></h2>
+      <h2><span class="no">01</span><span class="h2-txt">多白板工作区、分屏协同与画布操作技巧</span></h2>
 <video controls preload="none" playsinline poster="../assets/v02-board.webp">
   <source src="../assets/v02-board-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
   <source src="../assets/v02-board-h264.mp4" type="video/mp4">
 </video>
-<p class="gd-cap">在无限画布上自由拖拽摘录卡、笔记卡与网页/媒体卡；同一个主题下可建多层子白板，并将多块白板并排同屏对照。</p>
+<p class="gd-cap">在无限画布上自由拖拽摘录卡、笔记卡与网页/媒体卡；同一个主题下可建多层子白板，并将多块白板并排或上下同屏对照。</p>
 <ul>
-<li><strong>同时打开 2–4 块白板</strong>：通过左上角白板路径栏的菜单在旁边打开另一块白板，支持左右并排与上下堆叠切换；在 <strong>设置 → 通用 → 同时打开的白板</strong> 中可设置上限（默认自适应设备性能）。</li>
-<li><strong>独立弹出白板窗口</strong>：桌面端支持将白板弹出到第二块显示器独立操作，阅读区独占主屏。</li>
+<li><strong>同时打开 2–4 块白板与独立窗口</strong>：通过白板列表或路径栏的菜单在旁边打开另一块白板，支持 <strong>左右并排 / 上下堆叠</strong>（在 <strong>设置 → 通用 → 同时打开的白板</strong> 中设上限，默认自适应设备性能）；把块间卡片拖到另一块白板可移动，<strong>按住 <code>Alt</code> 拖动则为复制</strong>。桌面端还可弹出为多屏独立窗口。</li>
+<li><strong>白板管理面板（<code>Alt+W</code>）</strong>：
+<ul>
+<li>支持建主白板下的 <strong>多层子白板</strong>（父白板留入口卡，选中按 <code>Enter</code> 或双击进入，<code>Alt+↑</code> 返回上一级）、<strong>新建独立白板</strong>，以及 <strong>引用其他主题的白板</strong>（直接读写原主题白板，不复制、不套娃）；</li>
+<li>支持 8 种色标、<strong>复制单白板</strong> 或 <strong>复制（含 N 块子白板）</strong>、删除时选择「子白板上移一层」或「连同子白板删除」；</li>
+<li>支持 <strong>拖拽列表行</strong> 调整层级或顺序，也可以 <strong>直接把列表行拖入画布</strong>（放中央替换当前窗格，放四边新建分屏）。</li>
 </ul>
-    </section>
-
-    <section id="cards-groups">
-      <h2><span class="no">02</span><span class="h2-txt">卡片折叠、分组虚线框、结构移动与选中工具栏</span></h2>
-<p><img loading="lazy" decoding="async" src="../assets/p05-board-selection.webp" alt="白板框选工具栏：制作渐进阅读/问答卡、分组边框虚线样式、无背景切换、正文折叠与结构排序"></p>
-<p class="gd-cap">框选或点选卡片后，顶部浮动选中工具栏集中呈现最常用的知识整理与排版操作。</p>
+</li>
+</ul>
+<h3>鼠标、键盘与修饰键高频技巧</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">工具栏动作</th>
-<th style="text-align:left">功能说明（含 <code>beta.8</code> 增强）</th>
+<th style="text-align:left">操作目的</th>
+<th style="text-align:left">鼠标 / 键盘 / 触屏做法</th>
+<th style="text-align:left">说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>折叠 / 展开正文与尺寸记忆</strong></td>
-<td style="text-align:left">给包含大段笔记、Markdown 或公式的卡片开启正文折叠，只保留标题胶囊查看全貌；卡片展开/收起宽度会自动记忆，不再意外回弹。</td>
+<td style="text-align:left"><strong>移动画布</strong></td>
+<td style="text-align:left"><code>按住空格 + 拖动</code> / <strong>鼠标中键拖动</strong> / <strong>右键拖动（&gt;4 px）</strong> / 双指平移</td>
+<td style="text-align:left">在手写笔、选区等任何工具下均可随时平移（短按右键仍弹菜单）</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>无背景色与卡片换色</strong></td>
-<td style="text-align:left">支持一键切换卡片 <strong>无背景色</strong>（纯透明浮雕排版），或调整全局默认文本框尺寸。</td>
+<td style="text-align:left"><strong>缩放画布与卡内滚动</strong></td>
+<td style="text-align:left">竖滚轮缩放 / 横滚轮平移 / <strong><code>Ctrl/Cmd + 左键拖动</code></strong> / <strong>双击空白处</strong></td>
+<td style="text-align:left"><code>Ctrl+左拖</code> 无级连续缩放；双击空白在「全部预览 ↔ 设定百分比」切换；在文字溢出的长卡片上滚轮直接滚卡片正文</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>分组背景与虚线边框</strong></td>
-<td style="text-align:left">选定多个关联节点一键成组（<code>Ctrl+G</code>），支持自定义分组边框 <strong>实线 / 虚线 / 点线</strong>、边框粗细与透明背景。</td>
+<td style="text-align:left"><strong>无需切工具快速框选 / 套索</strong></td>
+<td style="text-align:left"><strong><code>Alt + 拖动</code></strong>（矩形框选）/ <strong><code>Ctrl/Cmd + Alt + 拖动</code></strong>（自由套索）</td>
+<td style="text-align:left"><code>Alt</code> 框选后可直接按 <code>Alt + Delete</code> 删除；移动工具下在空白处 <code>Alt+拖</code> 为框选，避免与 <code>Alt</code> 拖结构节点冲突；<code>Shift+点击/框选</code> 追加</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>结构移动（Structure）</strong></td>
-<td style="text-align:left">当卡片连成树形结构时，无需依赖鼠标拖拽即可通过选中栏 <strong>结构</strong> 按钮直接执行「上移 / 下移 / 升一级 / 降一级」，触控笔与纯手指平板操作一样精准。</td>
+<td style="text-align:left"><strong>快捷选中整棵树 / 折叠正文</strong></td>
+<td style="text-align:left">已单选结构卡后<strong>慢速再单击（&gt;0.42 秒）</strong> / <strong><code>Shift + 单击</code></strong>（或双指双击）</td>
+<td style="text-align:left">慢速二次点击一键选中整棵节点树；<code>Shift+单击</code> 快速折叠/展开正文</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>制成 Topic / Item</strong></td>
-<td style="text-align:left">将选中的多张卡片或摘要直接送入渐进阅读池或制作为 FSRS 问答闪卡。</td>
+<td style="text-align:left"><strong>无选中直接调大小 &amp; 一键复位</strong></td>
+<td style="text-align:left">悬停卡片边缘或四角直接拖动 / <strong>双击卡片边框或选区边框</strong></td>
+<td style="text-align:left">四角缩放<strong>默认锁定宽高比</strong>，按住 <strong><code>Shift</code></strong> 自由缩放；双击边框一键恢复默认大小</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>像素级微调 &amp; 临时关吸附</strong></td>
+<td style="text-align:left">选中后按 <strong><code>方向键</code>（1 单位）/ <code>Shift + 方向键</code>（10 单位）</strong></td>
+<td style="text-align:left">拖动或缩放卡片时按住 <strong><code>Ctrl / Cmd / Alt</code></strong> 临时关闭智能对齐吸附</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>移动浮动工具栏</strong></td>
+<td style="text-align:left">长按或拖动工具栏上的 <strong>移动</strong> 按钮</td>
+<td style="text-align:left">可拖到画布任意顺手位置并记忆；靠近底部时抽屉自动朝上展开</td>
 </tr>
 </tbody>
 </table></div>
     </section>
 
-    <section id="quick-link">
-      <h2><span class="no">03</span><span class="h2-txt">快速手绘双向连接（Quick Link）与智能对齐辅助线</span></h2>
-<p><img loading="lazy" decoding="async" src="../assets/p05b-board-quicklink-guides.webp" alt="白板快速双向连接模式（快捷键 L）与智能对齐/等距辅助线"></p>
-<p class="gd-cap">按 <strong><code>L</code></strong> 或右键画布选择 <strong>创建手绘双向连接</strong>，连续轻点两张卡片即可画出血缘关系连线；拖放卡片时触发磁吸对齐与等距辅助线（快捷键 <code>Alt+Shift+G</code> 开关），整洁堪比专业绘图软件。</p>
+    <section id="structure-drag">
+      <h2><span class="no">02</span><span class="h2-txt">结构树节点拖拽与重组（<code>Alt</code> 拖放与触屏手势）</span></h2>
+<p>当阅读摘录或手建节点连成结构树时，KineX 针对 <strong>整树移动、单卡微调、分离与跨树重组</strong> 区分了 4 种精准操作方式：</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:left">拖拽方式</th>
+<th style="text-align:left">操作对象</th>
+<th style="text-align:left">实际效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>直接拖动（未选中）</strong></td>
+<td style="text-align:left">未事先点击选中的结构节点</td>
+<td style="text-align:left"><strong>整棵子树刚性跟随移动</strong>，节点间距与父子结构保持不变</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>先单击选中再拖动</strong></td>
+<td style="text-align:left">先单击选中单个结构节点后再拖动</td>
+<td style="text-align:left"><strong>只微调这一张卡片的位置</strong>，保留原有父子连线</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>Shift + 拖动</code></strong></td>
+<td style="text-align:left">未选中的子节点</td>
+<td style="text-align:left"><strong>直接断开与父节点的连线</strong>，单独分离该节点</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>Alt + 拖动</code></strong></td>
+<td style="text-align:left"><strong>任意卡片或结构节点</strong>（即使正处于文本编辑中，拖超 <code>5 px</code> 也会自动提交并触发）</td>
+<td style="text-align:left">进入<strong>实时整树重排预览</strong>模式，根据落点重新编组、调整顺序、换父级或整支分离</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>Alt + 拖动</code> 的 4 种落点意图（松手即生效）</h3>
+<ol>
+<li><strong>成为子节点（含桥接插入）</strong>：拖到目标卡片 <strong>正文中央 80% 区域</strong>，目标外框高亮并出现蓝色插入预览；若目标原本已有直接子节点，会作为<strong>桥接子节点</strong>把它们顺势收编到自己名下并整体右移一层。</li>
+<li><strong>调整兄弟顺序 / 合并成同级</strong>：拖到目标卡片 <strong>上下各 10% 边缘</strong> 或兄弟同级列通道中，周围兄弟节点与子树会<strong>实时上下让位</strong>并露出蓝色槽位；若把两张原本独立的根节点 <code>Alt</code> 拖成同级，松手会自动生成一个 <strong>临时父节点</strong> 将二者编进同一棵树。</li>
+<li><strong>成为父节点</strong>：拖到目标卡片<strong>左侧并向左平移超过阈值</strong>，自己成为目标的新父节点。</li>
+<li><strong>分离节点（含子树）</strong>：将子节点拖离原树超过分离阈值（虚线连接预览消失）后松手，连同其后代子树一起独立出去。</li>
+</ol>
 <ul>
-<li><strong>连续连线与自由锚点</strong>：点击第一张源卡片（或空白点位）作为起点，再轻点目标卡片即可生成双向跳转连线，连线支持线上文字标签与直线/曲线样式切换。</li>
-<li><strong>实时智能对齐与等距吸附（Smart Guides）</strong>：拖动卡片、分组或节点时自动捕捉周围卡片的中线、边缘与等间距参考线并显示像素对齐提示；按需可在白板设置关闭临时吸附。</li>
-<li><strong>右键快速新建</strong>：空白处右键支持就地「添加素材…」「新建摘录组」「生成学习路线」或开启快速连线。</li>
+<li><strong>防遮挡代理与边缘自动平移</strong>：<code>Alt</code> 拖动大型截图或带多层的子树时，会自动缩为紧凑蓝色代理节点+微型子树徽标防止挡住目标；拖近白板四周 <code>15%</code> 边缘时画布会自动平滑跟移。</li>
+</ul>
+<h3>触屏与非拖拽方式</h3>
+<ul>
+<li><strong>触屏手指结构树拖放</strong>：手指长按卡片直到菜单出现，<strong>不松手继续拖动 <code>≥12 px</code></strong>，右键菜单会自动退下并进入触屏结构重组模式——预览卡自动上浮 <code>56 px</code> 避开手指遮挡，拖到目标左侧间隙会出现虚线 <strong>「成为父节点」</strong> 占位框，切换落点附带震动反馈。</li>
+<li><strong>四方向 <code>＋</code> 与工具栏 <code>结构</code> 按钮</strong>：单击选中任意结构卡后，四周会出现 4 个 <code>+</code> 按钮（左加父节点、上加前兄弟、下加后兄弟、右加子节点）；使用选区工具栏 <strong>结构</strong> 按钮可执行「上移 / 下移 / 升一级 / 降一级」，右键 <strong>卡片尺寸与布局</strong> 可一键 <strong>恢复单节点位置 / 恢复本节点与子树位置 / 分离节点（含子树）/ 删除（含子树）</strong>。</li>
+</ul>
+    </section>
+
+    <section id="cards-groups">
+      <h2><span class="no">03</span><span class="h2-txt">卡片类型、画纸卡片、编组外观与选区工具栏</span></h2>
+<p><img loading="lazy" decoding="async" src="../assets/p05-board-selection.webp" alt="白板框选工具栏：制作渐进阅读/问答卡、分组边框虚线样式、无背景切换、正文折叠与结构排序"></p>
+<p class="gd-cap">框选或点选卡片后，顶部浮动选区栏集中呈现知识整理、外观、排版与制卡动作。</p>
+<h3>画纸卡片（Paper Card）与其他卡片类型</h3>
+<ul>
+<li><strong>画纸卡片（<code>文本框 / 画纸</code> 切换，或右键普通文本卡 → <code>转为画纸卡片</code>）</strong>：
+<ul>
+<li><strong>水彩笔与蜡笔的专属画布</strong>：水彩和蜡笔<strong>仅可在画纸卡片内书写</strong>（自动裁切边界、不参与手绘连线）；双击画纸或右键 <strong>添加文本框</strong> 可在画纸上叠加多个透明文本盒，笔迹可穿透透明文本框附着于画纸；</li>
+<li><strong>8 种底纹与独立保存</strong>：支持 <code>空白 / 点阵 / 横线 / 方格</code>（可调网格间距 <code>12–72 px</code>）+ 4 种真实纸面纹理（<code>纤维 / 颗粒 / 颗粒2 / 颗粒3</code>，独立纹理强度 <code>0–100%</code>）+ 纸色预设与 4 个自定义色；右键支持 <strong>复制画纸图片</strong> 与 <strong>导出画纸图片（PNG）</strong>；</li>
+<li><strong>缩放特性差异</strong>：普通卡片调整大小会连带缩放其表面附着的笔迹；<strong>画纸卡片与编组</strong>只调整外框边界，内部文字和笔迹保持原比例不缩放。</li>
+</ul>
+</li>
+<li><strong>图片、PDF 截图与视频帧直操作</strong>：
+<ul>
+<li>普通图片悬停显示 <strong>4 个圆角拖拽点</strong>（双击圆点恢复直角）；</li>
+<li>双击图片 / PDF 矩形截图或点悬停按钮，打开 <strong>原尺寸查看器</strong>（<code>0.1×–8×</code> 缩放与拖移）；视频帧卡双击上方画面看原图，双击下方文字区直接编辑备注；卡片上的 <code>▶</code> 时间戳芯片点击即回跳音视频。</li>
+</ul>
+</li>
+<li><strong>折叠标题定制 &amp; 评论卡 &amp; 外部拖放粘贴</strong>：
+<ul>
+<li>开启正文折叠（<code>Ctrl+Alt+Enter</code>）后，展开宽度自动记忆；右键 → <strong>编辑折叠标题…</strong> 可自定义折叠态胶囊标题；<code>Ctrl+Alt+[</code> / <code>]</code> 一键折叠/展开整支子节点正文；</li>
+<li>评论卡（<code>Ctrl+Enter</code> 提交）自带左侧来源彩条回跳原卡；空白处直接拖入或粘贴外部链接/图片/文件可自动生成在线视频卡、网页材料卡、Markdown 卡或图片网格（超过 3000 字长文本默认导入为 <code>.md</code> 材料，底部提示支持一键「改成文字卡」）。</li>
+</ul>
+</li>
+</ul>
+<h3>编组外观、选区排版与画布设置（<code>⋯</code>）</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:left">模块</th>
+<th style="text-align:left">实用能力说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>分组背景与边框</strong></td>
+<td style="text-align:left">选定 ≥2 张卡片按 <code>Ctrl+G</code> 成组（或使用工具栏「框选编组」只框入完整包含的对象，或空白处右键「新建摘录组」）；支持 <strong>无边框 / 实线框 / 虚线框</strong>、边框粗细（<code>1–8</code>）、7 预设+透明背景+6 自定义色、高度预设或「适应内容」，以及折叠收起不打乱邻居排版。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>选区栏排版工具</strong></td>
+<td style="text-align:left">6 种对齐、横向/纵向等距分布（≥3 卡）、<strong>自动排版</strong>（<code>一行 / 一列 / 网格</code>，可调间距 <code>0–400</code> 与网格列数）、批量精准设置宽高（含锁比例）、置顶/置底/上下层（<code>Ctrl+]</code>/<code>[</code>）、锁定卡片、星标收藏与播放关联录音。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>右上角 <code>⋯</code> 画布与性能设置</strong></td>
+<td style="text-align:left">4 种白板底纹与间距、15 预设+14 自定义背景色+跟随系统、全局卡片字号（<code>10–28 px</code>）、手写笔悬浮范围圆、双击缩放基准%、<strong>无限印刷排版线</strong>（<code>A4/A3</code> 横竖 + 透明度），以及折叠项 <strong>「连线与性能」</strong>（贝塞尔曲线、拖拽/智能折线阈值与隐藏连线限值）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>白板内嵌收藏抽屉</strong></td>
+<td style="text-align:left">可从收藏按钮打开并「常驻」停靠在白板旁，支持布尔与 <code>tag:</code> 搜索、星级与分类筛选，直接将多条收藏拖到画布生成独立克隆副本。</td>
+</tr>
+</tbody>
+</table></div>
+    </section>
+
+    <section id="markdown-editor">
+      <h2><span class="no">04</span><span class="h2-txt">卡片内 Markdown 编辑器与 <code>/</code> 斜杠命令</span></h2>
+<p>双击文本卡或新建卡片即可进入所见即所得编辑器，右上角 <code>&lt;/&gt;</code> 按钮可随时切换 <strong>纯 Markdown 源码模式</strong>：</p>
+<ul>
+<li><strong>11 个 <code>/</code> 斜杠命令</strong>：在行首输入 <code>/</code>（支持英文、中文与拼音首字母检索，如 <code>/biaoge</code> / <code>/bg</code>）可快速插入 <strong>一/二/三级标题、无序列表、有序列表、待办清单、引用、代码块、公式块（<code>$</code>）、表格、分割线</strong>。</li>
+<li><strong>选中浮动格式条</strong>：支持文字颜色、4 种高亮样式（整行/半高/下划线/波浪线）、粗体/斜体/下划线/删除线/行内代码/清格式，以及二行扩展的 <strong>上标、下标、<code>&lt;kbd&gt;</code> 按键、行内公式</strong>。</li>
+<li><strong>智能链接与粘贴</strong>：<code>Ctrl+K</code> 插入 <code>http/https/mailto/kinex:</code> 链接；<strong>选中文字直接粘贴网址</strong>会自动包裹为 <code>[文字](URL)</code>；从网页或 Word 复制的富文本粘贴时会自动清洗转为标准 Markdown。</li>
+<li><strong>表格与列表快捷编辑</strong>：光标进入表格上方会出现增删行列浮条，<code>Tab</code> / <code>Shift+Tab</code> 在单元格间跳转，<strong>末格按 <code>Tab</code> 自动新增一行</strong>；列表项支持 <code>Tab</code> / <code>Shift+Tab</code> 缩进及鼠标拖拽排序/嵌套；输入 <code>$...$</code> 或 <code>$...$</code> 实时弹出 LaTeX 排版预览；非编辑状态下卡片上的代码块也直接支持点击 <strong>复制</strong> 与 <strong><code>⋯</code> 单块换行开关</strong>。</li>
+</ul>
+    </section>
+
+    <section id="quick-link">
+      <h2><span class="no">05</span><span class="h2-txt">四种双向连接与智能对齐辅助线</span></h2>
+<p><img loading="lazy" decoding="async" src="../assets/p05b-board-quicklink-guides.webp" alt="白板快速双向连接模式（快捷键 L）与智能对齐/等距辅助线"></p>
+<p class="gd-cap">按 <strong><code>L</code></strong> 或右键画布选择 <strong>创建手绘双向连接</strong>，连续轻点两张卡片（或右键空白点位）即可画出血缘关系连线；拖放或缩放卡片时触发智能对齐、等距与等宽/等高辅助线（快捷键 <code>Alt+Shift+G</code> 开关）。</p>
+<ul>
+<li><strong>手绘直接连线（无需切模式）</strong>：在笔刷面板开启「白板手绘双向链接」后，用自由手写笔从卡片（或空白点）画向另一张卡片，松笔即转为可点击跳转的双向连线（底栏弹 <strong>3 秒提示可点「保留为笔迹」撤销转换</strong>）。在左右分屏下，笔迹跨过分割线还可建立 <strong>白板 ⇄ 阅读区</strong> 跨区传送门，或在多白板分屏间建立 <strong>跨白板（甚至跨主题）双向连线</strong>（未打开源主题时目标卡仍会显示入链计数徽标）。</li>
+<li><strong>连线样式、贝塞尔调节与线上备注</strong>：
+<ul>
+<li>选中连线可拖 <strong>2 个贝塞尔控制点</strong> 改变弧度（双击控制点复位）；</li>
+<li>支持 <strong>9 种端点样式</strong>（无、笔锋、开口、燕尾、实心/空心三角、实心/空心菱形、竖线）与一键 <strong>互换两端</strong>，以及 <strong>6 种线型</strong>（实线、点线、短划、长划、点划、双点划）；</li>
+<li>双击连线或点备注按钮可填写最多 200 字线上标签，并支持<strong>沿曲线（12%–88%）拖动备注位置</strong>。</li>
+</ul>
+</li>
 </ul>
     </section>
 
     <section id="ink">
-      <h2><span class="no">04</span><span class="h2-txt">7 种压感笔刷、激光笔与一键导出</span></h2>
+      <h2><span class="no">06</span><span class="h2-txt">6 类 9 种压感笔刷、常驻栏、压感曲线与橡皮</span></h2>
+<h3>真实笔型矩阵与专属画纸规则</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:left">笔刷分类</th>
+<th style="text-align:left">具体笔型</th>
+<th style="text-align:left">材质特点与使用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>中性笔</strong></td>
+<td style="text-align:left"><code>中性笔</code></td>
+<td style="text-align:left"><strong>免费基础笔刷</strong>，实心平滑矢量墨迹；纯黑 <code>#000000</code> 在深浅主题下自动反色保持清晰对比。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>铅笔（4 档）</strong></td>
+<td style="text-align:left"><code>铅笔 - 3H</code> / <code>HB</code> / <code>6B</code> / <code>彩铅</code></td>
+<td style="text-align:left">真实石墨纸纹颗粒与压感灰度层次（从硬淡 3H 到浓软 6B 与柔和彩铅），保留真实明暗不自动反白。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>钢笔</strong></td>
+<td style="text-align:left"><code>钢笔</code></td>
+<td style="text-align:left">倾斜扁平笔尖（<code>oblique nib</code>），提按顿挫分明。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>书法笔</strong></td>
+<td style="text-align:left"><code>书法笔</code></td>
+<td style="text-align:left">平头凿形笔尖（<code>chisel nib</code>），顺笔锋极细、横拉宽厚。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>蜡笔</strong></td>
+<td style="text-align:left"><code>蜡笔</code></td>
+<td style="text-align:left">蜡质纸纹覆盖质感。<strong>仅限在画纸卡片内书写</strong>（自动裁切不溢出、不触发连线）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>水彩笔</strong></td>
+<td style="text-align:left"><code>水彩笔</code>（7 种预设）</td>
+<td style="text-align:left">半透明边缘积色与混叠质感，含 <strong>标准 / 薄洗 / 湿性 / 干刷 / 无纹·湿 / 无纹·干 / 颗粒</strong> 7 档预设与 <code>晕染（0%–100%）</code> 滑块。<strong>仅限在画纸卡片内书写</strong>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>高亮马克笔</strong></td>
+<td style="text-align:left">独立工具（快捷键 <code>H</code>）</td>
+<td style="text-align:left">半透明荧光强调，独立色板与粗细（<code>1–40 px</code>），支持自由与直线模式。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>高效书写、防误触与自定义设置</h3>
 <ul>
-<li><strong>真实手感笔刷</strong>：内置 <strong>钢笔、铅笔、圆珠笔、毛笔、水彩笔、荧光笔、激光笔</strong>，支持压感曲线自定义、手写笔侧键快捷键映射（如按住擦除/套索）与双击橡皮切换按笔画/按区域擦除。</li>
-<li><strong>跨格式清晰导出</strong>：随时将整块白板或选定区域导出为高清 PNG、矢量 PDF（卡片文字与链接保持可选中）或标准 Markdown/OPML 大纲。</li>
+<li><strong>直线模式 &amp; <code>Shift</code> 45° 吸附</strong>：笔与马克笔均可切「直线」，绘制时按住 <strong><code>Shift</code></strong> 临时切直线并自动按 <strong>45° 倍数</strong>吸附对齐。</li>
+<li><strong>「鼠标/触控出墨」开关与 500ms 掌压防误触</strong>：默认关闭「鼠标/触控出墨」，可实现<strong>手写笔落笔即写（即使当前在移动工具下）、手指/鼠标直接框选或拖卡片</strong>的零切换体验；手写笔离开屏幕 <code>500 ms</code> 内自动忽略意外单指触碰。</li>
+<li><strong>常驻快捷条 &amp; 滚轮快调粗细</strong>：笔刷抽屉点「常驻」可停靠于工具栏下方，内置 <strong>3 个可自定义快捷粗细圆点</strong>（单击选中，再点已选中圆点展开精密滑块保存）；鼠标直接悬停在主栏「笔 / 马克笔 / 橡皮」图标上<strong>转动滚轮</strong>即可即时调整粗细并预览圆环大小。</li>
+<li><strong>压感曲线编辑器 &amp; 14 个自定义色槽</strong>：展开笔刷内的「压感设置」，可选 5 档预设或拖动 <strong>3 控制点贝塞尔曲线</strong>（起压死区、低压、高压）并调「轻触出墨」与「压力平滑」；<strong>右键任意颜色圆点</strong>可自定义颜色或还原预设（每类工具最多 14 个自定义色）。</li>
+<li><strong>橡皮双模式</strong>：独立记忆粗细的 <strong>像素擦除（局部）</strong> 与 <strong>笔画擦除（整笔）</strong>，同时支持直接擦除触碰到的手绘双向连线；手指擦除有 <code>85 ms</code> 防误触缓冲。</li>
+<li><strong>手写笔侧键 &amp; 安卓湿墨</strong>：在 <strong>设置 → 手写笔</strong> 可针对白板分别配置侧键 1/2 短按/长按与笔尾橡皮（默认短按撤销/重做、长按临时橡皮/自由套索）。</li>
+</ul>
+    </section>
+
+    <section id="export">
+      <h2><span class="no">07</span><span class="h2-txt">白板导出（4 种范围 × 7 种格式）</span></h2>
+<p>点击右上角 <strong>导出</strong> 打开导出工作台，支持实时预览与问题定位：</p>
+<ul>
+<li><strong>4 种导出范围</strong>：<code>当前白板</code>、<code>已选内容</code>、<code>导出整个节点树</code>、<code>多个白板</code>（可跨主题多选）。</li>
+<li><strong>7 种导出格式</strong>：
+<ul>
+<li><strong>免费语义格式</strong>：<code>Markdown＋附件</code>、<code>Obsidian 兼容包</code>（自动生成 <code>^blockId</code> 与相对内部跳转锚点）、<code>思源 Markdown 兼容包</code>（支持按编组拆为多文档、画纸/笔迹图附带可编辑文字，可在预览中拖拽调整段落与 5 类散落对象阅读顺序）；</li>
+<li><strong>专业视觉 / 印刷格式（需会员权益）</strong>：<code>PDF（可搜索文字）</code>（内嵌离线中文字体透明检索层、自动展开折叠卡片、保留点击回溯原文与内部卡间跳转，上限 128 MiB）、<code>按印刷线分页图片</code>、<code>内容图片</code>、<code>白板长图</code>。</li>
+</ul>
+</li>
+<li><strong>印刷排版、<code>kinex://</code> 回溯与手写笔迹分组</strong>：
+<ul>
+<li>分页 PDF 与分页图支持 <code>A4/A3</code> 横竖、<code>36–600 DPI</code>、<strong>避开切断</strong>（自动把完整卡片/编组推到下一页）vs <strong>沿印刷线</strong>、打印比例一键回写画板参考线、保留空白页、多白板合并 PDF 及纯图片 PDF；</li>
+<li>支持在每张卡/编组/白板末尾插入 <strong><code>kinex://</code>（安装版）</strong> 或 <strong><code>web+kinex://</code>（网页版）</strong> 回溯链接与自定义前后缀，并可开启手绘/跨白板连线目标跳转回链；</li>
+<li>导出预览中可对零散手写笔迹进行 <strong>交互式合并或拆为完整单笔</strong>，遇到异常项支持定位核查与 <strong>仅重试生成失败项</strong>。</li>
+</ul>
+</li>
 </ul>
     </section>
     <nav class="gd-pager" aria-label="Pagination">
@@ -204,7 +419,7 @@
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · User Guide · 03</span></p>
     <h1>Whiteboard &amp; Ink</h1>
-    <p class="lg-lead gd-tag">Infinite multi-board canvas, collapsible cards with remembered widths, group border styles, structure tree controls, quick hand-drawn links, smart alignment guides, and 7 pressure-sensitive brushes.</p>
+    <p class="lg-lead gd-tag">Infinite multi-board canvas, <strong><code>Alt</code> / touch structure-tree drag</strong>, Paper cards with 6 brush families (9 pen types), WYSIWYG Markdown slash editor, 4 linking systems, smart alignment guides, and 7 export formats.</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -224,78 +439,292 @@
   <nav class="toc gd-ontoc" aria-label="On this page">
     <h2>On this page</h2>
     <ol>
-        <li><a href="#en-whiteboard"><i>01</i><span>Multi-Board Split View (Up to 4 Simultaneous Panes)</span></a></li>
-        <li><a href="#en-cards-groups"><i>02</i><span>Collapsible Cards, Group Borders, Structure Moves &amp; Selection Rail</span></a></li>
-        <li><a href="#en-quick-link"><i>03</i><span>Quick Hand-Drawn Links &amp; Smart Alignment Guides</span></a></li>
-        <li><a href="#en-ink"><i>04</i><span>Seven Ink Brushes, Stylus Side Buttons &amp; Exports</span></a></li>
+        <li><a href="#en-whiteboard"><i>01</i><span>Multi-Board Workspace, Split Panes &amp; Canvas Shortcuts</span></a></li>
+        <li><a href="#en-structure-drag"><i>02</i><span>Structure Tree Drag &amp; Reorganization (<code>Alt</code>-Drag &amp; Touch)</span></a></li>
+        <li><a href="#en-cards-groups"><i>03</i><span>Card Types, Paper Cards, Groups &amp; Selection Rail</span></a></li>
+        <li><a href="#en-markdown-editor"><i>04</i><span>In-Card Markdown Editor &amp; <code>/</code> Slash Commands</span></a></li>
+        <li><a href="#en-quick-link"><i>05</i><span>Four Linking Systems &amp; Smart Alignment Guides</span></a></li>
+        <li><a href="#en-ink"><i>06</i><span>Six Brush Families (9 Pens), Pressure Curve &amp; Eraser</span></a></li>
+        <li><a href="#en-export"><i>07</i><span>High-Fidelity Board Exports (4 Scopes × 7 Formats)</span></a></li>
     </ol>
   </nav>
   <div class="lg-body">
 
     <section id="en-whiteboard">
-      <h2><span class="no">01</span><span class="h2-txt">Multi-Board Split View (Up to 4 Simultaneous Panes)</span></h2>
+      <h2><span class="no">01</span><span class="h2-txt">Multi-Board Workspace, Split Panes &amp; Canvas Shortcuts</span></h2>
 <video controls preload="none" playsinline poster="../assets/en/v02-board.webp">
   <source src="../assets/en/v02-board-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
   <source src="../assets/en/v02-board-h264.mp4" type="video/mp4">
 </video>
-<p class="gd-cap">Arrange excerpt cards, markdown notes, media cards, and sub-boards across an infinite GPU-accelerated canvas.</p>
+<p class="gd-cap">Arrange excerpt cards, Markdown notes, paper sheets, media cards, and sub-boards across an infinite GPU-accelerated canvas.</p>
 <ul>
-<li><strong>Side-by-Side or Stacked Panes</strong>: Open child or reference whiteboards beside your active board via the breadcrumb bar menu (limit configurable between 2–4 simultaneous boards under <strong>Settings → General</strong>).</li>
-<li><strong>Pop-Out Whiteboard Window</strong>: Detach the whiteboard onto a secondary monitor while dedicating your primary display to reading.</li>
+<li><strong>Open 2–4 Simultaneous Boards &amp; Detached Windows</strong>: Open sibling, child, or reference boards side-by-side or stacked top-to-bottom (configure limit in <strong>Settings → General</strong>). Dragging cards across open panes moves them; <strong>holding <code>Alt</code> while dragging copies them</strong>. Desktop users can also pop the whiteboard into a standalone secondary-monitor window.</li>
+<li><strong>Board Manager Panel (<code>Alt+W</code>)</strong>:
+<ul>
+<li>Create nested <strong>Sub-boards</strong> (leaves an entry card on parent—press <code>Enter</code> or double-click to enter, <code>Alt+↑</code> to go up), <strong>Standalone Boards</strong>, or <strong>Cross-Theme Reference Boards</strong> (live edits write back to the original theme with no duplication);</li>
+<li>Assign 8 board colors, duplicate a single board or <strong>Duplicate (incl. N sub-boards)</strong>, choose on delete whether to promote or delete children, drag rows to reparent/reorder, or <strong>drag a board row straight onto the canvas</strong> to replace a pane (center) or split a new pane (edges).</li>
 </ul>
-    </section>
-
-    <section id="en-cards-groups">
-      <h2><span class="no">02</span><span class="h2-txt">Collapsible Cards, Group Borders, Structure Moves &amp; Selection Rail</span></h2>
-<p><img loading="lazy" decoding="async" src="../assets/en/p05-board-selection.webp" alt="Whiteboard multi-selection rail for grouping, borders, transparency, folding, and structure moves"></p>
-<p class="gd-cap">Selecting one or more cards reveals the floating Selection Rail with visual, structural, and flashcard actions.</p>
+</li>
+</ul>
+<h3>Essential Mouse, Keyboard &amp; Modifier Tricks</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">Action</th>
-<th style="text-align:left">Capabilities (<code>0.1.0-beta.8</code>)</th>
+<th style="text-align:left">Goal</th>
+<th style="text-align:left">Mouse / Keyboard / Touch Action</th>
+<th style="text-align:left">Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>Card Body Folding &amp; Size Memory</strong></td>
-<td style="text-align:left">Collapse long Markdown, formula, or quote cards down to crisp header pills while preserving preferred expanded widths per card.</td>
+<td style="text-align:left"><strong>Pan Canvas</strong></td>
+<td style="text-align:left"><code>Hold Space + Drag</code> / <strong>Middle-drag</strong> / <strong>Right-drag (&gt;4 px)</strong> / 2-finger pan</td>
+<td style="text-align:left">Works from any active tool (short right-clicks still open menus)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Transparent Background Toggle</strong></td>
-<td style="text-align:left">Switch text cards to <strong>No Background Color</strong> for lightweight canvas annotations.</td>
+<td style="text-align:left"><strong>Zoom &amp; In-Card Scroll</strong></td>
+<td style="text-align:left">Vertical wheel zoom / Horizontal wheel pan / <strong><code>Ctrl/Cmd + Left-Drag</code></strong> / <strong>Double-click blank</strong></td>
+<td style="text-align:left"><code>Ctrl+Drag</code> gives continuous drag-zoom; double-clicking blank toggles Fit All ↔ target %; scrolling over tall cards scrolls card text</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Dashed / Transparent Group Frames</strong></td>
-<td style="text-align:left">Group related nodes (<code>Ctrl+G</code>) with configurable <strong>solid / dashed / dotted</strong> border styles, stroke weights, and background opacity.</td>
+<td style="text-align:left"><strong>Quick Marquee &amp; Lasso (Any Tool)</strong></td>
+<td style="text-align:left"><strong><code>Alt + Drag</code></strong> (Rectangle) / <strong><code>Ctrl/Cmd + Alt + Drag</code></strong> (Freehand Lasso)</td>
+<td style="text-align:left">Press <code>Alt+Delete</code> right after an Alt-marquee; in Move tool, <code>Alt+Drag</code> on blank canvas selects while <code>Alt+Drag</code> on cards performs structure drag; <code>Shift</code> appends</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Structure Moves Menu</strong></td>
-<td style="text-align:left">Reposition hierarchical tree cards via tap-friendly <strong>Move Up / Move Down / Promote / Demote</strong> buttons—ideal for stylus and touch tablets.</td>
+<td style="text-align:left"><strong>Select Whole Tree / Fold Body</strong></td>
+<td style="text-align:left"><strong>Slow second click (&gt;0.42s)</strong> on selected structure card / <strong><code>Shift + Click</code></strong> (or 2-finger double-tap)</td>
+<td style="text-align:left">Slow 2nd click selects the entire connected node tree; <code>Shift+Click</code> toggles card body folding</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Create Topic / Item</strong></td>
-<td style="text-align:left">Convert selected canvas concepts straight into incremental reading Topics or FSRS Q&amp;A flashcards.</td>
+<td style="text-align:left"><strong>Resize &amp; Reset Card Size</strong></td>
+<td style="text-align:left">Drag any card edge/corner directly (no pre-select needed) / <strong>Double-click card or selection border</strong></td>
+<td style="text-align:left">Corners <strong>lock aspect ratio by default</strong>—hold <strong><code>Shift</code></strong> for free aspect; double-clicking a border resets default size</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Nudge &amp; Bypass Smart Guides</strong></td>
+<td style="text-align:left"><strong><code>Arrow</code> (1 unit) / <code>Shift + Arrow</code> (10 units)</strong></td>
+<td style="text-align:left">Hold <strong><code>Ctrl / Cmd / Alt</code></strong> while dragging or resizing to temporarily disable Smart Guide snapping</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Reposition Floating Toolbar</strong></td>
+<td style="text-align:left">Press-and-hold or drag the <strong>Move</strong> button</td>
+<td style="text-align:left">Dock the toolbar anywhere; drawers automatically flip upward near the bottom edge</td>
 </tr>
 </tbody>
 </table></div>
     </section>
 
-    <section id="en-quick-link">
-      <h2><span class="no">03</span><span class="h2-txt">Quick Hand-Drawn Links &amp; Smart Alignment Guides</span></h2>
-<p><img loading="lazy" decoding="async" src="../assets/en/p05b-board-quicklink-guides.webp" alt="Quick Knowledge Link mode (hotkey L) and smart alignment/spacing guides"></p>
-<p class="gd-cap">Press <strong><code>L</code></strong> or right-click empty canvas → <strong>Start quick hand-drawn link</strong> to connect cards smoothly in two clicks, while Smart Guides (<code>Alt+Shift+G</code>) snap edges and spacing cleanly.</p>
+    <section id="en-structure-drag">
+      <h2><span class="no">02</span><span class="h2-txt">Structure Tree Drag &amp; Reorganization (<code>Alt</code>-Drag &amp; Touch)</span></h2>
+<p>For hierarchical outline trees built from excerpts or structure cards, KineX separates four distinct drag behaviors:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:left">Drag Gesture</th>
+<th style="text-align:left">Target</th>
+<th style="text-align:left">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Plain Drag (Unselected)</strong></td>
+<td style="text-align:left">Any unselected structure node</td>
+<td style="text-align:left">Moves the <strong>entire descendant subtree</strong> rigidly together</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Click to Select, Then Drag</strong></td>
+<td style="text-align:left">A single pre-selected structure card</td>
+<td style="text-align:left">Nudges <strong>only that single card</strong> while keeping parent/child links intact</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>Shift + Drag</code></strong></td>
+<td style="text-align:left">An unselected child node</td>
+<td style="text-align:left"><strong>Detaches</strong> that node from its parent and moves only it</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>Alt + Drag</code></strong></td>
+<td style="text-align:left"><strong>Any card or structure node</strong> (even while typing—dragging &gt;5 px auto-commits edit)</td>
+<td style="text-align:left">Enters <strong>live whole-tree layout preview</strong> to reparent, reorder siblings, bridge-insert, or detach</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Four Drop Intents with <code>Alt + Drag</code></h3>
+<ol>
+<li><strong>Become Child (incl. Bridge-Insert)</strong>: Drop onto the <strong>middle 80%</strong> of a target card to attach as its child—if the target already had direct children, your card bridge-inserts and adopts them one column to the right.</li>
+<li><strong>Reorder Siblings / Combine Roots</strong>: Drag into the <strong>top/bottom 10% edges</strong> or sibling lane to push neighbors aside live and reveal a blue drop slot. Dropping two independent root cards as siblings automatically creates a <strong>temporary parent node</strong> uniting them.</li>
+<li><strong>Become Parent</strong>: Drag to the <strong>left</strong> of a target card past the horizontal threshold to become its new parent.</li>
+<li><strong>Detach Node + Subtree</strong>: Drag away past the detach threshold (dashed bridge disappears) to split the node and its entire subtree off as an independent tree.</li>
+</ol>
 <ul>
-<li><strong>Two-Click Bidirectional Linking</strong>: Pick any source card (or canvas point) and click a target card to drop a clean navigable edge with optional inline labels.</li>
-<li><strong>Smart Alignment &amp; Spacing Guides</strong>: Dragging cards automatically highlights shared centers, borders, and equal gaps with subtle magnetic snapping.</li>
+<li><strong>Compact Proxy &amp; Auto-Pan</strong>: Large screenshots and multi-node subtrees collapse into a compact blue proxy with a miniature tree badge while dragging; moving near the outer <code>15%</code> viewport edges pans the canvas smoothly.</li>
+</ul>
+<h3>Touch Structure Drag &amp; Toolbar Moves</h3>
+<ul>
+<li><strong>Touch Finger Structure Drag</strong>: Long-press any card until the context menu opens, then <strong>keep holding and drag <code>≥12 px</code></strong>—the menu cancels and Touch Structure Drag activates (card preview lifts <code>56 px</code> above your finger, a dashed <strong>Become Parent</strong> frame appears left of targets, and haptic ticks confirm slot changes).</li>
+<li><strong>4-Way <code>+</code> Handles &amp; Selection Rail</strong>: Selecting a structure card reveals 4 directional <code>+</code> buttons (Parent / Sibling Before / Sibling After / Child). Use Selection Rail <strong>Structure</strong> (<code>Move Up / Move Down / Promote / Demote</code>) or Right-click <strong>Size &amp; Layout</strong> (<code>Fit Height / Reset Size / Fold Descendants / Reset Node / Reset Subtree / Detach Subtree / Delete Subtree</code>).</li>
+</ul>
+    </section>
+
+    <section id="en-cards-groups">
+      <h2><span class="no">03</span><span class="h2-txt">Card Types, Paper Cards, Groups &amp; Selection Rail</span></h2>
+<p><img loading="lazy" decoding="async" src="../assets/en/p05-board-selection.webp" alt="Whiteboard multi-selection rail for grouping, borders, transparency, folding, and structure moves"></p>
+<p class="gd-cap">Selecting one or more cards reveals the floating Selection Rail with visual, structural, layout, and flashcard actions.</p>
+<h3>Paper Cards &amp; Specialized Card Types</h3>
+<ul>
+<li><strong>Paper Cards (<code>Text / Paper</code> tool, or Right-click plain text card → <code>Convert to Paper Card</code>)</strong>:
+<ul>
+<li><strong>Exclusive Host for Watercolor &amp; Crayon</strong>: Watercolor and Crayon write <strong>only inside Paper cards</strong> (clipped cleanly to paper bounds, excluded from hand-drawn links). Double-click a Paper card or right-click <strong>Add Text Box</strong> to layer transparent editable text boxes (ink passes through to the paper).</li>
+<li><strong>8 Patterns &amp; Textures</strong>: <code>Blank / Dot / Lined / Grid</code> (<code>12–72 px</code> spacing) + 4 realistic textures (<code>Fiber / Speckle / Speckle 2 / Speckle 3</code> with <code>0–100%</code> intensity) + paper tint presets and 4 custom colors; right-click to <strong>Copy</strong> or <strong>Export Paper Image (PNG)</strong>.</li>
+<li><strong>Scaling Rule</strong>: Resizing ordinary cards scales attached ink along with them; resizing <strong>Paper cards and Groups</strong> adjusts only the outer frame without distorting internal notes or ink.</li>
+</ul>
+</li>
+<li><strong>Images, PDF Rectangles &amp; Video Frames</strong>:
+<ul>
+<li>Ordinary image cards show <strong>4 hover corner-radius handles</strong> (double-click dot to reset);</li>
+<li>Double-click images or PDF rectangle excerpts to open the <strong>Original Image Viewer</strong> (<code>0.1×–8×</code> pan/zoom). On video frame cards, double-click the image for original size or double-click the note below to edit text; click <code>▶</code> timestamp chips to jump straight to media.</li>
+</ul>
+</li>
+<li><strong>Custom Fold Titles, Comment Cards &amp; External Drop/Paste</strong>:
+<ul>
+<li>Folded card bodies (<code>Ctrl+Alt+Enter</code>) remember custom widths; right-click <strong>Edit Fold Title…</strong> to replace the default first-line preview; <code>Ctrl+Alt+[</code> / <code>]</code> folds or expands all descendant bodies.</li>
+<li>Drop or paste URLs, images, HTML, or files onto blank canvas to auto-create online video cards, web materials, Markdown cards (text &gt;3,000 chars imports as <code>.md</code> with a one-click toast to convert to a text card), or image grids.</li>
+</ul>
+</li>
+</ul>
+<h3>Groups, Selection Layout Tools &amp; Board Settings (<code>⋯</code>)</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:left">Area</th>
+<th style="text-align:left">Key Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Groups</strong></td>
+<td style="text-align:left">Select ≥2 cards (<code>Ctrl+G</code>), use <strong>Box Group</strong> (encloses only fully contained objects), or right-click blank canvas → <strong>New Excerpt Group</strong>. Supports <strong>No Border / Solid / Dashed</strong>, weights <code>1–8</code>, 7 color presets + Transparent + 6 custom colors, height presets or Fit Content, and layout-safe collapse.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Selection Rail Layout</strong></td>
+<td style="text-align:left">6 Align modes, Distribute H/V (≥3 cards), <strong>Auto Layout</strong> (<code>Row / Column / Grid</code> with <code>0–400</code> gap &amp; columns), single/batch exact sizing (aspect lock), layer order (<code>Ctrl+]</code>/<code>[</code>), Lock, Star Favorite, and Play Linked Recording.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Board Settings (<code>⋯</code>)</strong></td>
+<td style="text-align:left">4 canvas patterns + spacing, 15 presets + 14 custom background colors + Follow System, default card font size (<code>10–28 px</code>), stylus hover ring, double-click zoom %, <strong>Infinite Print Guides</strong> (<code>A4/A3</code> portrait/landscape + opacity), and collapsible <strong>Links &amp; Performance</strong> thresholds.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Board Favorites Drawer</strong></td>
+<td style="text-align:left">Pinnable floating drawer supporting boolean + <code>tag:</code> search, rating/type/category filters, and direct drag-and-drop of multi-selected favorites as independent clones onto any board.</td>
+</tr>
+</tbody>
+</table></div>
+    </section>
+
+    <section id="en-markdown-editor">
+      <h2><span class="no">04</span><span class="h2-txt">In-Card Markdown Editor &amp; <code>/</code> Slash Commands</span></h2>
+<p>Double-click any text card to edit in WYSIWYG Markdown, or click <code>&lt;/&gt;</code> top-right to toggle <strong>Raw Markdown Source</strong>:</p>
+<ul>
+<li><strong>11 <code>/</code> Slash Commands</strong>: Type <code>/</code> at line start (searchable by English, Chinese, or pinyin initials) for <strong>H1–H3, Bullet List, Numbered List, Todo List, Blockquote, Code Block, Math Block (<code>$</code>), Table, and Divider</strong>.</li>
+<li><strong>Floating Format Bar</strong>: Text color, 4 highlight styles (<code>Fill / Half / Underline / Wave</code>), Bold/Italic/Underline/Strikethrough/Inline Code/Clear Format, plus Superscript, Subscript, <code>&lt;kbd&gt;</code>, and Inline Math.</li>
+<li><strong>Smart Links &amp; Rich Paste</strong>: <code>Ctrl+K</code> inserts <code>http/https/mailto/kinex:</code> links; <strong>pasting a URL onto selected text</strong> automatically wraps it as <code>[text](url)</code>; pasting rich HTML from web/Word converts cleanly to Markdown.</li>
+<li><strong>Tables, Lists, Math &amp; Code</strong>: Floating Table toolbar inserts/deletes rows &amp; columns (<code>Tab</code> in the last cell auto-adds a row); drag list items to reorder or nest; live MathJax LaTeX preview pops below <code>$</code> / <code>$</code>; rendered cards also expose direct Copy Code and per-block Word-Wrap buttons.</li>
+</ul>
+    </section>
+
+    <section id="en-quick-link">
+      <h2><span class="no">05</span><span class="h2-txt">Four Linking Systems &amp; Smart Alignment Guides</span></h2>
+<p><img loading="lazy" decoding="async" src="../assets/en/p05b-board-quicklink-guides.webp" alt="Quick Knowledge Link mode (hotkey L) and smart alignment/spacing guides"></p>
+<p class="gd-cap">Press <strong><code>L</code></strong> or right-click empty canvas → <strong>Start quick hand-drawn link</strong> to connect cards in two clicks, while Smart Guides (<code>Alt+Shift+G</code>) snap edges, centers, equal spacing, and equal dimensions.</p>
+<ul>
+<li><strong>Direct Pen-Stroke Linking</strong>: With <strong>Hand-Drawn Bidirectional Links</strong> enabled in the Pen drawer, drawing a freehand stroke from one card (or blank point) to another converts it into a clickable bidirectional link—a <strong>3-second toast offers &quot;Keep as Ink&quot;</strong> to undo conversion. Drawing across split panes creates <strong>Reader ⇄ Whiteboard</strong> portal links or <strong>Cross-Board / Cross-Theme</strong> links (target cards show incoming link badges even when the source theme is closed).</li>
+<li><strong>Curve Handles, Arrowheads, Line Styles &amp; Notes</strong>:
+<ul>
+<li>Select any link to drag its <strong>2 Bézier control points</strong> (double-click a handle to reset);</li>
+<li>Pick from <strong>9 endpoint styles</strong> (None, Hook, Chevron, Stealth, Solid/Open Triangle, Solid/Open Diamond, Bar) + <strong>Swap Ends</strong>, and <strong>6 line styles</strong> (Solid, Dotted, Short Dash, Long Dash, Dash-Dot, Dash-Dot-Dot);</li>
+<li>Double-click a link (or click Note) to add an inline label up to 200 chars and <strong>drag the note anywhere along the curve (12%–88%)</strong>.</li>
+</ul>
+</li>
 </ul>
     </section>
 
     <section id="en-ink">
-      <h2><span class="no">04</span><span class="h2-txt">Seven Ink Brushes, Stylus Side Buttons &amp; Exports</span></h2>
+      <h2><span class="no">06</span><span class="h2-txt">Six Brush Families (9 Pens), Pressure Curve &amp; Eraser</span></h2>
+<h3>Pen Types &amp; Paper-Card Rules</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:left">Family</th>
+<th style="text-align:left">Concrete Pen(s)</th>
+<th style="text-align:left">Material Behavior &amp; Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Gel Pen</strong></td>
+<td style="text-align:left"><code>Gel Pen</code></td>
+<td style="text-align:left"><strong>Free basic tier</strong>; opaque smooth vector ink (<code>#000000</code> auto-contrasts to light ink in dark theme).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pencil (4 grades)</strong></td>
+<td style="text-align:left"><code>3H</code>, <code>HB</code>, <code>6B</code>, <code>Colored Pencil</code></td>
+<td style="text-align:left">Graphite grain &amp; pressure shading from crisp pale <code>3H</code> to lifted soft <code>6B</code> and rich <code>Colored Pencil</code> (keeps true shading in dark theme).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Fountain Pen</strong></td>
+<td style="text-align:left"><code>Fountain</code></td>
+<td style="text-align:left">Oblique nib (<code>oblique-nib-v2</code>) with expressive stroke-width variation.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Calligraphy Pen</strong></td>
+<td style="text-align:left"><code>Calligraphy</code></td>
+<td style="text-align:left">Flat chisel nib (<code>chisel-nib-v1</code>)—hairline along the nib edge, broad strokes across it.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Crayon</strong></td>
+<td style="text-align:left"><code>Crayon</code></td>
+<td style="text-align:left">Procedural wax tooth. <strong>Paper cards only</strong> (clipped to paper bounds; excluded from links).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Watercolor Brush</strong></td>
+<td style="text-align:left"><code>Watercolor</code> (7 presets)</td>
+<td style="text-align:left">Translucent rim-pooling wash with 7 presets (<code>Standard / Wash / Wet / Dry / Smooth Wet / Smooth Dry / Granulated</code>) and <code>Wetness (0–100%)</code> slider. <strong>Paper cards only</strong>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Highlighter</strong></td>
+<td style="text-align:left">Dedicated tool (<code>H</code>)</td>
+<td style="text-align:left">Semi-transparent emphasis with independent palette, thickness (<code>1–40 px</code>), and free/straight modes.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Workflow, Pressure &amp; Customization</h3>
 <ul>
-<li><strong>7 Realistic Brushes</strong>: Pen, Pencil, Ballpoint, Brush, Watercolor, Highlighter, and Laser Pointer with custom pressure curves and barrel-button remapping.</li>
-<li><strong>High-Fidelity Exports</strong>: Export boards as crisp PNGs, vector PDFs with selectable card text, or structured Markdown outlines.</li>
+<li><strong>Straight Lines &amp; <code>Shift</code> 45° Snap</strong>: Toggle Free vs. Straight in the Pen/Highlighter drawer, or hold <strong><code>Shift</code></strong> while drawing to snap straight lines to <strong>45° increments</strong>.</li>
+<li><strong>Mouse/Touch Ink Toggle &amp; 500ms Palm Rejection</strong>: Kept OFF by default so your stylus writes immediately (even from Move tool) while fingers drag cards, pan, or box-select without switching tools; stray single touches within <code>500 ms</code> of pen activity are ignored.</li>
+<li><strong>Pinned Compact Bar &amp; Wheel Sizing</strong>: Pin the Pen drawer for a persistent quick strip with <strong>3 customizable quick-size dots</strong> (click an active dot again to adjust &amp; save its width); <strong>scroll the mouse wheel directly over Pen / Highlighter / Eraser toolbar icons</strong> to resize with a live preview ring.</li>
+<li><strong>Pressure Curve Editor &amp; 14 Custom Swatches</strong>: Expand <strong>Pressure Settings</strong> for 5 presets or a <strong>3-handle cubic-Bézier editor</strong> plus Floor &amp; Smoothing sliders; <strong>right-click any color swatch</strong> to edit, reset, or remove custom colors (up to 14 per tool).</li>
+<li><strong>Dual-Mode Eraser &amp; Side Buttons</strong>: Independent sizes for <strong>Pixel Erase</strong> vs. <strong>Whole-Stroke Erase</strong> (also erases touched hand-drawn links; 85ms finger guard prevents 2-finger tap accidents). Customize stylus side buttons and pen tail under <strong>Settings → Stylus</strong>.</li>
+</ul>
+    </section>
+
+    <section id="en-export">
+      <h2><span class="no">07</span><span class="h2-txt">High-Fidelity Board Exports (4 Scopes × 7 Formats)</span></h2>
+<p>Click <strong>Export</strong> in the top-right menu (<code>⋯</code>) for live preview and issue diagnostics:</p>
+<ul>
+<li><strong>4 Scopes</strong>: <code>Current Board</code>, <code>Selection</code>, <code>Entire Node Tree</code>, or <code>Multiple Boards</code> (across themes).</li>
+<li><strong>7 Formats</strong>:
+<ul>
+<li><strong>Free Semantic Formats</strong>: <code>Markdown + Assets</code>, <code>Obsidian Package</code> (with <code>^blockId</code> anchors &amp; internal links), and <code>SiYuan Markdown Package</code> (split by group, optional text alongside paper/ink images, drag-reorder reading sequence in preview);</li>
+<li><strong>Pro Visual / Print Formats (Membership)</strong>: <code>PDF (Searchable Text)</code> (embeds offline CJK text layer, auto-expands folded cards, clickable backlinks &amp; internal card-to-card PDF jumps; 128 MiB limit), <code>Paged Print Images</code>, <code>Content Image</code>, and <code>Full Board Long Image</code>.</li>
+</ul>
+</li>
+<li><strong>Print Pagination, Backlinks &amp; Interactive Ink Grouping</strong>:
+<ul>
+<li>Configure <code>A4/A3</code> portrait/landscape, <code>36–600 DPI</code>, <strong>Avoid Cutting Cards</strong> vs. <strong>Along Print Guides</strong>, apply print scale back to board guides, keep blank pages, merge multi-board PDFs, or export image-only PDFs;</li>
+<li>Insert customizable <strong><code>kinex://</code></strong> (desktop/mobile app) or <strong><code>web+kinex://</code></strong> (browser) backlinks per card/group/board plus hand-drawn/cross-board target backlinks;</li>
+<li>Interactively <strong>merge or split loose handwriting image clusters</strong> in preview and click <strong>Retry Failed Items</strong> if any tile fails.</li>
+</ul>
+</li>
 </ul>
     </section>
     <nav class="gd-pager" aria-label="Pagination">

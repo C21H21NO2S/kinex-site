@@ -58,8 +58,8 @@ const GUIDE_PAGES = [
     navEn: 'Whiteboard & Ink',
     titleZh: '白板与手写笔迹 — KineX 使用手册',
     titleEn: 'Whiteboard & Ink — KineX Guide',
-    descZh: '无限白板、卡片折叠与尺寸设置、编组外观、结构树拖放、快速手绘双向连接、智能对齐与等距辅助线、7 种真实笔刷与导出。',
-    descEn: 'Infinite board, card body folding & sizing, groups, structure trees, quick hand-drawn links, smart alignment guides, 7 brushes, and exports.',
+    descZh: '无限多白板、结构树 Alt/触屏拖放重组、卡片折叠与 Markdown 编辑器、画纸与 6 类 9 笔型、4 种双向连接、智能辅助线与 7 格式导出。',
+    descEn: 'Infinite multi-board canvas, Alt/touch structure tree drag, card folding & Markdown editor, paper cards & 6 brush families (9 pens), 4 link types, smart guides, and 7 export formats.',
   },
   {
     slug: 'recall',
@@ -97,8 +97,8 @@ const GUIDE_PAGES = [
     navEn: 'Media, Read-Aloud, Recording & Stats',
     titleZh: '音视频、朗读、录音与统计 — KineX 使用手册',
     titleEn: 'Media, Read-Aloud, Recording & Stats — KineX Guide',
-    descZh: '音视频与 OpenList 学习、朗读与局域网语音、录音关联笔记、全局搜索与收藏，以及学习统计、积分、年度老友与补签守护。',
-    descEn: 'Audio/video & OpenList learning, read-aloud, linked recording, search & favorites, and study statistics & rewards.',
+    descZh: '音视频与 OpenList 学习、画面批注与字幕、朗读与局域网语音、录音关联笔记、全局搜索与收藏，以及学习统计 DNA、积分、自定义奖励、补签守护与排行榜。',
+    descEn: 'Audio/video & OpenList learning, screen ink & subtitles, read-aloud, linked recording, search & favorites, plus study stats & DNA, points, custom rewards, streak guards, and leaderboard.',
   },
   {
     slug: 'sync',
@@ -123,8 +123,8 @@ const GUIDE_PAGES = [
     navEn: 'Account, Settings, Shortcuts & FAQ',
     titleZh: '账号、设置、快捷键与常见问题 — KineX 使用手册',
     titleEn: 'Account, Settings, Shortcuts & FAQ — KineX Guide',
-    descZh: 'KineX 账号与激活码、反馈与进度看板、版本更新、12 项设置、插件安装入门、开发者诊断模式、触控手势、全套快捷键与常见问题。',
-    descEn: 'Account & activation codes, feedback, updates, settings tabs, plugins overview, developer diagnostics, gestures, shortcuts, and FAQ.',
+    descZh: 'KineX 账号与激活码、反馈与进度看板、版本更新、14 项设置、插件安装入门、开发者诊断模式、手写笔与触控手势、全套快捷键与常见问题。',
+    descEn: 'Account & activation codes, feedback, updates, 14 settings tabs, plugins overview, developer diagnostics, stylus & gestures, full shortcuts, and FAQ.',
   },
 ];
 

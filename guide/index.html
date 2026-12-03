@@ -81,8 +81,8 @@
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · 使用手册 · 01</span></p>
     <h1>KineX 跃知 · 快速入门与使用手册</h1>
-    <p class="lg-lead gd-tag">欢迎使用 KineX：把阅读、无限白板、手写笔迹、FSRS 间隔复习与 AI 研学放进同一个工作区。新手只需跟着下面 <strong>4 个轻巧步骤</strong>，两三分钟就能开始第一篇高效阅读；用熟后再按需翻看后方各章节与开发者文档即可。</p>
-    <p class="lg-lead">本手册基于 <strong>KineX 0.1.0-beta.8</strong> 编写。点击左侧或下方章节卡片可进入专题；老书签（如 <code>guide/#sync</code>）会自动跳转到新页面。</p>
+    <p class="lg-lead gd-tag">欢迎使用 KineX：把阅读、无限白板、手写笔迹、FSRS 间隔复习与 AI 研学放进同一个工作区。新手只需跟着下面 <strong>4 个轻巧步骤</strong>，两三分钟就能开始第一篇高效阅读；用熟后再按需翻看各专题章节与开发者文档即可。</p>
+    <p class="lg-lead">本手册基于 <strong>KineX 0.1.0-beta.8</strong> 编写。点击左侧或下方章节卡片可进入专题；老书签（如 <code>guide/#sync</code>）会自动跳转到对应新页面。</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -104,7 +104,7 @@
     <ol>
         <li><a href="#quick-start"><i>01</i><span>三分钟快速入门：4 步开始第一篇阅读</span></a></li>
         <li><a href="#chapters"><i>02</i><span>手册章节导航</span></a></li>
-        <li><a href="#workspace"><i>03</i><span>三栏工作区与顶栏收纳设计</span></a></li>
+        <li><a href="#workspace"><i>03</i><span>三栏工作区、多窗格分屏与顶栏收纳</span></a></li>
         <li><a href="#mobile"><i>04</i><span>手机与平板专属交互与手势</span></a></li>
     </ol>
   </nav>
@@ -118,35 +118,104 @@
   <source src="assets/v01-first-excerpt-h264.mp4" type="video/mp4">
 </video>
 <p class="gd-cap">不到一分钟看完核心操作：建好阅读主题 → 导入材料 → 划线摘录成白板卡片 → 点击卡片页码标签随时回到原文。</p>
-<h3 id="home">第 1 步 · 新建一个阅读主题</h3>
+<h3>核心概念与结构关系</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:left">名称</th>
+<th style="text-align:left">用来做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>工作空间（Workspace）</strong></td>
+<td style="text-align:left">保存一整套阅读主题、素材、白板、闪卡与学习记录（支持桌面端挂载本地文件夹并建多个工作空间）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>阅读主题（Theme）</strong></td>
+<td style="text-align:left">围绕一本书、一门课或一个研究课题组织的专属“书房”</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>素材（Material）</strong></td>
+<td style="text-align:left">主题里的书籍、文档、网页副本、图片、音频和视频等学习材料</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>阅读区（Reader）</strong></td>
+<td style="text-align:left">查看原文、播放音视频、划线标注、手写批注与摘录</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>白板（Whiteboard）</strong></td>
+<td style="text-align:left">摆放摘录卡、笔记卡、画纸、图片、手写笔迹、学习路线与关系连线</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>闪卡（Flashcards）</strong></td>
+<td style="text-align:left">用 Topic 安排渐进阅读/写作，用 Item 按 FSRS 曲线主动回忆复习</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="dg"><svg data-dg="flowchart-v2" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 794.119140625 385.6000061035156" style="max-width:794px" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="100%" id="zh-dgab786a7efe5dad41"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgab786a7efe5dad41_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgab786a7efe5dad41_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgab786a7efe5dad41_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgab786a7efe5dad41_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="zh-dgab786a7efe5dad41_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="zh-dgab786a7efe5dad41_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#zh-dgab786a7efe5dad41_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_L_T1_0" d="M439.674,50.617L420.813,55.514C401.951,60.411,364.229,70.206,345.367,77.769C326.506,85.333,326.506,90.667,326.506,93.333L326.506,96"></path><path marker-end="url(#zh-dgab786a7efe5dad41_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_L_T2_1" d="M503.674,60L503.674,63.333C503.674,66.667,503.674,73.333,503.674,79.333C503.674,85.333,503.674,90.667,503.674,93.333L503.674,96"></path><path marker-end="url(#zh-dgab786a7efe5dad41_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_L_F_2" d="M567.674,49.18L589.331,54.316C610.989,59.453,654.304,69.727,675.962,77.53C697.619,85.333,697.619,90.667,697.619,93.333L697.619,96"></path><path marker-end="url(#zh-dgab786a7efe5dad41_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_T1_M_3" d="M254.783,145.874L239.069,150.229C223.355,154.583,191.928,163.291,176.214,170.312C160.5,177.333,160.5,182.667,160.5,185.333L160.5,188"></path><path marker-end="url(#zh-dgab786a7efe5dad41_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_T1_W_4" d="M398.229,145.874L413.942,150.229C429.656,154.583,461.084,163.291,476.798,170.312C492.512,177.333,492.512,182.667,492.512,185.333L492.512,188"></path><path marker-end="url(#zh-dgab786a7efe5dad41_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_M_R_5" d="M160.5,261.6L160.5,266.933C160.5,272.267,160.5,282.933,160.5,292.933C160.5,302.933,160.5,312.267,160.5,316.933L160.5,321.6"></path></g><g class="edgeLabels"><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g transform="translate(160.5, 293.5999984741211)" class="edgeLabel"><g transform="translate(-50.5, -12)" class="label"><g><rect height="24" width="101" y="-2" x="-3" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">在阅读区打开</tspan></tspan></text></g></g></g></g><g class="nodes"><g transform="translate(503.673828125, 34)" id="flowchart-L-0" class="node default"><rect height="52" width="128" y="-26" x="-64" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">工作空间</tspan></tspan></text></g></g></g><g transform="translate(326.505859375, 126)" id="flowchart-T1-1" class="node default"><rect height="52" width="143.4453125" y="-26" x="-71.72265625" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">阅读主题</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> A</tspan></tspan></text></g></g></g><g transform="translate(503.673828125, 126)" id="flowchart-T2-3" class="node default"><rect height="52" width="142.890625" y="-26" x="-71.4453125" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">阅读主题</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> B</tspan></tspan></text></g></g></g><g transform="translate(697.619140625, 126)" id="flowchart-F-5" class="node default"><rect height="52" width="177" y="-26" x="-88.5" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">闪卡与学习记录</tspan></tspan></text></g></g></g><g transform="translate(160.5, 226.79999923706055)" id="flowchart-M-7" class="node default"><rect height="69.5999984741211" width="305" y="-34.79999923706055" x="-152.5" style="" class="basic label-container"></rect><g transform="translate(0, -18.799999237060547)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">素材</tspan></tspan><tspan dy="1.1em" y="1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">书籍、文档、网页、图片、音视频</tspan></tspan></text></g></g></g><g transform="translate(492.51171875, 226.79999923706055)" id="flowchart-W-9" class="node default"><rect height="69.5999984741211" width="291.0234375" y="-34.79999923706055" x="-145.51171875" style="" class="basic label-container"></rect><g transform="translate(0, -18.799999237060547)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">白板</tspan></tspan><tspan dy="1.1em" y="1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">主白板</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> +</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> 多层子白板</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> /</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> 引用白板</tspan></tspan></text></g></g></g><g transform="translate(160.5, 351.5999984741211)" id="flowchart-R-11" class="node default"><rect height="52" width="256" y="-26" x="-128" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">阅读区（支持多窗格分屏）</tspan></tspan></text></g></g></g></g></g></g></svg></figure>
+<h3 id="home">第 1 步 · 新建一个阅读主题（认识首页）</h3>
 <p><img loading="lazy" decoding="async" src="assets/p01-home.webp" alt="首页：文件夹树、到期汇总、新建主题与主题卡片封面墙"></p>
-<p class="gd-cap">首页就像你的总书架：把同一本书、一门课或一个研究项目收进同一个 <strong>阅读主题</strong> 里。</p>
+<p class="gd-cap">首页就像你的总书架：把同一本书、一门课或一个研究项目收进同一个 <strong>阅读主题</strong> 里。电脑上单击选中、双击（或按 <code>Enter</code>）打开；触屏单击直接打开。</p>
 <ol>
-<li>打开 KineX 首页，点击 <strong>新建</strong>（桌面上可在主题书架区新建，或左侧文件夹栏按分类建文件夹收纳）；</li>
+<li>打开 KineX 首页，点击 <strong>新建</strong>（当前若位于某个文件夹中会自动归入该文件夹；位于「收藏」页会自动标星收藏）；</li>
 <li>输入主题名称（例如「认知心理学」「英语精读」），点击 <strong>创建</strong>；</li>
 <li>双击主题封面卡（手机端直接点击卡片），立即进入三栏工作区。</li>
 </ol>
+<details class="gd-fold">
+<summary>展开：首页导航栏、概览仪表盘、无限嵌套文件夹与主题维护详解</summary>
+<div class="gd-fold-body">
+<ul>
+<li><strong>左侧 8 大内置页面</strong>：<code>概览</code>（默认）、<code>仓库</code>、<code>收藏</code>、<code>标签</code>、<code>最近</code>（最近打开的 12 个主题）、<code>未分类</code>、<code>丢失材料</code>（存在断链素材的主题）、<code>归档</code>。
+<ul>
+<li>左侧栏可一键折叠为 <code>58 px</code> 极简图标栏（触屏横滑亦可收放），展开时支持拖动调宽；</li>
+<li>点击顶部滑块按钮打开 <strong>导航管理器</strong>，可隐藏非锁定页面、拖拽排序（或用 <code>Alt + ↑ / ↓</code>），也可一键「恢复默认」。</li>
+</ul>
+</li>
+<li><strong>「概览」首页仪表盘</strong>：
+<ul>
+<li><strong>继续阅读</strong>：跨端同步展示最近打开的 4 个主题与上次在读文件，一键「继续」直达；</li>
+<li><strong>今日学习</strong>：显示今日有效时长与每日目标进度条、连续学习天数，以及 <strong>每周读完目标</strong>（<code>0 / 1 / 2 / 3 / 5 / 7</code> 份材料，阅读进度 <code>≥95%</code> 或手动标「读完」自动计入）；下方还会静默提示 <strong>「今天闪卡 N 张 · 查看」</strong>（点击浮窗可按主题复习、「今天不提醒」或「不再提醒」）；</li>
+<li><strong>书架与底部三栏</strong>：按 <code>全部 / 在读 / 想读 / 读完</code> 过滤最近 12 个主题，下方展示 <code>收藏的主题</code>、<code>好久没读</code>（≥14 天未打开）与 <code>最近新增</code>。</li>
+</ul>
+</li>
+<li><strong>无限嵌套文件夹与批量整理</strong>：
+<ul>
+<li>支持无限层级的 <strong>新建子文件夹</strong>、<strong>自定义文件夹颜色</strong>（右键菜单）与折叠全部；删除文件夹时，内部主题会安全移回「未分类」而不丢失；</li>
+<li><strong>拖拽排序与嵌套规则</strong>：桌面拖拽或触屏长按约 <code>0.36 秒</code> 拖向目标文件夹时，按垂直落点分为 3 个热区——<strong>上 28%</strong> 排在其前、<strong>中 44%</strong> 放进子文件夹、<strong>下 28%</strong> 排在其后；按住 <code>Ctrl/Cmd + 单击</code> 可多选主题后批量拖入文件夹、收藏或归档。</li>
+</ul>
+</li>
+<li><strong>首页搜索、3 种视图与主题「详细信息 / 维护」</strong>：
+<ul>
+<li>搜索框支持布尔运算：空格 / <code>&amp;</code> 表示「且」，<code>|</code> 表示「或」，<code>-</code> 表示「排除」；右上角切换 <code>列表视图 / 封面视图 / 网格视图</code>；</li>
+<li>主题右键/长按支持：打开、<strong>详细信息</strong>（右侧检查器）、重命名、收藏、标记阅读状态（在读/想读/读完）、归档、<strong>创建副本</strong>、导出 <code>.kinex</code>、<strong>用数据包替换 / 合并数据包</strong>、<strong>设置封面</strong>（最多选 4 张素材封面拖拽排列，或上传自定义图片生成 WebP 留存沙盒）、删除（删除前自动在版本历史留存 30 天保护点）；</li>
+<li><strong>维护面板</strong>（在主题「详细信息」底部展开）：可下载或一键回滚最近 3 份 <strong>恢复前备份</strong>、批量按文件名 <strong>重新链接丢失材料</strong>，以及扫描并 <strong>清理没用到的文件</strong>。</li>
+</ul>
+</li>
+<li><strong>「标签」总览页</strong>：基于全库共享的层级标签树，点击任意标签（自动包含子标签）即可跨主题汇总展示匹配的 <strong>素材</strong>、<strong>收藏</strong>，并一键调起全局搜索查看匹配的 <strong>白板卡片</strong>。</li>
+</ul>
+</div></details>
 <h3>第 2 步 · 导入你的学习素材</h3>
 <p><img loading="lazy" decoding="async" src="assets/p03-add-menu.webp" alt="导入材料菜单与素材管理面板：导入文件、整个文件夹、添加音视频与网页导入"></p>
 <p class="gd-cap">不用一次性全导完，先把此刻要读的 1 份 PDF、电子书或视频放进来即可。</p>
 <ol>
 <li>在工作区左侧 <strong>素材管理</strong> 栏顶部点击 <strong>+</strong> 号（也可以直接把桌面文件或整个文件夹拖进窗口）；</li>
-<li>选择 <strong>导入文件</strong>（支持 <strong>PDF、EPUB、TXT、Markdown</strong>）或 <strong>添加音视频 / 网页导入</strong>；</li>
+<li>选择 <strong>导入文件</strong>（支持 <strong>PDF、EPUB、MOBI、AZW3、FB2、TXT、HTML、Markdown、常见图片</strong> 及本地音视频）或 <strong>添加音视频 / 添加网页</strong>；</li>
 <li>点击左侧列表中的文件，中间主窗口就会立即打开阅读（或播放视频）。</li>
 </ol>
 <h3>第 3 步 · 边读边划重点，一键摘录到白板</h3>
 <p><img loading="lazy" decoding="async" src="assets/p04-highlight-menu.webp" alt="阅读器选中高亮菜单：多色高亮、摘录到白板、添加评论与朗读入口"></p>
 <p class="gd-cap">划完重点不用复制粘贴：所有摘录卡片自带「原书文件名 + 页码/章节」，永远不会丢出处。</p>
 <ol>
-<li>用鼠标或手指直接在正文中拖动划词；遇到图表、公式或扫描版 PDF 时，切换阅读栏的 <strong>矩形框</strong> 工具框选截图；</li>
+<li>用鼠标或手指直接在正文中拖动划词（触屏长按约 <code>0.3 秒</code> 即可精准取词并拖动调整起止点）；遇到图表、公式或扫描版 PDF 时，切换阅读栏的 <strong>矩形框（<code>R</code>）</strong> 工具框选截图；</li>
 <li>点击弹出菜单中的 <strong>摘录到白板</strong>（或点击颜色标亮后再发送），选中的内容就会立刻变成右侧白板的一张知识卡片；</li>
-<li><strong>懒人小技巧</strong>：把阅读栏切换到 <strong>自动摘录</strong> 工具后，每次划重点松手即自动上白板，连点确认的步骤都省了。</li>
+<li><strong>懒人小技巧</strong>：把阅读栏切换到 <strong>自动摘录（<code>A</code>）</strong> 工具后，每次划重点松手即自动上白板，连点确认的步骤都省了（即使在 100% 全屏阅读模式下也会在本地排队，切回白板时自动按序落盘）。</li>
 </ol>
 <h3>第 4 步 · 在白板上整理思路，随时回跳原文</h3>
 <ol>
-<li>在右侧 <strong>无限白板</strong> 里，直接拖动摘录卡片把相关概念摆到一起，双指或滚轮缩放画布，双击空白处就能写自己的心得短卡；</li>
-<li>选中几张卡片按 <code>Ctrl + G</code> 可组成带虚线/实线外框的知识分组，按 <code>L</code> 连续轻点两张卡片就能拉出关系连线；</li>
-<li>以后复习或回顾白板时，只要点击卡片左下角带页码的 <strong>来源标签</strong>，中间阅读窗会自动平滑滚动并高亮定位回当年摘录的那一段。</li>
+<li>在右侧 <strong>无限白板</strong> 里，直接拖动摘录卡片把相关概念摆到一起（或按住 <strong><code>Alt</code> 拖动</strong> 结构树节点直接插入父子级/调整兄弟顺序），双指或滚轮缩放画布，双击空白处就能写自己的心得短卡；</li>
+<li>选中几张卡片按 <code>Ctrl + G</code> 可组成带实线/虚线外框的知识分组，按 <code>L</code> 连续轻点两张卡片就能拉出关系连线；</li>
+<li>以后复习或回顾白板时，只要点击卡片左侧的 <strong>来源彩条 / 页码标签</strong>，中间阅读窗会自动平滑滚动并高亮闪烁定位回当年摘录的那一段。</li>
 </ol>
 <div class="gd-callout info">
   <strong>走完这 4 步，你已经能顺手用起 KineX 了。</strong>
@@ -160,62 +229,71 @@
   <a class="gd-card" href="reading/">
     <small>CHAPTER · 02</small>
     <strong>主题、素材与阅读</strong>
-    <span>多格式导入、封面视图、自动摘录分组、内置网页阅读窗、14 平台在线视频封面卡。</span>
+    <span>全格式导入、共享素材库、多栏阅读与纸张纹理、拖拽高亮进白板树、内置网页窗与 14 平台在线视频。</span>
   </a>
   <a class="gd-card" href="whiteboard/">
     <small>CHAPTER · 03</small>
     <strong>白板与手写笔迹</strong>
-    <span>卡片折叠与尺寸记忆、分组虚线框、结构树拖放、快速双向连接、智能对齐辅助线、7 种真实笔刷。</span>
+    <span>多白板分屏与独立窗、结构树 Alt/触屏重组、卡片折叠与斜杠编辑器、画纸与 6 类 9 笔型、4 种连线与 7 格式导出。</span>
   </a>
   <a class="gd-card" href="recall/">
     <small>CHAPTER · 04</small>
     <strong>闪卡、渐进阅读与写作</strong>
-    <span>FSRS 记忆曲线、Topic vs Item、渐进阅读与写作流程、优先级排期与复习工具栏定制。</span>
+    <span>FSRS-6 与学习科学、4 类内容载体（含多边形遮挡）、30 天积压分流、渐进写作合并、工作量预测与参数优化。</span>
   </a>
   <a class="gd-card" href="ai/">
     <small>CHAPTER · 05</small>
     <strong>AI 研学、对话与学习路线</strong>
-    <span>AI 研学（伴读/防剧透自测/5 版式总结/主题阅读/外挂章节）、AI 对话、学习路线白板、MCP 与 AI 收件箱。</span>
+    <span>防剧透自测与音频导听、三轨联网 AI 对话、DAG 学习路线与诊断跳过、本机 MCP 23 工具、局域网 AI 中继与账单统计。</span>
   </a>
   <a class="gd-card" href="media/">
     <small>CHAPTER · 06</small>
     <strong>音视频、朗读、录音与统计</strong>
-    <span>OpenList 流媒体与时间轴笔记、朗读与局域网语音、同步录音、全局搜索、积分体系与年度老友。</span>
+    <span>画面手写聚光灯与 MKV 字幕、朗读与局域网借音、同步录音、正则检索与批量高亮、全局收藏、学习 DNA 与排行榜。</span>
   </a>
   <a class="gd-card" href="sync/">
     <small>CHAPTER · 07</small>
     <strong>工作空间、同步与备份恢复</strong>
-    <span>桌面本地文件夹与 JSON/AI-Study 镜像、E2EE 云同步/S3/WebDAV、零配置局域网互传与数据历史。</span>
+    <span>本地文件夹与 20+ 网盘拦截、E2EE 云同步/S3/WebDAV、零配置局域网互传、`.kinex` 与 `.zip` 备份、7 级数据历史。</span>
   </a>
   <a class="gd-card" href="settings/">
     <small>CHAPTER · 08</small>
     <strong>账号、设置、快捷键与 FAQ</strong>
-    <span>账号激活、版本更新、14 项设置总览、插件入门、开发者诊断模式、触控手势、全套快捷键与常见问答。</span>
+    <span>账号与 14 天代续期验证、反馈与更新、14 项设置分栏、手写笔侧键与触控手势全表、115+ 全套快捷键与常见问题。</span>
   </a>
 </div>
 <div class="gd-signpost">
   <div>
     <small>OPEN ECOSYSTEM · FOR DEVELOPERS & ADVANCED USERS</small>
     <strong>想给 KineX 安装扩展插件、连接本机 MCP 助手，或开发自定义功能？</strong>
-    <p>查看独立的开发者与插件中心：了解 <code>.kxplugin</code> 安装方法、7 个官方参考插件、Plugin API v1.1 接口规范与本机 MCP 服务端（<code>127.0.0.1:45129/mcp</code>）。</p>
+    <p>查看独立的开发者与插件中心：了解 <code>.kxplugin</code> 安装方法、8 款官方实用扩展、Plugin API v1.2 接口规范与本机 MCP 服务端（<code>127.0.0.1:45129/mcp</code>）。</p>
   </div>
   <a class="gd-btn" href="../developers/">进入插件与开放接口文档 →</a>
 </div>
     </section>
 
     <section id="workspace">
-      <h2><span class="no">03</span><span class="h2-txt">三栏工作区与顶栏收纳设计</span></h2>
+      <h2><span class="no">03</span><span class="h2-txt">三栏工作区、多窗格分屏与顶栏收纳</span></h2>
 <p><img loading="lazy" decoding="async" src="assets/p02-workspace.webp" alt="三栏工作区：左侧素材管理、中间阅读与视频播放器、右侧无限白板及顶栏高频入口"></p>
 <p class="gd-cap">一个主题就是一块完整的书桌：左栏管理材料、目录与笔记，中间阅读或看课，右侧在无限白板上整理与构思。</p>
 <ul>
-<li><strong>可自由拆分与互换布局</strong>：拖动分割线即可调整阅读区与白板区比例，或点击顶栏布局按钮切换左右/上下排列，也能随时一键放大只看其中一边（或将白板拖出为独立窗口）。</li>
-<li><strong>顶栏自定义与收纳抽屉（<code>…</code>）</strong>：默认只在右上角固定最常用的入口（如 <strong>闪卡</strong>、<strong>设置</strong>），其余入口（如 <strong>AI 研学</strong>、<strong>AI 对话</strong>、<strong>数据历史</strong>、<strong>同步</strong>、<strong>搜索</strong>、<strong>统计</strong>）收在顶栏 <strong><code>…</code>（更多）</strong> 菜单内；菜单内支持勾选固定到顶栏或上下拖拽排序，当<strong>资料库同步</strong>出错或存在未同步变更时会自动探头提醒。</li>
+<li><strong>一步切换布局与分割线手势</strong>：
+<ul>
+<li>快捷键：<code>Alt + 1</code>（100% 阅读区，再按回并排）、<code>Alt + 2</code>（并排）、<code>Alt + 3</code>（100% 白板，再按回并排）、<code>Alt + Q</code>（在阅读区与白板之间切换）、<code>Alt + \</code>（左右 / 上下排列）、<code>Alt + Shift + \</code>（互换阅读区与白板位置）；</li>
+<li>分割线：拖动主分割线超过边缘 <strong><code>40 px</code></strong> 自动吸附进 100% 全屏；在全屏模式下从屏幕边缘内拉 <strong><code>32 px</code></strong> 恢复并排；<strong>双击分割线</strong>直接恢复 50/50 对半。</li>
+<li><strong>跨区跳转回程胶囊</strong>：在 100% 白板点击来源跳转到 100% 阅读区时，底部会出现 12 秒 <strong>「返回白板」</strong> 快捷条（反向跳转出现 <strong>「返回阅读」</strong>）；在 100% 阅读区摘录时底部提示 <strong>「已摘到白板 · 看一下」</strong>。</li>
+</ul>
+</li>
+<li><strong>多窗格阅读分屏（任意嵌套对照）</strong>：从左侧素材栏直接把文档拖向阅读区，或拖动某个阅读窗格的标题栏，悬停到另一窗格的 <strong>上 / 下 / 左 / 右（拆分）/ 中央（替换）</strong> 五个热区即可并排/上下对照多份材料，每个窗格支持独立的 <code>1–4</code> 栏/页排版。</li>
+<li><strong>独立弹出白板窗口（多屏协同）</strong>：桌面端支持将白板弹出到第二块显示器独立操作（自动记忆多屏窗口位置与尺寸），主窗顶栏会出现 <strong>「切换到白板窗口 / 收回白板到主窗口」</strong> 胶囊，且支持<strong>直接把主窗阅读区的摘录跨屏拖进独立白板窗口</strong>。</li>
+<li><strong>桌面左下角悬浮控制钮</strong>：阅读区左下角提供可自由拖动位置的「管理面板」与「100% 阅读区」悬浮按钮，右键按钮可复位回左下角。</li>
+<li><strong>顶栏 12 项入口与收纳抽屉（<code>…</code>）</strong>：默认只在右上角固定最常用的入口（如 <strong>闪卡</strong>、<strong>设置</strong>），其余入口（<strong>AI 研学、AI 对话、全局搜索、全局收藏、学习统计、同步、录音、布局、主题外观、数据历史</strong>）收在 <strong><code>…</code></strong> 内；点开可一键钉选、进入 <strong>「整理顶栏」</strong> 拖拽排序，当同步出错或存在待处理项时会自动探头到顶栏提醒。</li>
 </ul>
     </section>
 
     <section id="mobile">
       <h2><span class="no">04</span><span class="h2-txt">手机与平板专属交互与手势</span></h2>
-<p>针对单手握持与平板触控，KineX 为移动端单独设计了一整套极窄顶条手势与 1:1 跟手滑动抽屉——不占屏幕阅读面积，也能瞬切全屏白板、拉出素材与 AI 面板。</p>
+<p>针对单手握持与平板触控，KineX 为移动端单独设计了首页底栏、极窄顶条手势、<strong>阅读条</strong>、<strong>侧边悬浮停靠钮</strong> 与 <strong>1:1 跟手滑动抽屉</strong>——不占屏幕阅读面积，也能瞬切全屏白板、拉出素材与 AI 面板。</p>
 <div class="gd-phone-videos">
   <figure>
     <video class="phone" controls preload="none" playsinline poster="assets/v08-mobile-gestures.webp">
@@ -232,12 +310,19 @@
     <figcaption>随身阅读与碎片复习：划线摘录入白板、底部页码滑块切换与 FSRS 到期闪卡跟进。</figcaption>
   </figure>
 </div>
+<h3>手机首页底栏、阅读条（Tap Bar）与悬浮停靠钮</h3>
+<ul>
+<li><strong>手机首页底部标签栏</strong>：<code>概览 · 仓库 · 收藏 · 最近 · 更多</code>；点击 <strong>更多</strong> 从左侧滑出完整导航抽屉（含标签、未分类、丢失材料、归档与全部嵌套文件夹）。</li>
+<li><strong>阅读条（点页面中央唤出）</strong>：在阅读正文中央（避开高亮与链接）单指轻点，底部弹出紧凑 <strong>阅读条</strong>：<code>目录 · 素材 · 进度滑块 · 排版 · 朗读 · 白板</code>；拖动进度可即时预览跳转，3 秒无操作或再次轻点页面自动收起。</li>
+<li><strong>侧边悬浮停靠钮</strong>：阅读区边缘附有半透明小箭头停靠钮，轻点展开「管理面板」与「100% 阅读区」，3 秒自动折叠；可按住上下或跨侧拖动吸附，长按/右键复位。</li>
+<li><strong>安卓分级返回键</strong>：按手机系统返回键时，会从上到下依次关闭弹窗 → 抽屉 → 设置子页，最后再退出主题回到首页，不会误触直接退出。</li>
+</ul>
 <h3>顶部细条：左右滑瞬切 100% 阅读区 / 白板 &amp; 下拉面板</h3>
 <p><img loading="lazy" decoding="async" src="assets/p13a-mobile-strip-swipe.webp" alt="顶部细条交互：左右轻扫至少 48px 瞬切 100% 阅读区与 100% 白板，轻点或下拉展开操作栏"></p>
 <p class="gd-cap">手机端阅读工作区顶部只保留一条 18 px 极窄细条：左右两端分别固定 <strong>首页</strong> 与 <strong>消息铃铛</strong>，中央胶囊负责手势调度。</p>
 <ul>
 <li><strong>顶部细条左右滑（<code>≥48 px</code>）直达全屏</strong>：在顶条区域横向轻扫即可在 <strong>100% 阅读区</strong> 与 <strong>100% 白板</strong> 之间一键互切（不经过狭窄的手机分屏）；再次反向扫动立刻切回（可在 <strong>设置 → 触控手势 → 顶部窄条左右滑</strong> 自定义动作）。</li>
-<li><strong>轻点或向下拉（<code>≥14 px</code>）展开操作栏</strong>：呼出布局选择与工具面板；处于背景 <strong>录音中</strong> 时，顶条中央会变为红色实时计时胶囊，轻点即可直接打开录音窗。</li>
+<li><strong>轻点或向下拉（<code>≥14 px</code>）展开操作栏</strong>：呼出布局选择（<code>阅读 / 分屏 / 白板</code>）与工具面板；处于背景 <strong>录音中</strong> 时，顶条中央会变为红色实时计时胶囊，轻点即可直接打开录音窗。</li>
 </ul>
 <h3>细条菜单长按自定义按钮排序</h3>
 <p><img loading="lazy" decoding="async" src="assets/p13b-mobile-strip-reorder.webp" alt="细条菜单长按重排：长按 0.3 秒浮起毛玻璃预览卡，支持同栏排序、居中替换与拖入挤出"></p>
@@ -278,8 +363,8 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>手机 / 平板</strong></td>
-<td style="text-align:left">阅读区 <strong>左→右滑</strong> / <strong>右→左滑</strong></td>
-<td style="text-align:left">1:1 跟手呼出 <strong>素材·目录·笔记</strong> / <strong>AI 研学·对话</strong> 抽屉</td>
+<td style="text-align:left">阅读区 <strong>轻点中央</strong> / <strong>左→右滑</strong> / <strong>右→左滑</strong></td>
+<td style="text-align:left">呼出 <strong>阅读条</strong> / 1:1 拉出 <strong>素材·目录·笔记</strong> / <strong>AI 研学·对话</strong> 抽屉</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>手机 / 平板</strong></td>
@@ -294,11 +379,11 @@
 <tr>
 <td style="text-align:left"><strong>平板</strong></td>
 <td style="text-align:left"><strong>收起 / 展开顶栏 &amp;「整理顶栏」</strong></td>
-<td style="text-align:left">点顶栏向上箭头收起成极简细条省空间；「…」→「整理顶栏」可钉选最多 6 个图标</td>
+<td style="text-align:left">点顶栏向上箭头收起成极简细条省空间；「…」→「整理顶栏」可钉选最多 6 个图标（手机 4 个）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>双端 / 分屏</strong></td>
-<td style="text-align:left"><strong>分屏分割线拖出 40 px / 边缘拖回 / 双击</strong></td>
+<td style="text-align:left"><strong>分屏分割线拖出 40 px / 边缘拖回 32 px / 双击</strong></td>
 <td style="text-align:left">过边界吸附进全屏；从屏幕边缘拖回恢复分屏；双击居中复位</td>
 </tr>
 <tr>
@@ -340,7 +425,7 @@
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · User Guide · 01</span></p>
     <h1>KineX · Quick Start &amp; User Guide</h1>
-    <p class="lg-lead gd-tag">Welcome to KineX: reading, infinite whiteboards, handwritten ink, FSRS spaced repetition, and AI study in one cohesive workspace. Follow the <strong>4 lightweight steps</strong> below to start reading and excerpting in just a couple of minutes—explore deeper chapters whenever you need them.</p>
+    <p class="lg-lead gd-tag">Welcome to KineX: reading, infinite whiteboards, handwritten ink, FSRS spaced repetition, and AI study in one cohesive workspace. Follow the <strong>4 lightweight steps</strong> below to start reading and excerpting in just a couple of minutes—explore deeper chapters and Developer Docs whenever you need them.</p>
     <p class="lg-lead">Written for <strong>KineX 0.1.0-beta.8</strong>. Browse chapters below; legacy URL bookmarks (such as <code>guide/#en-sync</code>) automatically redirect to their new page.</p>
     
   </header>
@@ -363,7 +448,7 @@
     <ol>
         <li><a href="#en-quick-start"><i>01</i><span>Quick Start: Begin Reading in 4 Simple Steps</span></a></li>
         <li><a href="#en-chapters"><i>02</i><span>Guide Chapters</span></a></li>
-        <li><a href="#en-workspace"><i>03</i><span>Three-Column Workspace &amp; Action Tray</span></a></li>
+        <li><a href="#en-workspace"><i>03</i><span>Three-Column Workspace, Multi-Pane Splits &amp; Action Tray</span></a></li>
         <li><a href="#en-mobile"><i>04</i><span>Phone &amp; Tablet Exclusive Controls &amp; Gestures</span></a></li>
     </ol>
   </nav>
@@ -377,35 +462,104 @@
   <source src="assets/en/v01-first-excerpt-h264.mp4" type="video/mp4">
 </video>
 <p class="gd-cap">See the essentials in under a minute: create a reading theme, import materials, excerpt passages onto the whiteboard, and click back to the exact source page anytime.</p>
-<h3 id="en-home">Step 1 · Create a Reading Theme</h3>
+<h3>Core Concepts &amp; Workspace Hierarchy</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:left">Term</th>
+<th style="text-align:left">What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Workspace</strong></td>
+<td style="text-align:left">Stores an entire collection of themes, materials, whiteboards, flashcards, and study logs (mounts a local folder on desktop; supports multiple workspaces)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Reading Theme</strong></td>
+<td style="text-align:left">A dedicated project desk organizing books, papers, web copies, and lectures around one subject</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Material</strong></td>
+<td style="text-align:left">Books, documents, web snapshots, standalone images, audio, and video inside a theme</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Reader</strong></td>
+<td style="text-align:left">Center pane for reading text, playing media, highlighting, annotating, and excerpting</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Whiteboard</strong></td>
+<td style="text-align:left">Infinite canvas for excerpt cards, Markdown notes, paper cards, ink strokes, learning paths, and links</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Flashcards</strong></td>
+<td style="text-align:left">FSRS-6 active-recall Items and incremental reading/writing Topics</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="dg"><svg data-dg="flowchart-v2" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 890.333984375 420.79998779296875" style="max-width:890px" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="100%" id="en-dg6f9e9cead9e019af"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dg6f9e9cead9e019af_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dg6f9e9cead9e019af_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dg6f9e9cead9e019af_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dg6f9e9cead9e019af_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="en-dg6f9e9cead9e019af_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="en-dg6f9e9cead9e019af_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#en-dg6f9e9cead9e019af_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_L_T1_0" d="M421.904,54.689L406.749,58.907C391.593,63.126,361.282,71.563,346.126,78.448C330.971,85.333,330.971,90.667,330.971,93.333L330.971,96"></path><path marker-end="url(#en-dg6f9e9cead9e019af_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_L_T2_1" d="M496.232,60L496.232,63.333C496.232,66.667,496.232,73.333,496.232,79.333C496.232,85.333,496.232,90.667,496.232,93.333L496.232,96"></path><path marker-end="url(#en-dg6f9e9cead9e019af_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_L_F_2" d="M570.561,48.082L598.639,53.402C626.717,58.721,682.873,69.361,710.951,77.347C739.029,85.333,739.029,90.667,739.029,93.333L739.029,96"></path><path marker-end="url(#en-dg6f9e9cead9e019af_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_T1_M_3" d="M265.201,144.504L248.912,149.086C232.624,153.669,200.046,162.835,183.757,171.551C167.469,180.267,167.469,188.533,167.469,192.667L167.469,196.8"></path><path marker-end="url(#en-dg6f9e9cead9e019af_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_T1_W_4" d="M396.74,144.504L413.029,149.086C429.318,153.669,461.895,162.835,478.184,170.084C494.473,177.333,494.473,182.667,494.473,185.333L494.473,188"></path><path marker-end="url(#en-dg6f9e9cead9e019af_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_M_R_5" d="M167.469,270.4L167.469,277.2C167.469,284,167.469,297.6,167.469,309.067C167.469,320.533,167.469,329.867,167.469,334.533L167.469,339.2"></path></g><g class="edgeLabels"><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g transform="translate(167.46875, 311.1999969482422)" class="edgeLabel"><g transform="translate(-59.94834899902344, -12)" class="label"><g><rect height="24" width="119.89669799804688" y="-2" x="-2" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Open</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> in</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Reader</tspan></tspan></text></g></g></g></g><g class="nodes"><g transform="translate(496.232421875, 34)" id="flowchart-L-12" class="node default"><rect height="52" width="148.65625" y="-26" x="-74.328125" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Workspace</tspan></tspan></text></g></g></g><g transform="translate(330.970703125, 126)" id="flowchart-T1-13" class="node default"><rect height="52" width="131.5390625" y="-26" x="-65.76953125" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Theme</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> A</tspan></tspan></text></g></g></g><g transform="translate(496.232421875, 126)" id="flowchart-T2-15" class="node default"><rect height="52" width="130.984375" y="-26" x="-65.4921875" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Theme</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> B</tspan></tspan></text></g></g></g><g transform="translate(739.029296875, 126)" id="flowchart-F-17" class="node default"><rect height="52" width="286.609375" y="-26" x="-143.3046875" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Flashcards</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> &amp;amp;</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Study</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Logs</tspan></tspan></text></g></g></g><g transform="translate(167.46875, 235.5999984741211)" id="flowchart-M-19" class="node default"><rect height="69.5999984741211" width="318.9375" y="-34.79999923706055" x="-159.46875" style="" class="basic label-container"></rect><g transform="translate(0, -18.799999237060547)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Materials</tspan></tspan><tspan dy="1.1em" y="1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Books,</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Docs,</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Web,</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Images,</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Media</tspan></tspan></text></g></g></g><g transform="translate(494.47265625, 235.5999984741211)" id="flowchart-W-21" class="node default"><rect height="87.19999694824219" width="267.0703125" y="-43.599998474121094" x="-133.53515625" style="" class="basic label-container"></rect><g transform="translate(0, -27.599998474121094)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Whiteboard</tspan></tspan><tspan dy="1.1em" y="1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Main</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> board</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> +</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Sub-boards</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> /</tspan></tspan><tspan dy="1.1em" y="2.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">References</tspan></tspan></text></g></g></g><g transform="translate(167.46875, 377.99999618530273)" id="flowchart-R-23" class="node default"><rect height="69.5999984741211" width="246.89236450195312" y="-34.79999923706055" x="-123.44618225097656" style="" class="basic label-container"></rect><g transform="translate(0, -18.799999237060547)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Reader</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> (Multi-pane</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Split</tspan></tspan><tspan dy="1.1em" y="1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Supported)</tspan></tspan></text></g></g></g></g></g></g></svg></figure>
+<h3 id="en-home">Step 1 · Create a Reading Theme (Explore Home)</h3>
 <p><img loading="lazy" decoding="async" src="assets/en/p01-home.webp" alt="Home overview showing folder tree, due queue, theme cards, search, and Data History"></p>
-<p class="gd-cap">Home acts as your project bookshelf: group books, papers, notes, and lectures for one subject inside a single <strong>Reading Theme</strong>.</p>
+<p class="gd-cap">Home acts as your project bookshelf: group books, papers, notes, and lectures for one subject inside a single <strong>Reading Theme</strong>. On desktop, single-click selects and double-click (or <code>Enter</code>) opens; on touchscreens, a single tap opens.</p>
 <ol>
-<li>On Home, click <strong>New</strong> to add a reading theme (or organize themes inside nested sidebar folders);</li>
+<li>On Home, click <strong>New</strong> to add a reading theme (creating inside a folder assigns it there; creating in <strong>Favorites</strong> stars it automatically);</li>
 <li>Give it a clear title (such as <em>&quot;Cognitive Psychology&quot;</em> or <em>&quot;Machine Learning&quot;</em>) and click <strong>Create</strong>;</li>
-<li>Double-click the cover card (single-tap on phones) to open its integrated study workspace.</li>
+<li>Double-click the cover card (single-tap on phones) to open its integrated workspace.</li>
 </ol>
+<details class="gd-fold">
+<summary>Expand: Home Navigation Rail, Overview Dashboard, Nested Folders & Theme Maintenance</summary>
+<div class="gd-fold-body">
+<ul>
+<li><strong>8 Built-In Root Navigation Pages</strong>: <code>Overview</code> (default), <code>Repository</code>, <code>Favorites</code>, <code>Tags</code>, <code>Recent</code> (last 12 opened themes), <code>Unclassified</code>, <code>Missing Materials</code>, and <code>Archived</code>.
+<ul>
+<li>Collapse the sidebar into a <code>58 px</code> icon rail (or swipe horizontally on touchscreens) and drag its divider to resize width;</li>
+<li>Open <strong>Navigation Manager</strong> from the header sliders button to hide non-locked items, reorder via drag or <code>Alt + ↑ / ↓</code>, or restore defaults.</li>
+</ul>
+</li>
+<li><strong>Overview Dashboard</strong>:
+<ul>
+<li><strong>Continue Reading</strong>: Syncs your 4 most recently opened themes and last active documents across devices with one-click <strong>Continue</strong>;</li>
+<li><strong>Today's Learning</strong>: Shows today's focus time vs. daily goal bar, current/best streak, plus your <strong>Weekly Reading Goal</strong> (<code>0 / 1 / 2 / 3 / 5 / 7</code> materials per week; reading progress <code>≥95%</code> or manually marking <strong>Finished</strong> counts automatically). Also surfaces a quiet <strong>Due Flashcards</strong> link opening a per-theme due dialog (<strong>Review These</strong>, <strong>Review All</strong>, <strong>Hide Today</strong>, or <strong>Don't Remind</strong>);</li>
+<li><strong>Bookshelf &amp; Bottom Cards</strong>: Filter your 12 most recent themes by <code>All / Reading / Want to Read / Done</code>, alongside <strong>Starred Themes</strong>, <strong>Haven't Read Lately</strong> (≥14 days idle), and <strong>Recently Added</strong>.</li>
+</ul>
+</li>
+<li><strong>Unlimited Nested Folders &amp; Multi-Select Drag</strong>:
+<ul>
+<li>Right-click any folder to <strong>Rename</strong>, <strong>New Subfolder</strong>, change <strong>Folder Color</strong>, or <strong>Delete</strong> (contained themes return safely to <code>Unclassified</code>);</li>
+<li>Dragging folders on desktop—or holding <code>360 ms</code> on touch—uses 3 vertical drop zones: <strong>top 28%</strong> (insert before), <strong>middle 44%</strong> (nest inside), <strong>bottom 28%</strong> (insert after). Hold <code>Ctrl/Cmd + Click</code> to multi-select themes and drop them onto folders, Favorites, or Archive.</li>
+</ul>
+</li>
+<li><strong>Search Syntax, 3 Views &amp; Theme Inspector / Maintenance</strong>:
+<ul>
+<li>Home search supports boolean operators (<code>&amp;</code> / space = AND, <code>|</code> = OR, <code>-</code> = exclude); switch between <strong>List</strong>, <strong>Cover</strong>, and <strong>Grid</strong> views;</li>
+<li>Theme context menu &amp; right-side <strong>Inspector</strong> offer <strong>Duplicate</strong>, <strong>Export <code>.kinex</code></strong>, <strong>Replace / Merge Package</strong>, <strong>Set Cover</strong> (pick &amp; drag up to 4 material covers, or upload custom WebP images kept in theme storage), and <strong>Delete</strong> (auto-creates a 30-day version-history backup first);</li>
+<li><strong>Maintenance</strong> (inside Inspector): Download or roll back to the last 3 <strong>Pre-restore Backups</strong>, batch <strong>Relink Missing Materials</strong> by filename, or scan &amp; <strong>Clean Unused Files</strong>.</li>
+</ul>
+</li>
+<li><strong>Home Tag Browser</strong>: Browse the library-wide hierarchical tag tree; clicking any tag (including sub-tags) aggregates matching <strong>Materials</strong> and <strong>Favorites</strong> across themes and jumps to Global Search for matching <strong>Whiteboard Cards</strong>.</li>
+</ul>
+</div></details>
 <h3>Step 2 · Import Your Reading Materials</h3>
 <p><img loading="lazy" decoding="async" src="assets/en/p03-add-menu.webp" alt="Import menu and Materials sidebar showing files, folders, media sources, and web import"></p>
 <p class="gd-cap">No need to set up everything upfront—start with just the one PDF, EPUB, or video you want to read today.</p>
 <ol>
 <li>Click <strong>+</strong> at the top of the left <strong>Materials</strong> sidebar (or drag and drop files or entire folders anywhere into the window);</li>
-<li>Choose <strong>Import materials</strong> (<strong>PDF, EPUB, TXT, Markdown</strong>), <strong>Add media source</strong>, or <strong>Import web article</strong>;</li>
+<li>Choose <strong>Import materials</strong> (<strong>PDF, EPUB, MOBI, AZW3, FB2, TXT, HTML, Markdown, standalone images</strong>, or local media), <strong>Add media source</strong>, or <strong>Import web article</strong>;</li>
 <li>Click any file in the left list to open it immediately in the center reader pane.</li>
 </ol>
 <h3>Step 3 · Highlight &amp; Send Excerpts to the Whiteboard</h3>
 <p><img loading="lazy" decoding="async" src="assets/en/p04-highlight-menu.webp" alt="Reader highlight action menu showing color swatches, Excerpt to Board, Comment, and Read Aloud"></p>
 <p class="gd-cap">No manual copy-pasting needed—every excerpt card permanently remembers its exact book title and source page or timestamp.</p>
 <ol>
-<li>Drag across any passage with your mouse or finger—or switch the reader toolbar to <strong>Rectangle</strong> to crop figures, equations, or scanned pages;</li>
+<li>Drag across any passage with your mouse or finger (touch/stylus holds <code>0.3 s</code> to select cleanly by word with drag handles)—or switch the reader toolbar to <strong>Rectangle (<code>R</code>)</strong> to crop figures, equations, or scanned pages;</li>
 <li>Tap <strong>Excerpt to Board</strong> (or pick a highlight color) in the floating popover to drop that snippet onto your right-side whiteboard;</li>
-<li><strong>Shortcut tip</strong>: Switch to the <strong>Auto-Excerpt</strong> tool so every highlight automatically creates a linked whiteboard card the instant you release!</li>
+<li><strong>Shortcut tip</strong>: Switch to the <strong>Auto-Excerpt (<code>A</code>)</strong> tool so every highlight automatically creates a linked whiteboard card the instant you release—even in 100% Reader mode, excerpts queue locally and land in order when you switch back to the board.</li>
 </ol>
 <h3>Step 4 · Arrange Cards on Your Board &amp; Jump Back Anytime</h3>
 <ol>
-<li>On the infinite <strong>Whiteboard</strong>, drag related excerpts together, zoom smoothly with scroll or pinch gestures, and double-click blank canvas to jot down your own quick thoughts;</li>
-<li>Press <code>Ctrl + G</code> to wrap selected cards into dashed or solid groups, or press <code>L</code> and click two cards to draw quick bidirectional links;</li>
-<li>Later, clicking any card's source badge immediately scrolls the reader back to that exact page and briefly flashes the original quote.</li>
+<li>On the infinite <strong>Whiteboard</strong>, drag related excerpts together (or <strong><code>Alt</code>-drag</strong> structure nodes to reparent, detach, or reorder with live tree preview), zoom smoothly with scroll or pinch gestures, and double-click blank canvas to jot down quick notes;</li>
+<li>Press <code>Ctrl + G</code> to wrap selected cards into solid or dashed groups, or press <code>L</code> and click two cards to draw quick bidirectional links;</li>
+<li>Later, clicking any card's left <strong>source stripe / page badge</strong> immediately scrolls the reader back to that exact page and briefly flashes the original quote.</li>
 </ol>
 <div class="gd-callout info">
   <strong>That's all you need for everyday reading and note-taking.</strong>
@@ -419,62 +573,71 @@
   <a class="gd-card" href="reading/">
     <small>CHAPTER · 02</small>
     <strong>Themes, Materials & Reading</strong>
-    <span>Multi-format import, cover grid sizing, auto-excerpt groups, built-in Web Reader, and 14-platform online video cards.</span>
+    <span>All formats, Shared Library, multi-column typography & paper textures, drag-to-board trees, Web Reader, and 14 video platforms.</span>
   </a>
   <a class="gd-card" href="whiteboard/">
     <small>CHAPTER · 03</small>
     <strong>Whiteboard & Ink</strong>
-    <span>Collapsible cards & remembered sizes, dashed group frames, structure moves, quick hand-drawn links, smart guides, and 7 brushes.</span>
+    <span>Multi-board splits & detached windows, Alt/touch structure tree drag, Markdown slash editor, Paper cards, 6 brush families (9 pens) & 7 exports.</span>
   </a>
   <a class="gd-card" href="recall/">
     <small>CHAPTER · 04</small>
     <strong>Flashcards & Incremental Reading</strong>
-    <span>FSRS forgetting curve, Topic vs. Item model, incremental reading & writing loops, priority scheduling, and toolbar customization.</span>
+    <span>FSRS-6 & Dunlosky learning science, 4 body types (incl. polygon occlusion), 30-day backlog distribution, incremental writing & parameter optimizer.</span>
   </a>
   <a class="gd-card" href="ai/">
     <small>CHAPTER · 05</small>
     <strong>AI Study, Chat & Learning Path</strong>
-    <span>AI Study (Companion, Anti-Spoiler Self-Test, 5 Summaries, Thematic, Chapters), AI Chat, Roadmap Whiteboard, MCP & Inbox.</span>
+    <span>Anti-spoiler self-test & Audio Overview, 3-track web AI Chat, DAG Roadmap & diagnostic skip, 23 MCP tools, LAN AI Relay & billing.</span>
   </a>
   <a class="gd-card" href="media/">
     <small>CHAPTER · 06</small>
     <strong>Media, Read-Aloud, Recording & Stats</strong>
-    <span>Audio/video & OpenList streaming, read-aloud voices, timestamped voice recordings, search & favorites, points & annual recap.</span>
+    <span>Screen ink spotlight & MKV subtitles, Read-Aloud & LAN voices, linked recording, regex search & batch highlights, Favorites, Study DNA & Leaderboard.</span>
   </a>
   <a class="gd-card" href="sync/">
     <small>CHAPTER · 07</small>
     <strong>Workspace, Sync & Backup</strong>
-    <span>Desktop workspace folders & JSON mirrors, KineX E2EE Cloud/S3/WebDAV, zero-config LAN transfer & Data History.</span>
+    <span>Desktop folders & 20+ blocked cloud drives, E2EE Cloud/S3/WebDAV, zero-config LAN sync, `.kinex`/`.zip` backups & 7-tier Data History.</span>
   </a>
   <a class="gd-card" href="settings/">
     <small>CHAPTER · 08</small>
     <strong>Account, Settings, Shortcuts & FAQ</strong>
-    <span>Activation codes, updates, 14 settings tabs, plugin quickstart, Developer Diagnostics, touch gestures, shortcuts, and FAQ.</span>
+    <span>14-day relayed verification, feedback & updates, 14 settings tabs, stylus side-buttons & touch gestures, 115+ shortcuts & FAQ.</span>
   </a>
 </div>
 <div class="gd-signpost">
   <div>
     <small>OPEN ECOSYSTEM · FOR DEVELOPERS & ADVANCED USERS</small>
     <strong>Looking to install plugins, connect local MCP assistants, or build custom extensions?</strong>
-    <p>Visit the dedicated Developers & Plugins Hub for <code>.kxplugin</code> installation, 7 official reference plugins, Plugin API v1.1 docs, and the Local MCP Server (<code>127.0.0.1:45129/mcp</code>).</p>
+    <p>Visit the dedicated Developers & Plugins Hub for <code>.kxplugin</code> installation, 8 official downloadable plugins, Plugin API v1.2 docs, and the Local MCP Server (<code>127.0.0.1:45129/mcp</code>).</p>
   </div>
   <a class="gd-btn" href="../developers/">Open Plugins & API Docs →</a>
 </div>
     </section>
 
     <section id="en-workspace">
-      <h2><span class="no">03</span><span class="h2-txt">Three-Column Workspace &amp; Action Tray</span></h2>
+      <h2><span class="no">03</span><span class="h2-txt">Three-Column Workspace, Multi-Pane Splits &amp; Action Tray</span></h2>
 <p><img loading="lazy" decoding="async" src="assets/en/p02-workspace.webp" alt="Three-pane workspace: Materials sidebar, PDF reader with highlights, infinite whiteboard, and header tray"></p>
 <p class="gd-cap">One theme works like an integrated study desk: sources and outlines on the left, reader or video player in the center, and infinite whiteboard on the right.</p>
 <ul>
-<li><strong>Flexible Splits &amp; Windows</strong>: Resize panes freely, flip left/right or top/bottom axes, maximize a single pane, or pop the whiteboard out into a standalone window.</li>
-<li><strong>Customizable Header &amp; Overflow Tray (<code>…</code>)</strong>: Common buttons stay pinned top-right while extra tools (<strong>AI Study</strong>, <strong>AI Chat</strong>, <strong>Data History</strong>, <strong>Sync</strong>, <strong>Search</strong>, <strong>Stats</strong>) live inside <strong><code>…</code></strong>, where you can pin and reorder them per device. Sync errors or pending uploads surface automatically in the header.</li>
+<li><strong>One-Step Layout Switching &amp; Divider Gestures</strong>:
+<ul>
+<li>Shortcuts: <code>Alt + 1</code> (100% Reader, press again for split), <code>Alt + 2</code> (Split), <code>Alt + 3</code> (100% Whiteboard, press again for split), <code>Alt + Q</code> (switch pane), <code>Alt + \</code> (horizontal/vertical axis), <code>Alt + Shift + \</code> (swap Reader and Whiteboard sides);</li>
+<li>Divider: Pull <strong><code>≥40 px</code></strong> past an edge to snap full-screen; pull <strong><code>≥32 px</code></strong> inward from the screen edge to restore split; <strong>double-click</strong> the divider to reset 50/50.</li>
+<li><strong>12-Second Return Chips</strong>: Jumping from 100% Whiteboard to an original source shows a <strong>Return to Board</strong> chip (and vice versa <strong>Return to Reader</strong>); excerpting from 100% Reader shows <strong>Excerpted to Board · View</strong>.</li>
+</ul>
+</li>
+<li><strong>Nested Multi-Pane Readers</strong>: Drag any file from the Materials sidebar—or drag an open reader title bar—onto another reader's <strong>top / bottom / left / right (split)</strong> or <strong>center (replace)</strong> drop zone to compare multiple documents side-by-side with independent <code>1–4</code> column/page layouts.</li>
+<li><strong>Detached Whiteboard Window (Desktop)</strong>: Pop the whiteboard out to a second monitor (remembers multi-monitor window geometry), keep a <strong>Switch to Board / Reclaim Board</strong> pill in the main header, and drag excerpts across screens straight onto the detached board.</li>
+<li><strong>Draggable Bottom-Left Float Controls</strong>: Quickly toggle the Sidebar or 100% Reader from the bottom-left dock; drag anywhere in the reader or right-click to reset to the corner.</li>
+<li><strong>12 Header Actions &amp; Overflow Tray (<code>…</code>)</strong>: Common tools (<strong>Flashcards</strong>, <strong>Settings</strong>) stay pinned top-right while <strong>AI Study</strong>, <strong>AI Chat</strong>, <strong>Global Search</strong>, <strong>Favorites</strong>, <strong>Study Stats</strong>, <strong>Sync</strong>, <strong>Recording</strong>, <strong>Layout</strong>, <strong>Theme</strong>, and <strong>Data History</strong> live in <strong><code>…</code></strong>, where you can pin and drag-reorder them per device. Sync alerts surface into the header automatically.</li>
 </ul>
     </section>
 
     <section id="en-mobile">
       <h2><span class="no">04</span><span class="h2-txt">Phone &amp; Tablet Exclusive Controls &amp; Gestures</span></h2>
-<p>Built specifically for one-handed phones and stylus tablets, KineX tucks heavy toolbars away into an <strong>18 px Top Slim Strip</strong> and uses <strong>1:1 finger-tracking horizontal swipe drawers</strong> so you keep maximum reading space without sacrificing speed.</p>
+<p>Built specifically for one-handed phones and stylus tablets, KineX tucks heavy toolbars away into a bottom tab bar, an <strong>18 px Top Slim Strip</strong>, a tap-activated <strong>Reading Bar</strong>, an edge <strong>Float Dock</strong>, and <strong>1:1 finger-tracking horizontal swipe drawers</strong> so you keep maximum reading space without sacrificing speed.</p>
 <div class="gd-phone-videos">
   <figure>
     <video class="phone" controls preload="none" playsinline poster="assets/en/v08-mobile-gestures.webp">
@@ -491,12 +654,19 @@
     <figcaption>Pocket Reading & Quick Review: excerpt lines onto the canvas, jump pages smoothly, and grade due FSRS flashcards.</figcaption>
   </figure>
 </div>
+<h3>Phone Home Bar, Reader Tap Bar &amp; Edge Float Dock</h3>
+<ul>
+<li><strong>Phone Home Bottom Tab Bar</strong>: <code>Overview · Repository · Favorites · Recent · More</code>; tapping <strong>More</strong> slides out the full navigation drawer (Tags, Unclassified, Missing Materials, Archive, and all nested folders).</li>
+<li><strong>Reader Tap Bar</strong>: Tap the center of any reading page (<code>28%–72%</code> width, avoiding links and marks) to summon the floating <strong>Reading Bar</strong> (<code>Outline · Materials · Progress Slider · Typography · Read Aloud · Whiteboard</code>), auto-hiding after 3 seconds or another tap.</li>
+<li><strong>Reader Edge Float Dock</strong>: Translucent chevron anchored to the reader edge—tap to toggle Sidebar or 100% Reader (auto-collapses after 3s), drag vertically or across sides to snap, or long-press/right-click to reset.</li>
+<li><strong>Android Layered System Back</strong>: Pressing hardware Back closes overlays one layer at a time (modals → drawers → settings sub-pages) before exiting a theme to Home.</li>
+</ul>
 <h3>Top Slim Strip: Swipe for 100% Reader ⇄ Whiteboard &amp; Pull Down Panel</h3>
 <p><img loading="lazy" decoding="async" src="assets/en/p13a-mobile-strip-swipe.webp" alt="Top Slim Strip controls: swipe sideways 48px to toggle 100% Reader and 100% Whiteboard, tap or pull down to reveal actions"></p>
 <p class="gd-cap">Phones display an 18 px slim strip across the top of a workspace with <strong>Home</strong> on the left, <strong>Notifications</strong> on the right, and an interactive center handle.</p>
 <ul>
 <li><strong>Swipe Sideways (<code>≥48 px</code>) Across the Top Strip</strong>: Flips directly between <strong>100% Reader</strong> and <strong>100% Whiteboard</strong> without stepping through a cramped phone split view; swipe back anytime to return (customizable under <strong>Settings → Touch Gestures → Top Strip Horizontal Swipe</strong>).</li>
-<li><strong>Tap or Pull Down (<code>≥14 px</code>)</strong>: Drops down the layout segmented bar and action grid. While a voice recording is running, the center handle becomes a glowing live red timer pill—tap it to jump straight into the recording dialog.</li>
+<li><strong>Tap or Pull Down (<code>≥14 px</code>)</strong>: Drops down the layout segmented bar (<code>Reader / Split / Board</code>) and action grid. While a voice recording is running, the center handle becomes a glowing live red timer pill—tap it to jump straight into the recording dialog.</li>
 </ul>
 <h3>Long-Press Drag Reordering Inside the Strip Menu</h3>
 <p><img loading="lazy" decoding="async" src="assets/en/p13b-mobile-strip-reorder.webp" alt="Long-press drag reorder inside the Top Strip menu: hold 0.3s to float a glass preview tile, replace center targets, or squeeze items into More"></p>
@@ -537,8 +707,8 @@
 </tr>
 <tr>
 <td style="text-align:left"><strong>Phone / Tablet</strong></td>
-<td style="text-align:left"><strong>Reader Left→Right / Right→Left Swipe</strong></td>
-<td style="text-align:left">1:1 pull-out drawer for <strong>Materials·Outline·Notes</strong> or <strong>AI Study·Chat</strong></td>
+<td style="text-align:left"><strong>Center Page Tap / Left→Right / Right→Left Swipe</strong></td>
+<td style="text-align:left">Summon <strong>Reading Bar</strong> / 1:1 drawer for <strong>Materials·Outline·Notes</strong> or <strong>AI Study·Chat</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Phone / Tablet</strong></td>
@@ -553,7 +723,7 @@
 <tr>
 <td style="text-align:left"><strong>Tablet</strong></td>
 <td style="text-align:left"><strong>Collapse Header Strip &amp; Customize Top Bar</strong></td>
-<td style="text-align:left">Collapse top bar to a slim phone strip (<code>↑</code>), or pin up to 6 icons (<code>3</code>–<code>4</code> on phones)</td>
+<td style="text-align:left">Collapse top bar to a slim phone strip (<code>↑</code>), or pin up to 6 icons (<code>4</code> on phones)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Both</strong></td>

@@ -78,7 +78,7 @@
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · 使用手册 · 02</span></p>
     <h1>主题、素材与阅读</h1>
-    <p class="lg-lead gd-tag">管理多格式文档、在线视频封面卡、字体排版、划线批注与自动摘录目标分组。</p>
+    <p class="lg-lead gd-tag">管理全格式文档与图片、共享素材库、网页抓取与站点规则、14 平台在线视频封面卡、多栏阅读排版与纸张纹理，以及高亮评论、拖拽进白板树与跨区连线。</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -98,48 +98,72 @@
   <nav class="toc gd-ontoc" aria-label="本页目录">
     <h2>本页目录</h2>
     <ol>
-        <li><a href="#materials"><i>01</i><span>导入材料、文件夹与共享素材库</span></a></li>
+        <li><a href="#materials"><i>01</i><span>导入材料、格式支持、文件夹与共享素材库</span></a></li>
         <li><a href="#pasted-video-cards"><i>02</i><span>内置网页阅读窗与 14 平台在线视频封面卡</span></a></li>
-        <li><a href="#reading"><i>03</i><span>阅读排版、划线菜单、评论与自动摘录分组</span></a></li>
+        <li><a href="#reading"><i>03</i><span>多格式阅读器、高亮评论、拖拽进白板与跨区连线</span></a></li>
     </ol>
   </nav>
   <div class="lg-body">
 
     <section id="materials">
-      <h2><span class="no">01</span><span class="h2-txt">导入材料、文件夹与共享素材库</span></h2>
+      <h2><span class="no">01</span><span class="h2-txt">导入材料、格式支持、文件夹与共享素材库</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/p03-add-menu.webp" alt="导入材料菜单与素材管理面板：导入文件、整个文件夹、添加音视频与网页导入"></p>
-<p class="gd-cap">在左侧 <strong>素材管理</strong> 点击顶部 <strong>+</strong> 号或直接拖拽文件、文件夹进工作区即可导入。</p>
+<p class="gd-cap">在左侧 <strong>素材管理</strong> 点击顶部 <strong>+</strong> 号或直接把文件、文件夹拖进工作区即可导入。</p>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">导入方式</th>
-<th style="text-align:left">适合场景与说明</th>
+<th style="text-align:left">导入入口</th>
+<th style="text-align:left">支持格式与适合场景</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>本地文件与整个文件夹</strong></td>
-<td style="text-align:left">支持 <strong>PDF、EPUB、TXT、Markdown</strong> 及本地音视频；拖拽或选择文件夹时会保留原有目录层级结构。</td>
+<td style="text-align:left"><strong>导入材料</strong></td>
+<td style="text-align:left"><strong>文档与电子书</strong>：<code>PDF</code>、<code>EPUB</code>、<code>MOBI</code>、<code>AZW3</code>、<code>FB2</code>、<code>TXT</code>、<code>HTML/HTM</code>、<code>Markdown</code><br/><strong>独立图片</strong>：<code>PNG</code>、<code>JPG/JPEG</code>、<code>WebP</code>、<code>GIF</code>、<code>SVG</code>、<code>BMP</code>、<code>AVIF</code><br/><strong>本地音视频</strong>：<code>MP4</code>、<code>M4V</code>、<code>WebM</code>、<code>MKV</code>、<code>MOV</code>、<code>AVI</code>、<code>OGV</code> / <code>MP3</code>、<code>M4A</code>、<code>AAC</code>、<code>WAV</code>、<code>FLAC</code>、<code>OGG</code>、<code>OPUS</code><br/><em>(注：受 DRM 保护的电子书不保证可读；<code>.cbz</code> 暂未启用)</em></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>网页导入与在线视频链接</strong></td>
-<td style="text-align:left">粘贴网页文章链接生成干净的可离线阅读副本，或直接在白板 / 媒体弹窗粘贴公开视频链接。</td>
+<td style="text-align:left"><strong>导入 Markdown 文件夹</strong></td>
+<td style="text-align:left">完整保留嵌套目录结构与本地图片附件</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>共享素材库（跨主题复用）</strong></td>
-<td style="text-align:left">点击工具栏「共享素材库」图标，可将同一本大教材或词典跨多个主题引用而不重复占用多份磁盘空间。</td>
+<td style="text-align:left"><strong>添加网页</strong></td>
+<td style="text-align:left">批量提取公开文章正文，生成带来源信息的离线阅读副本</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>丢失文件批量重连</strong></td>
-<td style="text-align:left">若以「引用原文件」模式添加的材料移动了位置，顶栏会出现断链计数提醒，支持一次性选择文件夹批量重新关联。</td>
+<td style="text-align:left"><strong>添加音视频来源</strong></td>
+<td style="text-align:left">本机原文件（单选或整目录最多 2,000 个）、公开媒体直链 / 在线视频页，或 <strong>OpenList</strong> 网盘</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>内容导入插件</strong></td>
+<td style="text-align:left">启用扩展插件（如播客 RSS）后，<code>+</code> 菜单底部会自动出现对应导入项</td>
 </tr>
 </tbody>
 </table></div>
-<h3>视图模式、封面大小滑块与阅读进度条</h3>
 <ul>
-<li>顶部可在 <strong>列表视图</strong>、<strong>封面视图</strong> 与 <strong>网格视图</strong> 间一键切换；再次点击当前激活的「封面/网格」按钮可拉出 <strong>尺寸调节滑块</strong>（双击滑块恢复默认大小）。</li>
-<li>每份文档与音视频条目右侧/底部均显示精准的 <strong>当前阅读/播放进度条</strong>，支持 <strong>标签管理</strong> 与跨素材搜索。</li>
+<li><strong>重复文件自动查重</strong>：导入与当前主题内容哈希一致的普通文件时，系统会直接打开已有素材并提示，如有需要也可选择「仍要再导入一份」。</li>
+<li><strong>本地 <code>.html</code> 导入二选一</strong>：导入本地网页文件时可选择 <strong>「按原网页导入」</strong> 或 <strong>「转成 Markdown 文章」</strong>（可连同 <code>_files</code> 图片目录一起拖入，转换能力需会员权益）。</li>
+<li><strong>共享素材库（跨主题复用）</strong>：点击素材栏工具按钮打开 <strong>共享素材库</strong> 浮窗，支持全库搜索、列表/封面/网格视图及缩放滑块，按主题、阅读状态、处理状态或标签过滤；可把大部头教材挂载到当前或其它主题（不重复占空间），也可查看/卸载跨主题挂载、导出 Markdown 附件包或全局清除。</li>
+<li><strong>丢失文件批量重连</strong>：以「引用原文件」方式添加的文件移动位置后，素材栏顶部会出现断链计数提醒，选择新文件夹即可按文件名批量重新关联。</li>
 </ul>
+<details class="gd-fold">
+<summary>展开：视图缩放、右键菜单、4 种自定义封面、全库层级标签与批量网页导入</summary>
+<div class="gd-fold-body">
+<ul>
+<li><strong>视图模式、尺寸滑块与进度徽标</strong>：顶部可在 <strong>列表 / 封面 / 网格</strong> 间切换，再次点选已激活的「封面/网格」按钮可拉出尺寸滑块（双击复位）。行内实时显示阅读/渐进阅读进度、AI 研学角标与丢失/跨设备状态；把素材行直接拖向阅读窗格即可在目标位置打开或分屏。</li>
+<li><strong>素材右键完整动作</strong>：支持在阅读区打开、AI 伴读/总结/路线（文件夹也可直接做 AI 总结）、放到白板、设置封面、加入渐进阅读、添加/编辑标签、HTML 转 Markdown、重命名、重新链接、定位磁盘路径与删除（桌面工作空间文件夹会把文件移入 30 天回收站）。</li>
+<li><strong>4 种自定义材料封面</strong>：在右键菜单点 <strong>设置封面…</strong> 支持 ① 上传图片；② <strong>从内容截取</strong>（直接在阅读区拉框裁切画面或文字）；③ <strong>用当前页</strong>（PDF 专属）；④ <strong>视频画面右键「设为视频封面（当前画面）」</strong>；也随时可「恢复默认」。</li>
+<li><strong>目录分页（<code>Alt+O</code>）</strong>：支持一键展开/折叠全部、定位当前章、基于目录生成阅读路线，以及区分原生内嵌（<code>内</code>）与 AI 外挂章节（<code>外</code>/<code>AI</code>）。</li>
+<li><strong>全库统一标签树</strong>：在素材菜单或顶栏标签按钮打开 <strong>标签管理</strong>，支持无限级子标签（如 <code>计算机/系统/编译</code>）、拖拽重排改父级、全局重命名或删支；全工作空间所有主题、素材与收藏共用同一棵标签树。</li>
+<li><strong>网页批量导入与任务中心</strong>：
+<ul>
+<li>支持一次粘贴最多 <strong>50 条 URL</strong>、勾选「自动加入渐进阅读」、指定目标主题与嵌套文件夹（可就地建子目录）；</li>
+<li>可自定义文件命名规则（<code>*</code> 原标题 / <code>{n}</code> 序号 / <code>{host}</code> 域名）与 <strong>来源信息头 Markdown 模板</strong>（<code>{title}/{url}/{added}/{author}/{site}/{published}</code>）；</li>
+<li><strong>移动端可切换处理设备</strong>：<code>自动 / 本机立即处理 / 交给桌面端处理</code>（通过同步交由电脑端抓取后回传）；</li>
+<li><strong>按站点提取规则</strong>：在 <strong>设置 → 阅读 → 高级</strong> 按 <code>域名 | 正文选择器 | 去除选择器</code> 自定义抓取规则，内置微信公众号、知乎专栏、掘金、博客园、CSDN、简书、GitHub、Medium 共 8 个一键预设。</li>
+</ul>
+</li>
+</ul>
+</div></details>
     </section>
 
     <section id="pasted-video-cards">
@@ -147,23 +171,60 @@
 <p><img loading="lazy" decoding="async" src="../assets/p07b-online-video-card.webp" alt="添加音视频来源：本机原文件、公开媒体直链（14+ 在线视频平台）与 OpenList"></p>
 <p class="gd-cap">KineX 对主流视频站点提供免登录直链与封面卡解析：粘贴链接即可作为素材卡放进白板、打开内嵌播放并关联时间轴笔记。</p>
 <ul>
-<li><strong>原生支持 14 类平台链接</strong>：支持 <strong>YouTube、B站（Bilibili）、Vimeo、抖音、新片场、TikTok、AcFun、优酷、腾讯视频</strong> 等主流在线视频链接与公开 <strong>MP4 / WebM / MP3</strong> 直链（所有用户免费可用）；配合插件还可扩展 <strong>Jellyfin / Emby 私有影音库</strong> 与 <strong>公开播客 RSS</strong>。</li>
-<li><strong>内置轻量网页阅读窗（Web Reader）</strong>：从网页或参考资料卡打开链接时，可直接在 KineX 工作区内部并排浏览与摘录，无需频繁切换外部浏览器标签页。</li>
+<li><strong>原生支持 14 类平台链接（所有用户免费使用）</strong>：
+<ul>
+<li><strong>直接内嵌播放器</strong>：<code>YouTube</code>、<code>B站（Bilibili）</code>、<code>Vimeo</code>、<code>抖音</code>、<code>TikTok</code>、<code>AcFun</code>、<code>新片场</code>、<code>TED</code>、<code>Loom</code>、<code>优酷</code>、<code>腾讯视频</code>；</li>
+<li><strong>内置网页窗解析播放</strong>：<code>Dailymotion</code>、<code>爱奇艺</code>、<code>西瓜视频</code>（以及桌面端 <code>TikTok</code>、通用网页 <code>VideoObject</code> 探针与扩展插件源如 <strong>Jellyfin / Emby</strong>、<strong>播客 RSS</strong>）。</li>
+</ul>
+</li>
+<li><strong>在线视频播放器专属操作</strong>：顶栏支持 <strong><code>定位</code></strong>（定位白板视频卡）、<strong><code>时间戳摘录</code></strong>（支持自动同步当前播放时间或手动输入 <code>mm:ss</code> / <code>±5s</code> 微调，可选放置到「跟随白板 / 视频结构树 / 进入编组」，按 <code>Ctrl+Enter</code> 发送）、<strong><code>16:9 ⇄ 9:16</code></strong> 竖屏比例切换、导入本地 <code>.srt/.vtt</code> 伴读字幕（点击字幕跳时间），以及一键切到内置网页窗或外部浏览器。</li>
+<li><strong>内置网页阅读窗（Web Reader）</strong>：
+<ul>
+<li>打开网页或参考卡片时直接在 KineX 工作区内部并排浏览，支持后退/前进/刷新、页内查找（<code>Ctrl+F</code>）与默认开启的 <strong>防追踪及弹窗拦截</strong>；</li>
+<li>点击 <strong>下载到本地</strong> 可将网页转为干净的离线 Markdown 素材，并<strong>自动把 AI 对话和白板卡片里指向该 URL 的引用重绑到本地副本</strong>；</li>
+<li>桌面安装版支持点击 <strong>独立窗</strong> 把网页弹出到独立窗口，弹出状态可一键重新嵌入或外开（外开自动携带原文高亮定位锚点 Text Fragment）。</li>
+</ul>
+</li>
 </ul>
     </section>
 
     <section id="reading">
-      <h2><span class="no">03</span><span class="h2-txt">阅读排版、划线菜单、评论与自动摘录分组</span></h2>
-<p class="gd-cap">选词划线后，可选择多种高亮颜色、添加随文评论、触发查词或一键生成白板卡片与闪卡。</p>
-<p><img loading="lazy" decoding="async" src="../assets/p04-highlight-menu.webp" alt="阅读器选中高亮菜单：多色高亮、摘录到白板、添加评论与朗读入口"></p>
-<p class="gd-cap">点击任意高亮段落唤出上下文操作栏；<code>0.1.0-beta.8</code> 简化了常驻按钮，把更多辅助项收纳至清晰分组中。</p>
+      <h2><span class="no">03</span><span class="h2-txt">多格式阅读器、高亮评论、拖拽进白板与跨区连线</span></h2>
+<h3>PDF 与流式电子书（EPUB / MOBI / AZW3 / FB2 / TXT / Markdown / 图片）</h3>
 <ul>
-<li><strong>阅读排版与自定义 TXT 目录规则</strong>：支持中英混排字体、字号、行距与纸张护眼底色。在 <strong>设置 → 阅读 → 高级</strong> 中可为奇异排版的 TXT 电子书补充最多 <strong>12 条正则章节匹配规则</strong>。</li>
-<li><strong>自动摘录放置位置（目录树 vs. 摘录分组）</strong>：在 <strong>设置 → 阅读</strong> 选择全局默认行为，或直接在阅读栏 <strong>「摘到（Target Chip）」</strong> 中按每块白板单独指定——既可以让高亮摘录自动接续为层次分明的白板目录树，也可以统一收进指定的分组框中（<code>白板右键 → 新建摘录组</code>）。</li>
-<li><strong>笔记标签页统一查看</strong>：切到左侧边栏的 <strong>笔记</strong> 分页即可按页码/时间顺序浏览全部高亮、批注和摘录卡片。</li>
+<li><strong>PDF 阅读与手写批注</strong>：
+<ul>
+<li>右下角页码可点击直接输入跳转（<code>Ctrl+G</code>），双击空白适配页宽，支持 <code>25%–400%</code> 缩放（<code>Ctrl+滚轮</code> 经过页宽自动吸附）、<code>空格+拖动</code>/<code>中键</code>/<code>右键</code> 平移，以及 <strong>1–4 页多栏并排</strong>；</li>
+<li><strong>暗黑模式原图保护</strong>：深色模式下自动柔和反色纸面文字，同时在照片、图表上覆盖原色图层，插图不发灰变负片；</li>
+<li><strong>PDF 手写与框选</strong>：支持 <strong>中性笔（免费）/ 钢笔 / 铅笔-HB</strong> 跨页连续书写不被页缝切断、选区工具（<code>M</code>）移动缩放改色手写笔迹、2× 高清 <strong>矩形框截图（<code>R</code>）</strong>，以及 <strong>笔画/像素双模式橡皮</strong>（可分别勾选只擦高亮摘录、笔迹或矩形框）；</li>
+<li><strong>智能段落合并与脚注</strong>：复制或摘录 PDF 时自动合并断行连字符并过滤页边图号；鼠标悬停脚注数字自动识别并弹出气泡；若 PDF 原有高亮意外丢失，可根据白板摘录卡自动重建恢复。</li>
 </ul>
+</li>
+<li><strong>EPUB / TXT / Markdown / HTML / 图片流式阅读器</strong>：
+<ul>
+<li><strong>逐书排版记忆与纸张纹理</strong>：字号、字距、行距、段距按每本书独立记忆（最多 400 本，双击滑块或点复位恢复原书 CSS）；支持全局边距、对齐、中英智能首行缩进，以及 <strong>1 栏滚动 vs 2–4 栏横向翻页</strong>；<code>Ctrl+滚轮</code> 或双指捏合可锚定当前阅读位置无跳动缩放字号；可选 <strong>9 种护眼纸色 + 4 种纸张纹理</strong>（纤维 / 颗粒 1–3 及纹理强度）；</li>
+<li><strong>TXT 智能编码与 12 条正则分章</strong>：自动辨识 UTF-16/UTF-8/GB18030/Big5，无章长文本每 900 行自动分段；在 <strong>设置 → 阅读 → 高级</strong> 可设最多 12 条正则规则（内置 7 条中文/6 条英文一键预设）；</li>
+<li><strong>无需切工具的临时修饰键</strong>：在流式/EPUB 中，按住 <strong><code>Ctrl + 左键拖动</code></strong> 直接临时高亮，按住 <strong><code>Alt + 左键拖动</code></strong> 直接临时擦除；</li>
+<li><strong>交互式代码块与长图切片</strong>：代码块支持切换语言重新高亮、单块开关自动换行、吸顶「复制代码」按钮，且 <strong>代码块与图片均可直接摘录或拖到白板</strong>；超长图片自动分片流畅渲染；</li>
+<li><strong>原文修改自动重锚定 &amp; 跨主题标注叠加</strong>：外部更新文档后，原有高亮会自动按前后文重锚定，未匹配的条目安全保留在章末「待核对」区；共享材料如在其他主题做过笔记，顶部会出现提示条支持一键叠加只读标注。</li>
+</ul>
+</li>
+</ul>
+<h3>划词查词、高亮评论、拖拽插进白板树与跨区手绘连线</h3>
+<p><img loading="lazy" decoding="async" src="../assets/p04-highlight-menu.webp" alt="阅读器选中高亮菜单：多色高亮、摘录到白板、添加评论与朗读入口"></p>
+<p class="gd-cap">选中文字后浮动菜单提供制卡、问 AI、复制与查词；点选已有高亮可调 4 种样式、改色、加评论或摘到白板。</p>
+<ul>
+<li><strong>0.3 秒按住划词与微调手柄</strong>：触屏或手写笔在正文中按住 <code>0.3 秒</code> 智能按词选中并拖动扩展，松手出现圆点手柄微调边界；点选已有的流式高亮也可直接拖动起止手柄改范围。</li>
+<li><strong>内置查词与划词词典插件</strong>：点划词菜单 <strong>查词</strong> 时，优先弹出已启用的 <strong>划词词典插件</strong>（如本地术语库/MDX）卡片，未启用或点「网页词典」则打开必应词典、有道词典或自定义 <code>https://...{q}</code> 查词地址（在 <strong>设置 → 阅读</strong> 配置）。</li>
+<li><strong>高亮 4 种样式、评论与页边彩条</strong>：支持 <strong>背景填充 / 半高填充 / 直线 / 波浪线</strong> 4 种高亮样式与 8 色+自定义色板；添加的评论会自动与白板评论卡保持同步，页边彩条与评论气泡支持一键跳回对应白板卡片（同一段落关联多张卡时会弹出卡片选择器供点选，右键评论气泡可直接编辑/删除）。</li>
+<li><strong>自动摘录目标（「摘到」芯片）与离线排队</strong>：在阅读栏 <strong>摘到</strong> 中可按每块白板单独指定新摘录自动接入 <strong>目录树</strong> 还是收进指定的 <strong>摘录组</strong>（支持就地 <code>+ 新建分组</code>）；在 100% 阅读模式下摘录会在本地安全排队（最多 500 条），切回白板立刻按序落盘。</li>
+<li><strong>拖拽高亮/图片/代码块精准插入白板结构树</strong>：点选高亮出现的 <strong>拖到白板</strong> 手柄（或直接拖动图片/代码块/长按高亮）拖到白板某张结构卡片上时，按垂直落点分为 3 个热区——<strong>上 26% 排在其前</strong>、<strong>中 48% 成为子节点</strong>、<strong>下 26% 排在其后</strong>，也可拖进摘录组自动按列顺延插入。</li>
+<li><strong>阅读器 ⇄ 白板跨区手绘双向链接</strong>：分屏模式下，直接用手写笔从阅读区画跨越分界线到白板卡片（或反向），即可建立一条带传送门的双向跳转知识连线。</li>
+<li><strong>阅读屏幕常亮</strong>：默认在阅读时保持屏幕常亮，无操作超过 10 分钟后自动释放休眠锁省电（可在 <strong>设置 → 阅读</strong> 关闭）。</li>
+</ul>
+<h3>左侧「笔记」分页集中整理</h3>
 <p><img loading="lazy" decoding="async" src="../assets/p14-notes.webp" alt="左侧栏「笔记」分页：集中展示当前材料的全部高亮摘要与评论"></p>
-<p class="gd-cap">侧栏「笔记」分页帮你一眼纵览全书所有划线与批注，点击任意一条立即平滑滚动回原文位置。</p>
+<p class="gd-cap">切到左侧边栏的 <strong>笔记（<code>Alt+N</code>）</strong> 分页，可切换 <strong>未摘录（默认）/ 已摘录 / 全部</strong> 过滤全书划线与批注，点击立即跳回原文，一键补摘到白板或通过导出插件导出。</p>
     </section>
     <nav class="gd-pager" aria-label="Pagination">
       <a class="gd-pager-card prev" href="../"><small>上一节</small><span><i>01</i> 快速入门与总览</span></a>
@@ -196,7 +257,7 @@
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · User Guide · 02</span></p>
     <h1>Themes, Materials &amp; Reading</h1>
-    <p class="lg-lead gd-tag">Manage multi-format documents, online video cover cards, reader typography, highlight actions, and per-board excerpt targets.</p>
+    <p class="lg-lead gd-tag">Manage all document and image formats, Shared Material Library, batch web extraction with site rules, 14-platform online video cards, multi-column typography &amp; paper textures, plus highlights, comments, drag-to-board trees, and cross-surface links.</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -216,48 +277,71 @@
   <nav class="toc gd-ontoc" aria-label="On this page">
     <h2>On this page</h2>
     <ol>
-        <li><a href="#en-materials"><i>01</i><span>Importing Materials, Folders &amp; Shared Library</span></a></li>
+        <li><a href="#en-materials"><i>01</i><span>Importing Materials, Formats, Folders &amp; Shared Library</span></a></li>
         <li><a href="#en-pasted-video-cards"><i>02</i><span>Built-In Web Reader &amp; 14-Platform Online Video Cards</span></a></li>
-        <li><a href="#en-reading"><i>03</i><span>Typography, Highlight Menu, Comments &amp; Excerpt Targets</span></a></li>
+        <li><a href="#en-reading"><i>03</i><span>Multi-Format Readers, Highlights, Drag-to-Board &amp; Cross-Surface Links</span></a></li>
     </ol>
   </nav>
   <div class="lg-body">
 
     <section id="en-materials">
-      <h2><span class="no">01</span><span class="h2-txt">Importing Materials, Folders &amp; Shared Library</span></h2>
+      <h2><span class="no">01</span><span class="h2-txt">Importing Materials, Formats, Folders &amp; Shared Library</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/en/p03-add-menu.webp" alt="Import Materials menu in the left sidebar"></p>
 <p class="gd-cap">Click <strong>+</strong> in the <strong>Materials</strong> sidebar or drag files and folders straight into KineX to import them.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
 <th style="text-align:left">Import Method</th>
-<th style="text-align:left">Best For</th>
+<th style="text-align:left">Supported Formats &amp; Best Use</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>Local Files &amp; Entire Folders</strong></td>
-<td style="text-align:left">Supports <strong>PDF, EPUB, TXT, Markdown</strong>, and local video/audio files while preserving nested folder hierarchy.</td>
+<td style="text-align:left"><strong>Import Materials</strong></td>
+<td style="text-align:left"><strong>Documents &amp; E-books</strong>: <code>PDF</code>, <code>EPUB</code>, <code>MOBI</code>, <code>AZW3</code>, <code>FB2</code>, <code>TXT</code>, <code>HTML/HTM</code>, <code>Markdown</code><br/><strong>Standalone Images</strong>: <code>PNG</code>, <code>JPG/JPEG</code>, <code>WebP</code>, <code>GIF</code>, <code>SVG</code>, <code>BMP</code>, <code>AVIF</code><br/><strong>Local Media</strong>: <code>MP4</code>, <code>M4V</code>, <code>WebM</code>, <code>MKV</code>, <code>MOV</code>, <code>AVI</code>, <code>OGV</code> / <code>MP3</code>, <code>M4A</code>, <code>AAC</code>, <code>WAV</code>, <code>FLAC</code>, <code>OGG</code>, <code>OPUS</code><br/><em>(Note: DRM-protected books are not supported; <code>.cbz</code> is not enabled yet.)</em></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Web Snapshots &amp; Online Video Links</strong></td>
-<td style="text-align:left">Save clean offline reading copies of web articles or paste public video URLs onto the board / media dialog.</td>
+<td style="text-align:left"><strong>Import Markdown Folder</strong></td>
+<td style="text-align:left">Preserves nested subfolder hierarchy alongside local image attachments</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Shared Material Library</strong></td>
-<td style="text-align:left">Reuse the same textbook, handbook, or video course across multiple themes without duplicating storage.</td>
+<td style="text-align:left"><strong>Add Web Page</strong></td>
+<td style="text-align:left">Batch-extracts clean offline articles with customizable source headers</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Batch Relink Missing Files</strong></td>
-<td style="text-align:left">When referenced files move on disk, KineX flags missing paths so you can pick the parent folder once and batch-relink everything.</td>
+<td style="text-align:left"><strong>Add Media Source</strong></td>
+<td style="text-align:left">Local files/folders (up to 2,000 files), public video/stream URLs, or <strong>OpenList</strong> cloud drives</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Content Importer Plugins</strong></td>
+<td style="text-align:left">Installed importer plugins (e.g., Podcast RSS) appear automatically at the bottom of the <code>+</code> menu</td>
 </tr>
 </tbody>
 </table></div>
-<h3>Views, Resize Sliders &amp; Progress Bars</h3>
 <ul>
-<li>Switch between <strong>List</strong>, <strong>Cover</strong>, and <strong>Grid</strong> views; clicking an already active Cover or Grid icon opens the <strong>Size Slider</strong> drawer (double-click to reset scale).</li>
-<li>Each material card displays live reading/playback progress along with tag badges and instant search filtering.</li>
+<li><strong>Smart Duplicate Detection</strong>: Re-importing a file with matching hash opens the existing material right away, with an option to <strong>Import Another Copy</strong> if needed.</li>
+<li><strong>Local <code>.html</code> Import Choice</strong>: Choose between <strong>Import as Web Page</strong> or <strong>Convert to Markdown Article</strong> (supports dragging companion <code>_files</code> asset folders; conversion requires membership).</li>
+<li><strong>Shared Material Library</strong>: Reuse textbooks, dictionaries, or courses across multiple themes without duplicating storage. Search, switch List/Cover/Grid views with scale sliders, filter by theme/status/tag, manage cross-theme mounts, export Markdown bundles, or globally purge.</li>
+<li><strong>Batch Relink Missing Files</strong>: When referenced files move on disk, KineX flags missing paths so you can pick the parent folder once and batch-relink by filename.</li>
 </ul>
+<details class="gd-fold">
+<summary>Expand: Views, Context Menu, 4 Custom Cover Methods, Library Tags & Batch Web Import</summary>
+<div class="gd-fold-body">
+<ul>
+<li><strong>Views, Resize Sliders &amp; Badges</strong>: Switch between <strong>List</strong>, <strong>Cover</strong>, and <strong>Grid</strong> views (clicking the active Cover/Grid icon opens a size slider; double-click to reset). Rows show reading/incremental-reading progress, <code>AI</code> studied badges, and missing/remote indicators. Drag any material row onto the reader pane to open or split.</li>
+<li><strong>Full Material Context Menu</strong>: Open in Reader, AI Study (Companion / Summary / Roadmap—folders support AI Summary too), Place on Board, Set Cover, Add to Incremental Reading, Edit Tags, Convert HTML to Markdown, Rename, Relink, Reveal Path, and Delete (desktop workspace folders move files to the 30-day <code>.kinex/trash</code> bin).</li>
+<li><strong>4 Ways to Set Custom Covers</strong>: Choose <strong>Set Cover…</strong> to ① Upload an image, ② <strong>Capture from Content</strong> (draw a crop box directly over the reader pane), ③ <strong>Use Current Page</strong> (PDF), or ④ Right-click any video frame → <strong>Set as Video Cover</strong>.</li>
+<li><strong>Outline Tab (<code>Alt+O</code>)</strong>: Expand/collapse all headings, locate current section, generate a Reading Path from TOC, and distinguish built-in (<code>In</code>) vs. external AI-generated (<code>Ext</code>/<code>AI</code>) chapters.</li>
+<li><strong>Library-Wide Hierarchical Tags</strong>: Organize nested tags (<code>CS/Systems/Compilers</code>), drag-reorder or reparent tags, rename/delete across every theme, and share the same tag tree across materials and favorites.</li>
+<li><strong>Batch Web Import &amp; Task Center</strong>:
+<ul>
+<li>Paste up to <strong>50 URLs</strong> at once, toggle <strong>Incremental Reading</strong>, pick target theme &amp; nested folder, customize filename patterns (<code>*</code>, <code>{n}</code>, <code>{host}</code>) and <strong>Provenance Header templates</strong> (<code>{title}</code>, <code>{url}</code>, <code>{added}</code>, <code>{author}</code>, <code>{site}</code>, <code>{published}</code>);</li>
+<li><strong>Mobile Defer-to-Desktop</strong>: Choose <code>Auto / Process Here / Defer to Desktop</code> so your computer fetches heavy pages via sync;</li>
+<li><strong>Per-Site Extraction Rules</strong>: Under <strong>Settings → Reading → Advanced</strong>, enter <code>domain | content selector | remove selectors</code> rules (includes 8 built-in presets such as WeChat, Zhihu, GitHub, Medium, etc.).</li>
+</ul>
+</li>
+</ul>
+</div></details>
     </section>
 
     <section id="en-pasted-video-cards">
@@ -265,23 +349,60 @@
 <p><img loading="lazy" decoding="async" src="../assets/en/p07b-online-video-card.webp" alt="Add Media Source dialog showing Public Media URL tab for online videos"></p>
 <p class="gd-cap">Paste links from supported streaming platforms or direct MP4/WebM/MP3 streams to turn online lectures into searchable KineX materials and whiteboard cards.</p>
 <ul>
-<li><strong>14 Supported Platforms</strong>: Native URL cards for <strong>YouTube, Bilibili, Vimeo, TikTok, Douyin, AcFun, Xinpianchang, Youku, Tencent Video</strong>, plus direct HTTP media files (free for all users). Extend further to <strong>Jellyfin/Emby</strong> servers or <strong>Podcast RSS</strong> feeds with official plugins.</li>
-<li><strong>Built-In Web Reader</strong>: Open pasted web links directly inside KineX side-by-side with your whiteboard instead of bouncing between external browser tabs.</li>
+<li><strong>14 Built-In Video Platforms (Free for All Users)</strong>:
+<ul>
+<li><strong>Direct Embedded Players</strong>: <strong>YouTube, Bilibili, Vimeo, Douyin, TikTok, AcFun, Xinpianchang, TED, Loom, Youku, Tencent Video</strong>;</li>
+<li><strong>Built-In WebView Playback</strong>: <strong>Dailymotion, iQIYI, Xigua Video</strong> (plus desktop TikTok, generic <code>VideoObject</code> detection, and plugin video matchers such as <strong>Jellyfin/Emby</strong> or <strong>Podcast RSS</strong>).</li>
+</ul>
+</li>
+<li><strong>Online Video Toolbar</strong>: Locate card on board, <strong>Timestamp Excerpt</strong> (auto-synced clock where supported or manual <code>mm:ss</code> with <code>±5s</code> nudge, 3 placement targets: <code>Follow Board / Video Tree / Into Group</code>, <code>Ctrl+Enter</code> send), <strong><code>16:9 ⇄ 9:16</code></strong> aspect toggle, local <code>.srt/.vtt</code> companion transcript upload (click cue to seek), and switch to built-in Web Reader or external browser.</li>
+<li><strong>Built-In Web Reader</strong>:
+<ul>
+<li>Browse web pages side-by-side inside KineX with Back/Forward/Refresh, in-page Find (<code>Ctrl+F</code>), and <strong>Anti-Tracking &amp; Popup Blocking</strong> enabled by default;</li>
+<li>Click <strong>Download Locally</strong> to save a clean offline Markdown copy and <strong>automatically rebind AI Chat and whiteboard citations</strong> to the local file;</li>
+<li>Desktop users can <strong>Pop Out</strong> the WebView into a companion OS window (external links carry <code># :~:text=</code> quote highlights).</li>
+</ul>
+</li>
 </ul>
     </section>
 
     <section id="en-reading">
-      <h2><span class="no">03</span><span class="h2-txt">Typography, Highlight Menu, Comments &amp; Excerpt Targets</span></h2>
-<p class="gd-cap">Select text in PDF, EPUB, or reflowable readers to highlight, attach paragraph comments, look up definitions, or excerpt straight to your active whiteboard.</p>
-<p><img loading="lazy" decoding="async" src="../assets/en/p04-highlight-menu.webp" alt="Reader highlight context menu"></p>
-<p class="gd-cap">Tap or click any highlight to open its compact context toolbar for recoloring, excerpting, commenting, or reading aloud.</p>
+      <h2><span class="no">03</span><span class="h2-txt">Multi-Format Readers, Highlights, Drag-to-Board &amp; Cross-Surface Links</span></h2>
+<h3>PDF &amp; Reflowable Document Engines (EPUB / MOBI / AZW3 / FB2 / TXT / Markdown / Images)</h3>
 <ul>
-<li><strong>Typography &amp; TXT Regex Rules</strong>: Tune font pairing, line spacing, and paper tints. Under <strong>Settings → Reading → Advanced</strong>, define up to <strong>12 custom regex chapter patterns</strong> for unusually formatted TXT books.</li>
-<li><strong>Excerpt Target (Outline Tree vs. Group)</strong>: Choose per board via the reader <strong>Excerpt Target</strong> chip whether new highlights grow a hierarchical outline tree or land inside a dedicated <strong>Excerpt Group</strong>.</li>
-<li><strong>Sidebar Notes Tab</strong>: Switch to <strong>Notes</strong> in the left sidebar to scan every highlight and comment in page order and jump back in one click.</li>
+<li><strong>PDF Reader &amp; Ink</strong>:
+<ul>
+<li>Click the bottom-right page pill (<code>Ctrl+G</code>) to jump to a page, double-click blank margin to fit width, zoom <code>25%–400%</code> (<code>Ctrl+Wheel</code> snaps cleanly at fit-width), pan with <code>Space+Drag</code> / middle-drag / right-drag, and arrange <strong>1–4 pages/columns</strong>;</li>
+<li><strong>Dark-Mode Original Image Protection</strong>: Inverts page text gently while overlaying true-color canvases over embedded photographs and figures;</li>
+<li><strong>PDF Ink &amp; Rectangles</strong>: Write continuously across page seams with <strong>Gel Pen (Free) / Fountain Pen / Pencil HB</strong>, move/resize/recolor strokes with <strong>Selection (<code>M</code>)</strong>, capture <code>2×</code> HiDPI figures with <strong>Rectangle (<code>R</code>)</strong>, and erase by <strong>Stroke</strong> or <strong>Pixel</strong> with per-type filters (Highlights/Ink/Rectangles);</li>
+<li><strong>Smart Paragraph Copy &amp; Footnotes</strong>: Strips PDF line-wrap breaks and stray figure labels automatically; hover footnotes for inline popovers; auto-reconstructs missing PDF highlights from surviving board excerpt cards.</li>
 </ul>
+</li>
+<li><strong>EPUB / TXT / Markdown / HTML / Image Readers</strong>:
+<ul>
+<li><strong>Per-Book Typography &amp; Paper Textures</strong>: Size, tracking, line height, and paragraph spacing remember per book (up to 400 books; double-click sliders or click Reset to restore publisher CSS). Configure global margins, alignment, smart CJK/Latin indent, and <strong>1-column scroll vs. 2–4 column paginated spreads</strong>; <code>Ctrl+Wheel</code> or pinch scales font size anchored to the exact word under your cursor; choose from <strong>9 paper tints + 4 paper textures</strong> (Fiber / Speckle 1–3 + intensity);</li>
+<li><strong>TXT Encoding &amp; 12 Regex Chapter Rules</strong>: Auto-detects UTF-16/UTF-8/GB18030/Big5 with 900-line fallback splits; define up to 12 regex rules in <strong>Settings → Reading → Advanced</strong> (7 ZH / 6 EN one-click presets);</li>
+<li><strong>Temporary Modifier Keys</strong>: In reflow/EPUB readers, <strong><code>Ctrl + Left-Drag</code></strong> temporarily highlights and <strong><code>Alt + Left-Drag</code></strong> temporarily erases without switching tools;</li>
+<li><strong>Interactive Code Blocks &amp; Long-Image Slicing</strong>: Switch syntax languages, toggle per-block word wrap, use sticky Copy buttons, and <strong>drag code blocks or images directly to the whiteboard</strong>; ultra-tall images auto-tile for smooth memory usage;</li>
+<li><strong>External-Edit Re-Anchoring &amp; Cross-Theme Overlays</strong>: Edits to underlying EPUB/MD/TXT files re-anchor existing highlights by context (preserving unmatched ones in an <code>Unplaced</code> appendix); shared materials can toggle read-only annotations from other themes.</li>
+</ul>
+</li>
+</ul>
+<h3>Selection, Dictionary, Comments, Drag-to-Board &amp; Cross-Surface Links</h3>
+<p><img loading="lazy" decoding="async" src="../assets/en/p04-highlight-menu.webp" alt="Reader highlight context menu"></p>
+<p class="gd-cap">Tap or click any highlight to change styles/colors, excerpt, comment, or read aloud; text selection offers flashcard creation, AI actions, copy, and Dictionary lookup.</p>
+<ul>
+<li><strong>0.3s Hold-to-Select &amp; Live Handles</strong>: On touchscreens/stylus, hold <code>0.3 s</code> to select cleanly by word and adjust with circular drag handles; tap existing reflow highlights to resize start/end handles in place.</li>
+<li><strong>Dictionary Lookup (<code>查词</code>)</strong>: Prioritizes enabled <strong>Lookup Plugins</strong> with an inline definition card, falling back to <strong>Bing</strong>, <strong>Youdao</strong>, or a custom <code>https://...{q}</code> URL configured under <strong>Settings → Reading</strong>.</li>
+<li><strong>4 Highlight Styles, Comments &amp; Margin Stripes</strong>: Style marks as <strong>Fill / Half-Height / Underline / Wave</strong>; attach comments that stay synced with whiteboard comment cards; click colored margin stripes to jump back to board cards (or pick from <code>ExcerptCardPicker</code> when linked to multiple boards; right-click comment badges to edit/delete threads).</li>
+<li><strong>Excerpt Target Chip &amp; Offline Queue</strong>: Pick per board via <strong>Target</strong> whether auto-excerpts extend an <strong>Outline Tree</strong> or enter a chosen <strong>Excerpt Group</strong> (or create a new group inline). Excerpts made in 100% Reader mode queue locally (up to 500) and land chronologically as soon as the board opens.</li>
+<li><strong>Drag Highlights, Images &amp; Code Blocks into Board Trees</strong>: Drag onto a structure card using 3 vertical zones (<strong>top 26%</strong> = sibling before, <strong>middle 48%</strong> = child, <strong>bottom 26%</strong> = sibling after) or drop into an Excerpt Group column.</li>
+<li><strong>Cross-Surface Hand-Drawn Bidirectional Link</strong>: Draw a pen stroke directly across the split divider between Reader and Whiteboard to connect an exact passage with a board card via a two-way portal link.</li>
+<li><strong>Reader Wake Lock</strong>: On by default; keeps screen awake while actively reading and releases automatically after 10 minutes of inactivity.</li>
+</ul>
+<h3>Sidebar Notes Tab</h3>
 <p><img loading="lazy" decoding="async" src="../assets/en/p14-notes.webp" alt="Sidebar Notes tab listing highlights and annotations"></p>
-<p class="gd-cap">Browse all highlights, notes, and comments from the current document in the <strong>Notes</strong> tab.</p>
+<p class="gd-cap">Switch to <strong>Notes (<code>Alt+N</code>)</strong> in the left sidebar to filter by <strong>Unexcerpted (default) / Excerpted / All</strong>, jump back in one click, send missed highlights to the board, or run installed export plugins.</p>
     </section>
     <nav class="gd-pager" aria-label="Pagination">
       <a class="gd-pager-card prev" href="../"><small>Previous</small><span><i>01</i> Quick Start & Overview</span></a>

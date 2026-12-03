@@ -1,6 +1,6 @@
 # KineX · Quick Start & User Guide
 
-Welcome to KineX: reading, infinite whiteboards, handwritten ink, FSRS spaced repetition, and AI study in one cohesive workspace. Follow the **4 lightweight steps** below to start reading and excerpting in just a couple of minutes—explore deeper chapters whenever you need them.
+Welcome to KineX: reading, infinite whiteboards, handwritten ink, FSRS spaced repetition, and AI study in one cohesive workspace. Follow the **4 lightweight steps** below to start reading and excerpting in just a couple of minutes—explore deeper chapters and Developer Docs whenever you need them.
 
 > Written for **KineX 0.1.0-beta.8**. Browse chapters below; legacy URL bookmarks (such as `guide/#en-sync`) automatically redirect to their new page.
 
@@ -27,16 +27,59 @@ flowchart TB
 
 *See the essentials in under a minute: create a reading theme, import materials, excerpt passages onto the whiteboard, and click back to the exact source page anytime.*
 
+### Core Concepts & Workspace Hierarchy
+
+| Term | What It Does |
+| :--- | :--- |
+| **Workspace** | Stores an entire collection of themes, materials, whiteboards, flashcards, and study logs (mounts a local folder on desktop; supports multiple workspaces) |
+| **Reading Theme** | A dedicated project desk organizing books, papers, web copies, and lectures around one subject |
+| **Material** | Books, documents, web snapshots, standalone images, audio, and video inside a theme |
+| **Reader** | Center pane for reading text, playing media, highlighting, annotating, and excerpting |
+| **Whiteboard** | Infinite canvas for excerpt cards, Markdown notes, paper cards, ink strokes, learning paths, and links |
+| **Flashcards** | FSRS-6 active-recall Items and incremental reading/writing Topics |
+
+```mermaid
+flowchart TD
+    L["Workspace"] --> T1["Theme A"]
+    L --> T2["Theme B"]
+    L --> F["Flashcards & Study Logs"]
+    T1 --> M["Materials<br/>Books, Docs, Web, Images, Media"]
+    T1 --> W["Whiteboard<br/>Main board + Sub-boards / References"]
+    M -->|Open in Reader| R["Reader (Multi-pane Split Supported)"]
+```
+
 <a id="home"></a>
-### Step 1 · Create a Reading Theme
+### Step 1 · Create a Reading Theme (Explore Home)
 
 ![Home overview showing folder tree, due queue, theme cards, search, and Data History](assets/en/p01-home.webp)
 
-*Home acts as your project bookshelf: group books, papers, notes, and lectures for one subject inside a single **Reading Theme**.*
+*Home acts as your project bookshelf: group books, papers, notes, and lectures for one subject inside a single **Reading Theme**. On desktop, single-click selects and double-click (or `Enter`) opens; on touchscreens, a single tap opens.*
 
-1. On Home, click **New** to add a reading theme (or organize themes inside nested sidebar folders);
+1. On Home, click **New** to add a reading theme (creating inside a folder assigns it there; creating in **Favorites** stars it automatically);
 2. Give it a clear title (such as *"Cognitive Psychology"* or *"Machine Learning"*) and click **Create**;
-3. Double-click the cover card (single-tap on phones) to open its integrated study workspace.
+3. Double-click the cover card (single-tap on phones) to open its integrated workspace.
+
+<details class="gd-fold">
+<summary>Expand: Home Navigation Rail, Overview Dashboard, Nested Folders & Theme Maintenance</summary>
+<div class="gd-fold-body">
+
+- **8 Built-In Root Navigation Pages**: `Overview` (default), `Repository`, `Favorites`, `Tags`, `Recent` (last 12 opened themes), `Unclassified`, `Missing Materials`, and `Archived`.
+  - Collapse the sidebar into a `58 px` icon rail (or swipe horizontally on touchscreens) and drag its divider to resize width;
+  - Open **Navigation Manager** from the header sliders button to hide non-locked items, reorder via drag or `Alt + ↑ / ↓`, or restore defaults.
+- **Overview Dashboard**:
+  - **Continue Reading**: Syncs your 4 most recently opened themes and last active documents across devices with one-click **Continue**;
+  - **Today's Learning**: Shows today's focus time vs. daily goal bar, current/best streak, plus your **Weekly Reading Goal** (`0 / 1 / 2 / 3 / 5 / 7` materials per week; reading progress `≥95%` or manually marking **Finished** counts automatically). Also surfaces a quiet **Due Flashcards** link opening a per-theme due dialog (**Review These**, **Review All**, **Hide Today**, or **Don't Remind**);
+  - **Bookshelf & Bottom Cards**: Filter your 12 most recent themes by `All / Reading / Want to Read / Done`, alongside **Starred Themes**, **Haven't Read Lately** (≥14 days idle), and **Recently Added**.
+- **Unlimited Nested Folders & Multi-Select Drag**:
+  - Right-click any folder to **Rename**, **New Subfolder**, change **Folder Color**, or **Delete** (contained themes return safely to `Unclassified`);
+  - Dragging folders on desktop—or holding `360 ms` on touch—uses 3 vertical drop zones: **top 28%** (insert before), **middle 44%** (nest inside), **bottom 28%** (insert after). Hold `Ctrl/Cmd + Click` to multi-select themes and drop them onto folders, Favorites, or Archive.
+- **Search Syntax, 3 Views & Theme Inspector / Maintenance**:
+  - Home search supports boolean operators (`&` / space = AND, `|` = OR, `-` = exclude); switch between **List**, **Cover**, and **Grid** views;
+  - Theme context menu & right-side **Inspector** offer **Duplicate**, **Export `.kinex`**, **Replace / Merge Package**, **Set Cover** (pick & drag up to 4 material covers, or upload custom WebP images kept in theme storage), and **Delete** (auto-creates a 30-day version-history backup first);
+  - **Maintenance** (inside Inspector): Download or roll back to the last 3 **Pre-restore Backups**, batch **Relink Missing Materials** by filename, or scan & **Clean Unused Files**.
+- **Home Tag Browser**: Browse the library-wide hierarchical tag tree; clicking any tag (including sub-tags) aggregates matching **Materials** and **Favorites** across themes and jumps to Global Search for matching **Whiteboard Cards**.
+
+</div></details>
 
 ### Step 2 · Import Your Reading Materials
 
@@ -45,7 +88,7 @@ flowchart TB
 *No need to set up everything upfront—start with just the one PDF, EPUB, or video you want to read today.*
 
 1. Click **+** at the top of the left **Materials** sidebar (or drag and drop files or entire folders anywhere into the window);
-2. Choose **Import materials** (**PDF, EPUB, TXT, Markdown**), **Add media source**, or **Import web article**;
+2. Choose **Import materials** (**PDF, EPUB, MOBI, AZW3, FB2, TXT, HTML, Markdown, standalone images**, or local media), **Add media source**, or **Import web article**;
 3. Click any file in the left list to open it immediately in the center reader pane.
 
 ### Step 3 · Highlight & Send Excerpts to the Whiteboard
@@ -54,15 +97,15 @@ flowchart TB
 
 *No manual copy-pasting needed—every excerpt card permanently remembers its exact book title and source page or timestamp.*
 
-1. Drag across any passage with your mouse or finger—or switch the reader toolbar to **Rectangle** to crop figures, equations, or scanned pages;
+1. Drag across any passage with your mouse or finger (touch/stylus holds `0.3 s` to select cleanly by word with drag handles)—or switch the reader toolbar to **Rectangle (`R`)** to crop figures, equations, or scanned pages;
 2. Tap **Excerpt to Board** (or pick a highlight color) in the floating popover to drop that snippet onto your right-side whiteboard;
-3. **Shortcut tip**: Switch to the **Auto-Excerpt** tool so every highlight automatically creates a linked whiteboard card the instant you release!
+3. **Shortcut tip**: Switch to the **Auto-Excerpt (`A`)** tool so every highlight automatically creates a linked whiteboard card the instant you release—even in 100% Reader mode, excerpts queue locally and land in order when you switch back to the board.
 
 ### Step 4 · Arrange Cards on Your Board & Jump Back Anytime
 
-1. On the infinite **Whiteboard**, drag related excerpts together, zoom smoothly with scroll or pinch gestures, and double-click blank canvas to jot down your own quick thoughts;
-2. Press `Ctrl + G` to wrap selected cards into dashed or solid groups, or press `L` and click two cards to draw quick bidirectional links;
-3. Later, clicking any card's source badge immediately scrolls the reader back to that exact page and briefly flashes the original quote.
+1. On the infinite **Whiteboard**, drag related excerpts together (or **`Alt`-drag** structure nodes to reparent, detach, or reorder with live tree preview), zoom smoothly with scroll or pinch gestures, and double-click blank canvas to jot down quick notes;
+2. Press `Ctrl + G` to wrap selected cards into solid or dashed groups, or press `L` and click two cards to draw quick bidirectional links;
+3. Later, clicking any card's left **source stripe / page badge** immediately scrolls the reader back to that exact page and briefly flashes the original quote.
 
 <div class="gd-callout info">
   <strong>That's all you need for everyday reading and note-taking.</strong>
@@ -76,37 +119,37 @@ flowchart TB
   <a class="gd-card" href="reading/">
     <small>CHAPTER · 02</small>
     <strong>Themes, Materials & Reading</strong>
-    <span>Multi-format import, cover grid sizing, auto-excerpt groups, built-in Web Reader, and 14-platform online video cards.</span>
+    <span>All formats, Shared Library, multi-column typography & paper textures, drag-to-board trees, Web Reader, and 14 video platforms.</span>
   </a>
   <a class="gd-card" href="whiteboard/">
     <small>CHAPTER · 03</small>
     <strong>Whiteboard & Ink</strong>
-    <span>Collapsible cards & remembered sizes, dashed group frames, structure moves, quick hand-drawn links, smart guides, and 7 brushes.</span>
+    <span>Multi-board splits & detached windows, Alt/touch structure tree drag, Markdown slash editor, Paper cards, 6 brush families (9 pens) & 7 exports.</span>
   </a>
   <a class="gd-card" href="recall/">
     <small>CHAPTER · 04</small>
     <strong>Flashcards & Incremental Reading</strong>
-    <span>FSRS forgetting curve, Topic vs. Item model, incremental reading & writing loops, priority scheduling, and toolbar customization.</span>
+    <span>FSRS-6 & Dunlosky learning science, 4 body types (incl. polygon occlusion), 30-day backlog distribution, incremental writing & parameter optimizer.</span>
   </a>
   <a class="gd-card" href="ai/">
     <small>CHAPTER · 05</small>
     <strong>AI Study, Chat & Learning Path</strong>
-    <span>AI Study (Companion, Anti-Spoiler Self-Test, 5 Summaries, Thematic, Chapters), AI Chat, Roadmap Whiteboard, MCP & Inbox.</span>
+    <span>Anti-spoiler self-test & Audio Overview, 3-track web AI Chat, DAG Roadmap & diagnostic skip, 23 MCP tools, LAN AI Relay & billing.</span>
   </a>
   <a class="gd-card" href="media/">
     <small>CHAPTER · 06</small>
     <strong>Media, Read-Aloud, Recording & Stats</strong>
-    <span>Audio/video & OpenList streaming, read-aloud voices, timestamped voice recordings, search & favorites, points & annual recap.</span>
+    <span>Screen ink spotlight & MKV subtitles, Read-Aloud & LAN voices, linked recording, regex search & batch highlights, Favorites, Study DNA & Leaderboard.</span>
   </a>
   <a class="gd-card" href="sync/">
     <small>CHAPTER · 07</small>
     <strong>Workspace, Sync & Backup</strong>
-    <span>Desktop workspace folders & JSON mirrors, KineX E2EE Cloud/S3/WebDAV, zero-config LAN transfer & Data History.</span>
+    <span>Desktop folders & 20+ blocked cloud drives, E2EE Cloud/S3/WebDAV, zero-config LAN sync, `.kinex`/`.zip` backups & 7-tier Data History.</span>
   </a>
   <a class="gd-card" href="settings/">
     <small>CHAPTER · 08</small>
     <strong>Account, Settings, Shortcuts & FAQ</strong>
-    <span>Activation codes, updates, 14 settings tabs, plugin quickstart, Developer Diagnostics, touch gestures, shortcuts, and FAQ.</span>
+    <span>14-day relayed verification, feedback & updates, 14 settings tabs, stylus side-buttons & touch gestures, 115+ shortcuts & FAQ.</span>
   </a>
 </div>
 
@@ -114,25 +157,31 @@ flowchart TB
   <div>
     <small>OPEN ECOSYSTEM · FOR DEVELOPERS & ADVANCED USERS</small>
     <strong>Looking to install plugins, connect local MCP assistants, or build custom extensions?</strong>
-    <p>Visit the dedicated Developers & Plugins Hub for <code>.kxplugin</code> installation, 7 official reference plugins, Plugin API v1.1 docs, and the Local MCP Server (<code>127.0.0.1:45129/mcp</code>).</p>
+    <p>Visit the dedicated Developers & Plugins Hub for <code>.kxplugin</code> installation, 8 official downloadable plugins, Plugin API v1.2 docs, and the Local MCP Server (<code>127.0.0.1:45129/mcp</code>).</p>
   </div>
   <a class="gd-btn" href="../developers/">Open Plugins & API Docs →</a>
 </div>
 
 <a id="workspace"></a>
-## 3. Three-Column Workspace & Action Tray
+## 3. Three-Column Workspace, Multi-Pane Splits & Action Tray
 
 ![Three-pane workspace: Materials sidebar, PDF reader with highlights, infinite whiteboard, and header tray](assets/en/p02-workspace.webp)
 
 *One theme works like an integrated study desk: sources and outlines on the left, reader or video player in the center, and infinite whiteboard on the right.*
 
-- **Flexible Splits & Windows**: Resize panes freely, flip left/right or top/bottom axes, maximize a single pane, or pop the whiteboard out into a standalone window.
-- **Customizable Header & Overflow Tray (`…`)**: Common buttons stay pinned top-right while extra tools (**AI Study**, **AI Chat**, **Data History**, **Sync**, **Search**, **Stats**) live inside **`…`**, where you can pin and reorder them per device. Sync errors or pending uploads surface automatically in the header.
+- **One-Step Layout Switching & Divider Gestures**:
+  - Shortcuts: `Alt + 1` (100% Reader, press again for split), `Alt + 2` (Split), `Alt + 3` (100% Whiteboard, press again for split), `Alt + Q` (switch pane), `Alt + \` (horizontal/vertical axis), `Alt + Shift + \` (swap Reader and Whiteboard sides);
+  - Divider: Pull **`≥40 px`** past an edge to snap full-screen; pull **`≥32 px`** inward from the screen edge to restore split; **double-click** the divider to reset 50/50.
+  - **12-Second Return Chips**: Jumping from 100% Whiteboard to an original source shows a **Return to Board** chip (and vice versa **Return to Reader**); excerpting from 100% Reader shows **Excerpted to Board · View**.
+- **Nested Multi-Pane Readers**: Drag any file from the Materials sidebar—or drag an open reader title bar—onto another reader's **top / bottom / left / right (split)** or **center (replace)** drop zone to compare multiple documents side-by-side with independent `1–4` column/page layouts.
+- **Detached Whiteboard Window (Desktop)**: Pop the whiteboard out to a second monitor (remembers multi-monitor window geometry), keep a **Switch to Board / Reclaim Board** pill in the main header, and drag excerpts across screens straight onto the detached board.
+- **Draggable Bottom-Left Float Controls**: Quickly toggle the Sidebar or 100% Reader from the bottom-left dock; drag anywhere in the reader or right-click to reset to the corner.
+- **12 Header Actions & Overflow Tray (`…`)**: Common tools (**Flashcards**, **Settings**) stay pinned top-right while **AI Study**, **AI Chat**, **Global Search**, **Favorites**, **Study Stats**, **Sync**, **Recording**, **Layout**, **Theme**, and **Data History** live in **`…`**, where you can pin and drag-reorder them per device. Sync alerts surface into the header automatically.
 
 <a id="mobile"></a>
 ## 4. Phone & Tablet Exclusive Controls & Gestures
 
-Built specifically for one-handed phones and stylus tablets, KineX tucks heavy toolbars away into an **18 px Top Slim Strip** and uses **1:1 finger-tracking horizontal swipe drawers** so you keep maximum reading space without sacrificing speed.
+Built specifically for one-handed phones and stylus tablets, KineX tucks heavy toolbars away into a bottom tab bar, an **18 px Top Slim Strip**, a tap-activated **Reading Bar**, an edge **Float Dock**, and **1:1 finger-tracking horizontal swipe drawers** so you keep maximum reading space without sacrificing speed.
 
 <div class="gd-phone-videos">
   <figure>
@@ -151,6 +200,13 @@ Built specifically for one-handed phones and stylus tablets, KineX tucks heavy t
   </figure>
 </div>
 
+### Phone Home Bar, Reader Tap Bar & Edge Float Dock
+
+- **Phone Home Bottom Tab Bar**: `Overview · Repository · Favorites · Recent · More`; tapping **More** slides out the full navigation drawer (Tags, Unclassified, Missing Materials, Archive, and all nested folders).
+- **Reader Tap Bar**: Tap the center of any reading page (`28%–72%` width, avoiding links and marks) to summon the floating **Reading Bar** (`Outline · Materials · Progress Slider · Typography · Read Aloud · Whiteboard`), auto-hiding after 3 seconds or another tap.
+- **Reader Edge Float Dock**: Translucent chevron anchored to the reader edge—tap to toggle Sidebar or 100% Reader (auto-collapses after 3s), drag vertically or across sides to snap, or long-press/right-click to reset.
+- **Android Layered System Back**: Pressing hardware Back closes overlays one layer at a time (modals → drawers → settings sub-pages) before exiting a theme to Home.
+
 ### Top Slim Strip: Swipe for 100% Reader ⇄ Whiteboard & Pull Down Panel
 
 ![Top Slim Strip controls: swipe sideways 48px to toggle 100% Reader and 100% Whiteboard, tap or pull down to reveal actions](assets/en/p13a-mobile-strip-swipe.webp)
@@ -158,7 +214,7 @@ Built specifically for one-handed phones and stylus tablets, KineX tucks heavy t
 *Phones display an 18 px slim strip across the top of a workspace with **Home** on the left, **Notifications** on the right, and an interactive center handle.*
 
 - **Swipe Sideways (`≥48 px`) Across the Top Strip**: Flips directly between **100% Reader** and **100% Whiteboard** without stepping through a cramped phone split view; swipe back anytime to return (customizable under **Settings → Touch Gestures → Top Strip Horizontal Swipe**).
-- **Tap or Pull Down (`≥14 px`)**: Drops down the layout segmented bar and action grid. While a voice recording is running, the center handle becomes a glowing live red timer pill—tap it to jump straight into the recording dialog.
+- **Tap or Pull Down (`≥14 px`)**: Drops down the layout segmented bar (`Reader / Split / Board`) and action grid. While a voice recording is running, the center handle becomes a glowing live red timer pill—tap it to jump straight into the recording dialog.
 
 ### Long-Press Drag Reordering Inside the Strip Menu
 
@@ -189,9 +245,9 @@ Built specifically for one-handed phones and stylus tablets, KineX tucks heavy t
 | :--- | :--- | :--- |
 | **Phone** | **Top Strip Horizontal Swipe (≥48 px)** | Instant **100% Reader ⇄ 100% Whiteboard** flip |
 | **Phone / Foldable** | **Strip Tile Long-Press (0.3s)** | Reorder, **replace**, **squeeze**, or demote primary actions per device |
-| **Phone / Tablet** | **Reader Left→Right / Right→Left Swipe** | 1:1 pull-out drawer for **Materials·Outline·Notes** or **AI Study·Chat** |
+| **Phone / Tablet** | **Center Page Tap / Left→Right / Right→Left Swipe** | Summon **Reading Bar** / 1:1 drawer for **Materials·Outline·Notes** or **AI Study·Chat** |
 | **Phone / Tablet** | **Far-Left Screen Edge (`0–16 px`) Right Swipe** | Interactive `<` back bubble returns straight to Home |
 | **Phone / Tablet** | **Upper-Right Screen Edge (top 52%) Left Swipe** | Open the AI Hub from any workspace state without fighting system back |
-| **Tablet** | **Collapse Header Strip & Customize Top Bar** | Collapse top bar to a slim phone strip (`↑`), or pin up to 6 icons (`3`–`4` on phones) |
+| **Tablet** | **Collapse Header Strip & Customize Top Bar** | Collapse top bar to a slim phone strip (`↑`), or pin up to 6 icons (`4` on phones) |
 | **Both** | **Split Divider Over-Drag (`40 px`) / Edge Return (`32 px`) / Double-Tap** | Drag past limits to snap full-screen, pull back from screen edge to restore split, double-tap to center |
 | **Android / Mobile** | **Volume-Key Paging & LAN AI Relay** | Turn reader pages via hardware volume keys; stream local desktop models and your own API providers over Wi-Fi |

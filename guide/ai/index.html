@@ -78,8 +78,8 @@
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · 使用手册 · 05</span></p>
     <h1>AI 研学、对话与学习路线</h1>
-    <p class="lg-lead gd-tag">把 AI 深度嵌进阅读与思考流程：严格锚定原文、防剧透自测保护、本机 MCP 协同、跨材料主题研读，以及结构化白板学习路线。</p>
-    <p class="lg-lead"><code>0.1.0-beta.8</code> 全面升级 AI 工作台，支持多通道独立接入（自有 API Key / Ollama 等本地大模型 / 扩展插件 / 本机 MCP）、实测用量校准统计与移动端局域网 AI 中继。</p>
+    <p class="lg-lead gd-tag">把 AI 深度嵌进阅读与思考流程：严格锚定原文、防剧透自测保护、双人音频导听、跨材料掌握度图谱、三轨联网对话、DAG 学习路线、本机 MCP 协同、局域网 AI 中继与完整账单统计。</p>
+    <p class="lg-lead"><code>0.1.0-beta.8</code> 全面升级 AI 工作台，支持多通道独立接入（自有 API Key / Ollama 等本地大模型 / 扩展插件 / 本机 MCP）、实测用量校准统计与移动端局域网 AI 中继。核心 AI 能力（BYOK、本地 Ollama、AI 研学/对话/路线、本机 MCP、局域网中继）均无需付费会员即可使用（扩展插件体系需会员权限）。</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -100,10 +100,10 @@
     <h2>本页目录</h2>
     <ol>
         <li><a href="#ai-study"><i>01</i><span>AI 研学：伴读、防剧透自测、五种总结与主题阅读</span></a></li>
-        <li><a href="#ai-chat"><i>02</i><span>AI 对话：钉住历史侧栏、联网搜抓与原生 <code>Cite</code> 出处</span></a></li>
-        <li><a href="#ai-roadmap"><i>03</i><span>AI 学习路线白板：DAG 路线树、绑定材料与学习导师</span></a></li>
-        <li><a href="#mcp-inbox"><i>04</i><span>两步推送 MCP、AI 收件箱与局域网 AI 中继</span></a></li>
-        <li><a href="#ai-settings"><i>05</i><span>AI 设置、通道路由与模型用量统计</span></a></li>
+        <li><a href="#ai-chat"><i>02</i><span>AI 对话：全局入口、4 种风格、三轨联网搜抓与引用重绑</span></a></li>
+        <li><a href="#ai-roadmap"><i>03</i><span>AI 学习路线白板：DAG 路线树、反作弊打分与诊断跳过</span></a></li>
+        <li><a href="#mcp-inbox"><i>04</i><span>两步推送 MCP、AI 收件箱、局域网中继与移动端端侧 AI</span></a></li>
+        <li><a href="#ai-settings"><i>05</i><span>AI 设置、通道路由、余量监控与账单统计</span></a></li>
     </ol>
   </nav>
   <div class="lg-body">
@@ -116,7 +116,10 @@
     <section id="ai-study">
       <h2><span class="no">01</span><span class="h2-txt">AI 研学：伴读、防剧透自测、五种总结与主题阅读</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/p22-ai-study.webp" alt="AI 研学主面板：顶栏两级模型选择器、伴读导读与防剧透自测题库"></p>
-<p class="gd-cap">从右上角入口（或移动端右侧边缘滑动）打开 <strong>AI 研学</strong>，顶部支持「边栏停靠 / 浮窗 / 独立窗口」自由切换。</p>
+<p class="gd-cap">从右上角入口（或移动端右侧边缘滑动）打开 <strong>AI 研学</strong>，顶部支持「边栏停靠 / 应用内浮窗 / 独立系统小窗」三种形态自由切换（由学习路线跳转时顶部还会显示「返回学习路线 / 小窗对照」返回栏）。</p>
+<ul>
+<li><strong>范围控制与联合省流</strong>：可在顶栏切换 <strong><code>本章 / 整书</code></strong>，目录选择器提供 <strong>「跟随阅读 / 已锁定」</strong> 开关；支持单次读文联合生成 <strong>「导读 + 自测」</strong> 或 <strong>「总结 + 导读 + 自测」</strong>，避免重复读取全文消耗额度。</li>
+</ul>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -127,61 +130,99 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong>伴读（导读 · 自测 · 答疑）</strong></td>
-<td style="text-align:left">先读精要导读与避坑提示建立骨架，再进入 <strong>自测</strong>（支持入门 / 标准 / 深入三档渐变难度条）。所有未解锁参考答案与评分要点均加密存入物理隔离的 <strong><code>.kxa</code> 防剧透仓</strong>，强制先主动思考作答后解锁解析；也可围绕任意段落向 <strong>随文答疑</strong> 发问并一键回跳原文。</td>
+<td style="text-align:left"><strong>导读</strong>：提炼核心主线、避坑提示与带可点击 <code>[n]</code> 出处的框架卡片。<br/><strong>自测</strong>：按 <strong><code>L1 概念题 / L2 逻辑题 / L3 迁移题</code></strong> 分层，支持 <strong>入门 / 标准 / 深入</strong> 三档难度（入门档自动跳过 L3）；切换题目或返回列表会自动保存草稿为「暂停」；批改采用多轮苏格拉底脚手架（加权细则、第 2 轮二选一、第 3 轮填空与渐进提示），提供「极速省流模式」「重出未作答题」「清理旧版乱码题」；未解锁答案独立加密存于 <strong><code>.kxa</code> 防剧透仓</strong>，未解锁前物理禁止推往白板。<br/><strong>随文答疑</strong>：提供 <strong>「学习引导模式」「允许常识拓展」「防剧透阅读进度模式」</strong>（开启后物理截断尚未读到的后续章节，绝不发给模型）3 个独立开关，也可从划词或视频字幕发起并一键转至 AI 对话深聊。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>总结（5 种版式 + 音频导听）</strong></td>
-<td style="text-align:left">一键生成或切换 <strong>层级大纲、执行简报、FAQ、时间线、思维导图</strong> 5 种清晰结构化总结，支持附带 <strong>双人对话式音频导听脚本</strong> 边走边听；所有历史总结默认保留最近 5 版并允许永久钉选或投喂白板。</td>
+<td style="text-align:left">按需勾选 <strong>层级大纲（含内嵌大纲 / 脑图切换）、简报、FAQ（一键全转 FSRS 闪卡）、时间线、音频导听</strong>；<strong>音频导听</strong> 复用已有总结生成（比重读原文节省约 85%–95% Token），提供双声线/音调播客朗读、<code>0.8×–1.5×</code> 倍速、章节跳转与随时 <strong>「打断提问」</strong>（暂停播客带入当前片段进答疑）。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>主题阅读（跨材料综合）</strong></td>
-<td style="text-align:left">横向综合当前主题内的多份 PDF、笔记与视频字幕，提取「共识 / 核心分歧 / 互补观点」，诚实标出未提及的材料，并一键把观点图谱投影到白板。</td>
+<td style="text-align:left"><strong>主题阅读 &amp; 跨材料掌握度图谱</strong></td>
+<td style="text-align:left">勾选多份文档与视频字幕，用 3 级金字塔引擎提炼 <strong>共识 / 冲突 / 互补 / 演进</strong> 四类关系（诚实列出未提及的材料），支持增量合并新版；内置 <strong>跨材料掌握度图谱</strong>（不解密 <code>.kxa</code> 即可聚合全主题薄弱 <code>&lt;60%</code> / 发展中 / 已掌握 / 需重测概念与高频误区），一键 <strong>「薄弱点推入 FSRS 闪卡（最多 16 张）」</strong> 或 <strong>「图谱投影至白板」</strong>。</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>章节（无损外挂目录）</strong></td>
-<td style="text-align:left">为缺少原生目录的长 PDF、扫描件、TXT 或未分 P 的长课程视频生成多层级可跳转目录与一句话提要，存入独立的外挂章节索引文件，绝不改写原文件。</td>
+<td style="text-align:left">为无原生目录的长 PDF、扫描件、TXT 或未分 P 长视频生成 2 层可跳转目录与提要，存入独立外挂文件，<strong>不改动原文件 1 个字节且恒定免费（0.00 积分）</strong>。</td>
 </tr>
 </tbody>
 </table></div>
+<details class="gd-fold">
+<summary>展开：AI 研学防抄袭规则、学习积分消耗与奖励细则、研学版本历史</summary>
+<div class="gd-fold-body">
+<ul>
+<li><strong>本地防抄袭与安全隔离</strong>：回答若与原文 5-gram 重合率 <code>≥65%</code> 会直接在本地拦截提示自己组织语言（0 Token 消耗）；作答文本用防提示词注入标签隔离，<code>.kxa</code> 防剧透仓与系统密钥对 MCP 和导出完全不可见。</li>
+<li><strong>学习积分经济规则</strong>（<code>1.00 分</code> = 25 分钟有效学习；允许透支底线 <code>-3.00 分</code>）：
+<ul>
+<li><strong>外挂章节</strong>：恒定 <code>0.00 分</code>；</li>
+<li><strong>AI 总结</strong>：按字数阶梯扣分（文档 <code>-1.00 ~ -3.00</code>，音视频约享 1/3 折扣且章/书双向去重）；<strong>主题阅读</strong> 若证据不足退回 <code>0 分</code>，否则 <code>0.08–0.25 分</code>；</li>
+<li><strong>自测达标奖励</strong>：通过（≥60）/ 良好（≥75）/ 优秀（≥90）按难度增量奖 <code>+0.04 ~ +0.12 分</code>（每日奖励上限为当日非 AI 学习所获积分的一半，最多 <code>+2.50 分</code>）；</li>
+<li><strong>偷看参考答案规则</strong>：认真尝试 <strong><code>&lt;3 次</code></strong> 即偷看参考答案扣 <code>0.20 分</code> 且本题永久取消奖励资格；尝试 <strong><code>≥3 次</code></strong> 后可免费查看，同时触发 <strong>24 小时延迟重测锁</strong>（24 小时后重测达 ≥85 分仍可拿差额奖励）。</li>
+</ul>
+</li>
+<li><strong>研学版本历史浮窗</strong>：支持「组合版本」与「单项版本」（每个键保留最多 12 版，支持永久钉选），可临时并排预览、切换当前采用版本，或右键把某一条导读重点/题目/脑图分支 <strong>精选并入（Cherry-pick）</strong> 指定版本。</li>
+</ul>
+</div></details>
     </section>
 
     <section id="ai-chat">
-      <h2><span class="no">02</span><span class="h2-txt">AI 对话：钉住历史侧栏、联网搜抓与原生 <code>Cite</code> 出处</span></h2>
+      <h2><span class="no">02</span><span class="h2-txt">AI 对话：全局入口、4 种风格、三轨联网搜抓与引用重绑</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/p23-ai-chat.webp" alt="AI 对话工作台：可钉住左侧历史对话、已固定上下文筹码与可点击回跳原文的引用标记"></p>
-<p class="gd-cap">AI 对话既是全库随时呼出的助手，也可以把当前阅读选区、整个材料、白板卡片组甚至学习路线一键塞进上下文气泡中讨论。</p>
+<p class="gd-cap">AI 对话既可在任意主题内部使用，也可在首页按 <code>Ctrl+Shift+L</code> 全局启动，支持右栏停靠、应用内浮窗与独立系统小窗三种形态。</p>
 <ul>
-<li><strong>拖拽附带上下文与上下文锁定</strong>：从左侧素材列表把文档/视频拖进对话区，或点击上下文筹码一键挂载正文与选区；</li>
-<li><strong>L0–L4 分级上下文缓存与联网搜抓</strong>：长上下文对话自动触发分层提示词缓存降低重复消耗；开启联网搜索后支持接驳模型内置搜索或 <strong>SearXNG 插件</strong>，每条结论附带可点击核验的原句出处徽标；</li>
-<li><strong>独立小窗与移动端同步</strong>：支持钉住左侧历史会话列表并拖动调宽，删除会话写入防复活墓碑记录，安全跨越 iCloud/E2EE 多端同步。</li>
+<li><strong>4 种对话风格（人设）</strong>：<code>标准</code>、<code>精炼直达</code>、<code>苏格拉底式启发导师</code>、<code>学习路线导师</code>。</li>
+<li><strong>拖拽附带上下文与多格式解析</strong>：从左侧素材栏拖入文档、通过附件菜单选「附带当前阅读页 / 从主题素材选择」，或直接拖入本地文件（50+ 纯文本/代码格式 + PDF/EPUB/HTML/MOBI/AZW3/FB2，单附件提取上限 8 万字）。上下文筹码区分 <strong><code>上下文包</code></strong>、<strong><code>常驻（多轮保留）</code></strong> 与 <strong><code>本轮（点击钉选升级）</code></strong>；底层采用 <strong>L0–L4 前缀稳定分层缓存</strong> 降低长对话成本；消息满 4 条后支持手动点击 <strong>「压缩历史（生成检查点）」</strong>。</li>
+<li><strong>三轨联网搜索（对话框内「联网搜索设置」配置）</strong>：
+<ol>
+<li><strong>模型原生联网</strong>：直接调用 Gemini、Claude、Perplexity、OpenAI、智谱 GLM、千问 Qwen、Kimi、Grok、DeepSeek Flash 等自带联网能力的模型；</li>
+<li><strong>BYOK / 自建搜索 / 搜索插件</strong>：在对话框「联网搜索设置」配置 <strong>DeepSeek 搜抓</strong>（可复用 DeepSeek 密钥，同时支持自动抓取用户贴在提问里的最多 3 个公开网页链接）、<strong>Tavily</strong>、<strong>博查（Bocha）</strong>、<strong>Brave Search</strong>、自建 <strong>SearXNG</strong>（开启离线隐私锁后局域网地址仍可用），或 <code>ai.search-provider</code> 插件，结果数可调 <code>2–12</code>；</li>
+<li><strong>外部 MCP 工具调用</strong>：启用外部 MCP 服务器时支持最多 4 轮工具查询协同。</li>
+</ol>
+</li>
+<li><strong>引用右键重绑与消息衍生操作</strong>：
+<ul>
+<li>点击 <code>[n]</code> 引用徽标在内置阅读窗定位原句；<strong>右键引用徽标</strong> 可执行 <strong>「下载网页到本地并同步重绑」</strong>，把全库所有 AI 对话与白板卡片里指向该网址的引用一键升级为离线本地副本；</li>
+<li>AI 回复底部支持 <strong>发到白板</strong>、<strong>拆成分枝卡</strong>（最多 10 节/8 段树形落盘）、<strong>做成学习路线 / 加入学习路线</strong>、<strong>外部接力</strong>（复制 XML 与 MCP 上下文）、<strong>重试与切换版本 <code>1/N</code></strong>、划选文字 <strong>摘录到白板 / 继续追问</strong>，以及 <strong>导出 Markdown</strong>（可选保留出处链接与 AI 说明）；</li>
+<li>左侧历史栏支持 <strong>钉住与拖宽</strong>、全文检索、<code>当前主题 / 全部 / 置顶</code> 过滤与跨端删除防复活墓碑。</li>
+</ul>
+</li>
 </ul>
     </section>
 
     <section id="ai-roadmap">
-      <h2><span class="no">03</span><span class="h2-txt">AI 学习路线白板：DAG 路线树、绑定材料与学习导师</span></h2>
+      <h2><span class="no">03</span><span class="h2-txt">AI 学习路线白板：DAG 路线树、反作弊打分与诊断跳过</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/p24-ai-roadmap.webp" alt="AI 学习路线图抽屉与白板结构树投影：展示四态掌握进度、推荐下一节点与绑定材料胶囊"></p>
-<p class="gd-cap">在白板空白处右键 → <strong>生成学习路线</strong>，围绕某个学习目标生成带前置依赖关系的知识树与阶段计划。</p>
+<p class="gd-cap">在白板空白处右键 → <strong>生成学习路线</strong>（或基于已有卡片/书目目录生成），把目标拆解为带前置依赖与推荐资料的可视化知识树。</p>
 <ul>
-<li><strong>DAG 依赖与四态推进</strong>：路线节点自动区分 <strong>已掌握（Mastered）</strong>、<strong>学习中（In Progress）</strong>、<strong>可解锁学习（Available）</strong> 与 <strong>前置未解锁（Locked）</strong>，并实时计算加权完成度；</li>
-<li><strong>折叠骨架与绑定素材</strong>：项目卡片默认收起保持白板整洁，双击展开详情与学习目标；支持绑定主题内现有书目或视频，点一下节点即可启动 <strong>学习导师（Roadmap Mentor）</strong> 针对该主题专项提问或诊断跳步。</li>
+<li><strong>微表单创建与后台运行</strong>：可选 <strong><code>系统学习 / 书目导读 / 项目攻坚</code></strong> 3 种模式、4 档背景、3 档深度、7 类资料偏好、<strong>双轴语言策略</strong>（讲解语言 × 5 档搜索语种预设 + 自动识别目标语种）、每周投入时长及 <strong>AI 动态追问（最多 4 题）</strong>；生成过程可 <strong>最小化到右下角后台运行</strong> 并随时取消。</li>
+<li><strong>5 态节点与反作弊证据打分</strong>：节点状态分为 <code>未开始 / 进行中 / 已完成 / 已掌握 / 已跳过</code>。<strong>纯手动点「标记为学完」仅计 0 掌握分</strong>；需通过 <strong>同步阅读进度</strong>（最高 60 分）、<strong>AI 自测过关</strong> 或 <strong>「收割闪卡」</strong> 积累真实掌握度。</li>
+<li><strong>3 题诊断跳过与差异重规划</strong>：选 <strong>诊断跳过此节点</strong> 时先提示下游影响，由 AI 出 3 题核验（答对 <code>≥2/3</code> 即认证跳过并给分，也可零分跳过）；<strong>差异重规划</strong> 会强制锁定已完成/已掌握/已跳过及手动改过的节点，预览 <code>+N/~N/-N</code> 变化后单事务更新（支持 <code>Ctrl+Z</code>）。</li>
+<li><strong>素材绑定、补充路线与导出</strong>：
+<ul>
+<li><strong>3 标签绑定素材</strong>：<code>当前主题</code> / <code>其他主题（全局库）</code> / <code>本地文件</code>（支持直接导入或仅链接路径，可选同步在白板生成素材子卡）；下载推荐链接到本地后自动完成绑定；</li>
+<li>支持 <strong>补充节点/新阶段</strong> 与 <strong>补充他语资料</strong>；卡片右键提供 <strong>11 项学习路线专属动作</strong> 与 <code>复制路线节点链接</code>（<code>kinex://roadmap/...</code>）；</li>
+<li>路线面板提供 <strong><code>此刻 / 下步 / 稍后</code></strong>、<strong><code>全部节点</code></strong>、<strong><code>每周排期</code></strong> 三视图，支持 <strong>Markdown / OPML 2.0 / JSON</strong> 导出与带环检测的 JSON 导入。</li>
+</ul>
+</li>
 </ul>
     </section>
 
     <section id="mcp-inbox">
-      <h2><span class="no">04</span><span class="h2-txt">两步推送 MCP、AI 收件箱与局域网 AI 中继</span></h2>
+      <h2><span class="no">04</span><span class="h2-txt">两步推送 MCP、AI 收件箱、局域网中继与移动端端侧 AI</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/p26-mcp-inbox.webp" alt="AI 收件箱：按书籍与章节分组的外部 Agent 待确认提案、引证锚点核验结果与一键应用"></p>
-<h3>先连接本机 MCP（一键配置或复制 HTTP 片段）</h3>
+<h3>先连接本机 MCP（11 款一键配置 + 通用 HTTP）</h3>
 <ol>
-<li>打开 <strong>设置 → AI 与 Agent → 连接本机外部 AI 客户端与桌面中继</strong>，打开 <strong>启用本机 MCP 服务</strong>（仅监听回环地址 <code>http://127.0.0.1:45129/mcp</code>，支持按助手分配 <code>read-only</code> / <code>read-propose</code> / <code>trusted-direct</code> 三档权限）；</li>
-<li><strong>11 款常用工具一键配置</strong>：KineX 会自动检测你电脑上已安装的 <strong>Cursor、Claude Desktop、VS Code、Windsurf、Antigravity、Claude Code、Codex CLI、Gemini CLI、OpenCode、OpenClaw、Hermes Agent</strong>，点击卡片右侧 <strong>一键配置</strong> 即可自动备份原配置（<code>*.kinex.bak</code>）并写入接入口；</li>
-<li><strong>TRAE / Cherry Studio / Zed / Cline 等通用客户端</strong>：在设置页点击 <strong>复制标准 Streamable HTTP 配置</strong>，粘贴到对应工具的 MCP JSON 设置中，或直接使用 <strong>纯剪贴板口令（clipboard-only）</strong> 手动交互。</li>
+<li>打开 <strong>设置 → AI 与 Agent → 连接本机外部 AI 助手</strong>，开启 <strong>启用本机 MCP 服务</strong>（仅监听回环地址 <code>http://127.0.0.1:45129/mcp</code>，仅本地桌面端与 Android Termux 可用，支持按客户端分配 <code>read-only</code> / <code>read-propose</code> / <code>trusted-direct</code> 三档权限，默认物理隔离 <code>.kxa</code> 答案仓与密钥链）；</li>
+<li><strong>11 款常用工具一键接入</strong>：自动探测电脑已装的 <strong>Cursor、Claude Desktop、VS Code、Windsurf、Antigravity、Claude Code、Codex CLI、Gemini CLI、OpenCode、OpenClaw、Hermes Agent</strong>，自动备份原配置（<code>*.kinex.bak</code>）后写入；</li>
+<li><strong>TRAE / Cherry Studio / Zed / Cline 等通用客户端</strong>：在「高级与手动配置」复制标准 <strong>Streamable HTTP</strong> JSON 与独立令牌粘贴即可。</li>
 </ol>
-<h3>两步推送协作、收件箱核验与局域网中继</h3>
-<ul>
-<li><strong>两步极速推送与 AI 收件箱</strong>：在 AI 研学顶栏点击 <strong>推送至 MCP</strong>，选择 <strong>本章 / 整书 / 多材料</strong> 范围与任务模板，复制口令给已连接的助手；助手分析完成后回传结果至 <strong>AI 收件箱</strong>，KineX 先逐句核验原文引证并标出「已核验 / 待核实」，确认 <strong>应用</strong> 后自动避让现有卡片落盘（支持 <strong><code>Ctrl+Z</code></strong> 撤销）；</li>
-<li><strong>手机与平板的「局域网 AI 中继」</strong>：手机与桌面端处于同一 Wi-Fi 时，可在移动端 <strong>设置 → AI 与 Agent</strong> 自动发现电脑主机，在手机上直接调用电脑端自建的 Ollama/vLLM 本地模型或个人自有 API 通道。</li>
-</ul>
 <p><img loading="lazy" decoding="async" src="../assets/p26b-mcp-dispatch.webp" alt="推送任务至本机 MCP：范围切换、任务模式预设与两步复制口令"></p>
-<p class="gd-cap">「推送任务至本机 MCP」弹窗支持随时在「本章 / 整书 / 多材料」之间切换，并自动估算上下文规模。</p>
+<p class="gd-cap">「推送任务至本机 MCP」支持「按章节 / 整书 / 多材料」范围与 10 种任务模板（2 组合 + 8 单项），复制口令即推给外部助手。</p>
+<h3>AI 收件箱核验、局域网中继与手机端侧模型</h3>
+<ul>
+<li><strong>AI 收件箱审核落盘</strong>：按 <code>待确认 / 全部记录</code> 与 6 大分类标签浏览外部提案（单提案 ≤200 项、待审保留 30 天），先自动核对原文引证标注「已核验 / 待核实」，确认 <strong>应用</strong> 后自动避让现有卡片落盘（支持 <code>Ctrl+Z</code> 撤销）。</li>
+<li><strong>局域网私有算力中继</strong>：电脑端可开启中继、设置并发上限（<code>1–4</code>）、单设备每日限额（<code>5–1000</code>）与按通道开放开关；手机在同一 Wi-Fi 下刷新发现后一键「设为研学主力」，优先按文件哈希免流量复用电脑端已有材料（密钥绝不离开电脑）。</li>
+<li><strong>移动端端侧 AI</strong>：Android 支持 Termux 本机 MCP/Ollama/llama.cpp 与受支持机型上的 <strong>Gemini Nano</strong>（短答疑）；iOS 支持 <strong>Apple Foundation Models</strong> 与 <strong>苹果快捷指令 <code>x-callback-url</code> 双向调用</strong>。</li>
+</ul>
 <div class="gd-signpost">
   <div>
     <small>LOCAL MCP & PLUGINS · DEVELOPERS</small>
@@ -193,13 +234,21 @@
     </section>
 
     <section id="ai-settings">
-      <h2><span class="no">05</span><span class="h2-txt">AI 设置、通道路由与模型用量统计</span></h2>
-<p><img loading="lazy" decoding="async" src="../assets/p25-ai-settings.webp" alt="设置 → AI 与 Agent：四槽位模型路由、模型通道配置、费率同步与每日用量记录"></p>
-<p class="gd-cap">在 <strong>设置 → AI 与 Agent</strong> 中精细控制模型分配、本地隐私与花费透明度：</p>
+      <h2><span class="no">05</span><span class="h2-txt">AI 设置、通道路由、余量监控与账单统计</span></h2>
+<p><img loading="lazy" decoding="async" src="../assets/p25-ai-settings.webp" alt="设置 → AI 与 Agent：模型默认路由、端点与密钥管理、速率守护、费率同步与每日用量记录"></p>
+<p class="gd-cap">在 <strong>设置 → AI 与 Agent</strong> 中精细控制模型默认路由、隐私边界、费率同步与花费透明度：</p>
 <ul>
-<li><strong>四槽位独立模型分配</strong>：为 <strong>伴读 / 对话 / 总结 / 主题阅读</strong> 分别指定不同服务商或推理深度（<code>low</code> / <code>medium</code> / <code>high</code>），高频轻量任务用快模型，复杂综合交给深度推理模型；</li>
-<li><strong>密钥保险箱与局域网隐私锁</strong>：所有自有 API Key 全量加密存入系统钥匙串（OS Keychain）；支持配置本地 <strong>Ollama / LM Studio / vLLM</strong> 接口，开启 <strong>局域网隐私锁</strong> 可彻底阻断任何外网推理请求；</li>
-<li><strong>费率同步与每日用量明细</strong>：同步常见模型公开单价与汇率（支持 CNY / USD），直观查看每日调用次数、缓存命中率与实测 Token 估算。</li>
+<li><strong>分场景默认模型路由</strong>：在数据模型中分为 <code>AI 研学主力</code>、<code>章节与术语扫描</code> 与 <code>AI 翻译</code>（<code>0.1.0-beta.8</code> 暂隐藏 <code>AI 翻译</code> 界面槽位，各主界面仍可临时切任意模型与推理深度）。</li>
+<li><strong>多端点、Ollama 探测与速率守护</strong>：内置 7 个快捷端点模板（DeepSeek / OpenAI / Anthropic / Gemini / OpenRouter / Ollama / 自定义）、3 种协议、7 档上下文规模预设（按《哈利·波特 1》直观换算）；安装并启用外部推理插件时自动显现 <strong>插件请求节奏（3 档速率守护）</strong>，触发限流可倒计时、切换官方 API 或本次临时放行。</li>
+<li><strong>上下文发送范围与引用规范</strong>：支持 <code>自动适配模型容量（推荐，60–70% 甜点区）/ 优先整篇单次发送 / 自定义单批上限（128K/256K/512K 或自定义）</code>；切换 <strong><code>严格基于原文（默认）</code></strong> vs <strong><code>原文实证 + 背景补充</code></strong>；可选开启「自动生成精炼短标题」。</li>
+<li><strong>密钥保险箱、隐私锁与跨端同步</strong>：所有 API Key 存系统钥匙串；开启 <strong>纯离线局域网隐私锁</strong> 可彻底阻断一切公网 API、远程价格/汇率、公网联网搜索与远程 MCP；可选开启 <strong>云端加密同步 API 密钥</strong>（默认关闭，开启后走 <code>KX2</code> 端到端同步）或导出 <strong>零密钥配置模板 JSON</strong>。</li>
+<li><strong>余额与余量监控 &amp; 费率账单</strong>：
+<ul>
+<li>点击 <strong>余额与额度</strong> 可查看 <strong>OpenRouter、DeepSeek、硅基流动、Moonshot（Kimi）</strong> 与通用 <strong>One-API/New-API</strong> 中转余额、API 响应头限流及插件余量，并在顶栏以 5 色阶空心环提醒；</li>
+<li>接入 OpenRouter / models.dev / LiteLLM 3 大官方价目源及自定义 JSON 源，每 24 小时自动校准美元汇率（CNY/USD）；</li>
+<li>账单面板提供 <strong>6×7 日历、知识沉淀徽章、按模块/近 14 日洞察、全年度热力图（Token/请求/价值）</strong>，保留最近 180 天明细并支持按今日/本月/本年/30 天前/全部带墓碑清理。</li>
+</ul>
+</li>
 </ul>
     </section>
     <nav class="gd-pager" aria-label="Pagination">
@@ -233,8 +282,8 @@
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · User Guide · 05</span></p>
     <h1>AI Study, Chat &amp; Learning Path</h1>
-    <p class="lg-lead gd-tag">Bring AI directly into your reading and thinking workflow with source-grounded citations, encrypted <code>.kxa</code> anti-spoiler quizzes, local MCP collaboration, cross-material synthesis, and structured whiteboard roadmaps.</p>
-    <p class="lg-lead"><code>0.1.0-beta.8</code> upgrades the entire AI workspace with flexible channel routing (your own API keys, local Ollama/vLLM models, plugins, and local MCP), transparent token/cost tracking, and mobile LAN AI Relay.</p>
+    <p class="lg-lead gd-tag">Embed AI directly into reading and active recall: source-grounded citations, <code>.kxa</code> encrypted anti-spoiler quizzes, 2-host Audio Overviews, Cross-Material Mastery Graphs, 3-track Web Chat, DAG Roadmaps, Local MCP, LAN AI Relay, and billing analytics.</p>
+    <p class="lg-lead"><code>0.1.0-beta.8</code> upgrades the AI workspace with flexible channel routing (BYOK API keys, local Ollama/vLLM, plugins, and Local MCP), calibrated token/cost tracking, and mobile LAN AI Relay. Core AI features (BYOK, local models, AI Study, Chat, Roadmap, Local MCP, and LAN Relay) do <strong>not</strong> require a paid membership (third-party extensions require <code>plugins</code> membership).</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -255,10 +304,10 @@
     <h2>On this page</h2>
     <ol>
         <li><a href="#en-ai-study"><i>01</i><span>AI Study: Companion, Anti-Spoiler Quiz, 5 Summaries &amp; Thematic Reading</span></a></li>
-        <li><a href="#en-ai-chat"><i>02</i><span>AI Chat: Pinnable Sidebar, Web Search &amp; Clickable Citations</span></a></li>
+        <li><a href="#en-ai-chat"><i>02</i><span>AI Chat: Global Launcher, 4 Personas, 3-Track Search &amp; Citation Rebinding</span></a></li>
         <li><a href="#en-ai-roadmap"><i>03</i><span>AI Learning Path Whiteboard (DAG Roadmaps)</span></a></li>
-        <li><a href="#en-mcp-inbox"><i>04</i><span>Local MCP Dispatch, AI Inbox &amp; LAN AI Relay</span></a></li>
-        <li><a href="#en-ai-settings"><i>05</i><span>AI Settings, 4-Slot Routing &amp; Usage Statistics</span></a></li>
+        <li><a href="#en-mcp-inbox"><i>04</i><span>Local MCP Dispatch, AI Inbox, LAN Relay &amp; On-Device Mobile AI</span></a></li>
+        <li><a href="#en-ai-settings"><i>05</i><span>AI Settings, Routing, Quota Monitor &amp; Billing Dashboard</span></a></li>
     </ol>
   </nav>
   <div class="lg-body">
@@ -271,7 +320,10 @@
     <section id="en-ai-study">
       <h2><span class="no">01</span><span class="h2-txt">AI Study: Companion, Anti-Spoiler Quiz, 5 Summaries &amp; Thematic Reading</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/en/p22-ai-study.webp" alt="AI Study panel showing cascade model picker, Push to MCP button, Companion Guide, and Self-Test quiz"></p>
-<p class="gd-cap">Open <strong>AI Study</strong> from the top header (or swipe from the right edge on phones/tablets) and switch smoothly between docked sidebar, floating card, or detached window.</p>
+<p class="gd-cap">Open <strong>AI Study</strong> from the top header (or swipe from the right edge on mobile) and switch between docked sidebar, floating mini-window, or detached OS window (shows a <strong>Return to Roadmap</strong> bar when launched from a Learning Path node).</p>
+<ul>
+<li><strong>Scope, Chapter Lock &amp; Joint Runs</strong>: Toggle <strong><code>This Chapter / Whole Book</code></strong> and <strong><code>Follow Reading / Locked</code></strong> in the header. Run single-read combos (<strong>Guide + Quiz</strong> or <strong>Summary + Guide + Quiz</strong>) to share one document read and cut token usage.</li>
+</ul>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -282,61 +334,92 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Companion (Guide · Self-Test · Q&amp;A)</strong></td>
-<td style="text-align:left">Read a structured pre-reading <strong>Guide</strong> with focus pitfalls, then tackle <strong>Self-Test</strong> questions across three depth themes (Starter / Standard / Deep). Unrevealed answer keys and rubrics stay physically isolated in encrypted <strong><code>.kxa</code> anti-spoiler vaults</strong> until unlocked. Ask inline questions anytime under <strong>In-Text Q&amp;A</strong>.</td>
+<td style="text-align:left"><strong>Guide</strong>: Focus points, pitfalls, and framework cards with clickable <code>[n]</code> reader citations.<br/><strong>Self-Test</strong>: <strong>L1 Concept / L2 Logic / L3 Transfer</strong> questions across <strong>Starter / Standard / Deep</strong> difficulty (Starter skips L3). Switching questions auto-saves drafts as <code>paused</code>; multi-round Socratic grading provides weighted rubrics, Round-2 binary scaffolds, Round-3 cloze scaffolds, progressive hints, Compact mode, and cleanup tools. Unrevealed keys stay encrypted in <strong><code>.kxa</code> anti-spoiler vaults</strong> (physically blocked from whiteboard push until unlocked).<br/><strong>In-Text Q&amp;A</strong>: 3 toggles—<strong>Learning Guide Mode</strong>, <strong>Allow Background Knowledge</strong>, and <strong>Spoiler-Free Reading Progress Mode</strong> (physically truncates unread chapters before sending).</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Summary (5 Formats + Audio Overview)</strong></td>
-<td style="text-align:left">Switch between <strong>Hierarchical Outline, Executive Briefing, FAQ, Timeline, and Mindmap</strong>, optionally paired with a <strong>2-host Audio Overview</strong> podcast script. Keeps up to 5 recent snapshots plus pinned versions automatically.</td>
+<td style="text-align:left">Choose <strong>Hierarchical Outline (with inline Mindmap toggle)</strong>, <strong>Briefing</strong>, <strong>FAQ</strong> (1-click export to FSRS), <strong>Timeline</strong>, and <strong>Audio Overview</strong>. <strong>Audio Overview</strong> reuses existing summaries (~85%–95% fewer tokens) for a 2-speaker podcast dialogue (<code>0.8×–1.5×</code> speed, chapter chips, and <strong>Interrupt to Ask</strong>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Thematic Reading</strong></td>
-<td style="text-align:left">Synthesize across multiple PDFs, Markdown notes, and video transcripts inside the theme—surfacing consensus, disagreements, complementary insights, and unmentioned sources—and project claim graphs directly onto the whiteboard.</td>
+<td style="text-align:left"><strong>Thematic Reading &amp; Mastery Graph</strong></td>
+<td style="text-align:left">Synthesizes across selected docs &amp; transcripts into <strong>Consensus / Conflict / Complement / Evolution</strong> claims (honestly listing unmentioned sources). Built-in <strong>Cross-Material Mastery Graph</strong> scans public verdicts (never decrypts <code>.kxa</code>) to surface weak (<code>&lt;60%</code>), developing, mastered, and due-for-retest concepts—push up to <strong>16 weak concepts to FSRS</strong> or project to the board.</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>AI Chapters</strong></td>
-<td style="text-align:left">Generate multi-level navigable external chapters with one-line summaries for untitled PDFs, scans, TXTs, or long lectures without modifying the original source files.</td>
+<td style="text-align:left">Generates non-invasive 2-level external chapters for untitled PDFs, scans, TXTs, or long lectures (<strong>0 bytes altered, always 0.00 study points / free</strong>).</td>
 </tr>
 </tbody>
 </table></div>
+<details class="gd-fold">
+<summary>Expand: Anti-Cheat Guard, Study Points Economy & Version History</summary>
+<div class="gd-fold-body">
+<ul>
+<li><strong>Anti-Cheat &amp; Isolation</strong>: Verbatim copy-paste replies (5-gram overlap <code>≥65%</code>) are blocked locally at zero token cost. Learner submissions are wrapped against prompt injection, and <code>.kxa</code> vaults remain isolated from MCP and exports.</li>
+<li><strong>Study Points Economy</strong> (<code>1.00 pt</code> = 25 min focused study; overdraft floor <code>-3.00 pts</code>):
+<ul>
+<li><strong>External Chapters</strong>: Free (<code>0.00 pts</code>).</li>
+<li><strong>Summaries</strong>: Tiered <code>-1.00</code> to <code>-3.00 pts</code> (<code>~1/3</code> rate for media; bidirectional chapter/book dedup); <strong>Thematic Reading</strong> refunds <code>0</code> if evidence is insufficient, else <code>0.08–0.25 pts</code>.</li>
+<li><strong>Quiz Rewards</strong>: Passing (<code>≥60</code> / <code>≥75</code> / <code>≥90</code>) awards <code>+0.04</code> to <code>+0.12 pts</code> (daily cap = <code>min(2.50, 50% of today's non-AI points)</code>).</li>
+<li><strong>Peek Policy</strong>: Peeking before <strong><code>3</code> genuine attempts</strong> costs <code>-0.20 pts</code> and forfeits rewards for that question; peeking after <code>≥3</code> attempts is free and starts a <strong>24h delayed retest unlock</strong> (<code>≥85</code> restores rewards).</li>
+</ul>
+</li>
+<li><strong>Study Version History</strong>: Tracks up to <strong>12 versions per key</strong> (plus pinned snapshots) across Composite and Single-Module histories with side-by-side preview and right-click cherry-picking.</li>
+</ul>
+</div></details>
     </section>
 
     <section id="en-ai-chat">
-      <h2><span class="no">02</span><span class="h2-txt">AI Chat: Pinnable Sidebar, Web Search &amp; Clickable Citations</span></h2>
+      <h2><span class="no">02</span><span class="h2-txt">AI Chat: Global Launcher, 4 Personas, 3-Track Search &amp; Citation Rebinding</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/en/p23-ai-chat.webp" alt="AI Chat workspace with pinnable history sidebar, pinned source chip, and grounded citations"></p>
-<p class="gd-cap">Chat freely across your library or attach selected passages, whole materials, board groups, or learning paths with drag-and-drop.</p>
+<p class="gd-cap">Launch AI Chat inside any theme or globally from Home (<code>Ctrl+Shift+L</code>) as a docked sidebar, floating window, or detached OS window.</p>
 <ul>
-<li><strong>Drag-to-Attach Context &amp; L0–L4 Caching</strong>: Drop materials straight from the sidebar into Chat; multi-tier prompt caching trims redundant token usage across deep conversations.</li>
-<li><strong>Grounded Web Search &amp; Citations</strong>: Toggle built-in model search or plug in private <strong>SearXNG / arXiv</strong> engines; click any inline citation badge to verify the exact source quote.</li>
-<li><strong>Tombstone-Safe History</strong>: Pin and resize the history sidebar; deleted threads write sync tombstones so removed chats never resurrect across devices.</li>
+<li><strong>4 Personas</strong>: <code>Standard</code>, <code>Concise</code>, <code>Socratic Tutor</code>, and <code>Roadmap Mentor</code>.</li>
+<li><strong>Drag-to-Attach &amp; Context Hygiene</strong>: Drop theme materials or local files (50+ text/code formats + PDF/EPUB/HTML/MOBI/AZW3/FB2, up to 80,000 chars/attachment). Distinguish <strong>Context Packs</strong>, <strong>Pinned (multi-turn)</strong>, and <strong>This Turn</strong> chips; leverages <strong>L0–L4 prompt caching</strong> and manual <strong>History Compression Checkpoints</strong> (at <code>≥4</code> messages).</li>
+<li><strong>3-Track Neutral Web Search</strong> (configured via <strong>Web Search Settings</strong> inside Chat):
+<ol>
+<li><strong>Model-Native Search</strong>: Gemini, Claude, Perplexity, OpenRouter, OpenAI, GLM, Qwen, Kimi, Grok, and DeepSeek Flash;</li>
+<li><strong>BYOK Search / Self-Hosted / Plugins</strong>: DeepSeek Search &amp; Fetch (auto-fetches up to 3 pasted URLs), Tavily, Bocha, Brave Search, self-hosted <strong>SearXNG</strong> (works even under Privacy Lock on LAN), or <code>ai.search-provider</code> plugins (<code>2–12</code> results);</li>
+<li><strong>External MCP Tools</strong>: Up to 4 tool-calling rounds when enabled MCP servers are present.</li>
+</ol>
+</li>
+<li><strong>Citation Rebinding &amp; Message Actions</strong>:
+<ul>
+<li>Right-click any <code>[n]</code> web citation to <strong>Download Locally &amp; Sync Rebind</strong>—automatically upgrading citations across all Chat threads and Whiteboard cards to the offline Markdown copy;</li>
+<li>Assistant messages offer <strong>Send to Board</strong>, <strong>Split into Branch Tree</strong> (up to 10 sections/8 paragraphs), <strong>Turn Into / Add to Roadmap</strong>, <strong>External Relay</strong> (copies XML + MCP URI), <strong>Retry (<code>1/N</code>)</strong>, text-selection excerpt/follow-up, and <strong>Markdown Export</strong>. Pinnable history sidebar writes sync tombstones on delete.</li>
+</ul>
+</li>
 </ul>
     </section>
 
     <section id="en-ai-roadmap">
       <h2><span class="no">03</span><span class="h2-txt">AI Learning Path Whiteboard (DAG Roadmaps)</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/en/p24-ai-roadmap.webp" alt="Whiteboard Learning Path drawer paired with projected roadmap card tree"></p>
-<p class="gd-cap">Right-click empty whiteboard space → <strong>Generate Learning Path</strong> to turn a learning goal into an actionable DAG tree on your canvas.</p>
+<p class="gd-cap">Right-click empty canvas → <strong>Generate Learning Path</strong> (or seed from a card or book TOC) to create a prerequisite DAG tree.</p>
 <ul>
-<li><strong>4 Node States &amp; Prerequisites</strong>: Tracks <strong>Mastered</strong>, <strong>In Progress</strong>, <strong>Available</strong>, and <strong>Locked</strong> prerequisites with live weighted progress calculation.</li>
-<li><strong>Material Binding &amp; Roadmap Mentor</strong>: Attach relevant books or videos directly to nodes and launch focused Socratic mentoring for any topic on the path.</li>
+<li><strong>Intake Form &amp; Background Runs</strong>: Choose <strong><code>System Learning / Book Guide / Project Sprint</code></strong>, 4 backgrounds, 3 depth levels, 7 resource types, <strong>Dual-Axis Language Policy</strong> (explanation language × 5 resource-search language presets + auto-detection), weekly hours, and up to <strong>4 AI clarifying questions</strong>; minimize progress to the bottom-right pill anytime.</li>
+<li><strong>5 Node States &amp; Anti-Cheat Scoring</strong>: <code>Not Started</code>, <code>In Progress</code>, <code>Completed</code>, <code>Mastered</code>, <code>Skipped</code>. <strong>Manual Complete grants <code>0</code> mastery points</strong>—real mastery comes from <strong>Sync Reading Progress</strong> (up to 60 pts), <strong>AI Study Quizzes</strong>, or <strong>Harvesting FSRS Flashcards</strong>.</li>
+<li><strong>3-Question Diagnostic Skip &amp; Protected Diff Replan</strong>: Verify prior knowledge via 3 targeted AI questions (<code>≥2/3</code> awards verified mastery) or skip with zero mastery; <strong>Diff Replan</strong> locks completed, mastered, skipped, and user-edited nodes, previewing <code>+N/~N/-N</code> deltas with <code>Ctrl+Z</code> undo.</li>
+<li><strong>Material Binding, Supplements &amp; I/O</strong>: Bind from <code>Current Theme</code>, <code>Other Themes</code>, or <code>Local Files</code> (import or path-link, optionally placing sub-cards on the board; downloaded recommended URLs auto-bind). Card context menus offer <strong>11 Roadmap actions</strong> + <code>kinex://roadmap/...</code> links. Drawer provides <strong><code>Now / Next / Later</code></strong>, <strong><code>All Nodes</code></strong>, and <strong><code>Weekly Schedule</code></strong> views plus <strong>Markdown / OPML 2.0 / JSON</strong> export and cycle-checked JSON import.</li>
 </ul>
     </section>
 
     <section id="en-mcp-inbox">
-      <h2><span class="no">04</span><span class="h2-txt">Local MCP Dispatch, AI Inbox &amp; LAN AI Relay</span></h2>
+      <h2><span class="no">04</span><span class="h2-txt">Local MCP Dispatch, AI Inbox, LAN Relay &amp; On-Device Mobile AI</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/en/p26-mcp-inbox.webp" alt="AI Inbox listing pending external agent proposals grouped by book and chapter"></p>
-<h3>Step 1: Connect Your Local MCP Assistants</h3>
+<h3>Connect Your Local MCP Assistants (11 One-Click + Generic HTTP)</h3>
 <ol>
-<li>Open <strong>Settings → AI &amp; Agent → Connect Local External AI Clients &amp; Relay</strong> and enable the <strong>Local MCP Server</strong> (loopback-only at <code>http://127.0.0.1:45129/mcp</code>, with per-client <code>read-only</code> / <code>read-propose</code> / <code>trusted-direct</code> scopes);</li>
-<li><strong>One-Click Setup (11 Assistants)</strong>: KineX detects installed <strong>Cursor, Claude Desktop, VS Code, Windsurf, Antigravity, Claude Code, Codex CLI, Gemini CLI, OpenCode, OpenClaw, and Hermes Agent</strong>. Click <strong>Configure</strong> to back up existing config files (<code>*.kinex.bak</code>) and register KineX automatically;</li>
-<li><strong>TRAE, Cherry Studio, Zed, Cline &amp; Custom HTTP Clients</strong>: Click <strong>Copy Streamable HTTP JSON</strong> in Settings to paste the URL and per-client Bearer Token into any standard MCP runner, or use the <strong>Clipboard-Only</strong> preset anytime.</li>
+<li>Enable <strong>Local MCP Server</strong> under <strong>Settings → AI &amp; Agent</strong> (<code>http://127.0.0.1:45129/mcp</code>, desktop &amp; Android Termux; per-client <code>read-only</code> / <code>read-propose</code> / <code>trusted-direct</code> scopes; <code>.kxa</code> vaults and Keychain remain physically inaccessible);</li>
+<li><strong>11 One-Click Clients</strong>: Auto-detects <strong>Cursor, Claude Desktop, VS Code, Windsurf, Antigravity, Claude Code, Codex CLI, Gemini CLI, OpenCode, OpenClaw, and Hermes Agent</strong>, backing up existing configs (<code>*.kinex.bak</code>) before writing;</li>
+<li><strong>TRAE, Cherry Studio, Zed, Cline &amp; Custom HTTP</strong>: Copy the standard <strong>Streamable HTTP</strong> JSON snippet and per-client Bearer Token from <strong>Advanced &amp; Manual Setup</strong>.</li>
 </ol>
-<h3>Step 2: 2-Step Dispatch, AI Inbox Verification &amp; LAN AI Relay</h3>
-<ul>
-<li><strong>2-Step Dispatch &amp; Verified AI Inbox</strong>: Click <strong>Push to Local MCP</strong> inside AI Study, choose Chapter / Whole book / Multi-material scope, copy the prompt into your assistant, and inspect returned proposals inside the <strong>AI Inbox</strong>—complete with automatic anchor audit badges and <code>Ctrl+Z</code> undoable placement.</li>
-<li><strong>Mobile LAN AI Relay</strong>: Phones and tablets on the same Wi-Fi can discover your desktop host under <strong>Settings → AI &amp; Agent</strong> to invoke local Ollama/vLLM models or your configured desktop API channels remotely.</li>
-</ul>
 <p><img loading="lazy" decoding="async" src="../assets/en/p26b-mcp-dispatch.webp" alt="Push Task to Local MCP dialog showing scope selector and preset tasks"></p>
-<p class="gd-cap">Switch scopes between Chapter, Whole book, and Multi-material before copying the two-step prompt.</p>
+<p class="gd-cap">Switch scopes (<code>Chapter / Whole book / Multi-material</code>) and pick from 10 task presets (2 combos + 8 singles) before copying the prompt.</p>
+<h3>AI Inbox Verification, LAN AI Relay &amp; On-Device Mobile AI</h3>
+<ul>
+<li><strong>AI Inbox</strong>: Filter <code>Pending / All</code> across 6 category tabs (≤200 items/proposal, 30-day pending expiry), inspect anchor verification badges (<code>verified</code> vs. <code>unverified</code>), and click <strong>Apply</strong> (<code>Ctrl+Z</code> undoable).</li>
+<li><strong>LAN AI Relay</strong>: Share desktop API or Plugin channels with mobile devices on the same Wi-Fi (configurable max concurrency <code>1–4</code>, per-device daily cap <code>5–1000</code>, per-channel toggles, and zero-traffic local <code>contentHash</code> material reuse—API keys never leave desktop).</li>
+<li><strong>Mobile On-Device AI</strong>: Android supports Termux local MCP/Ollama/llama.cpp and <strong>Gemini Nano</strong> on supported devices; iOS supports <strong>Apple Foundation Models</strong> and <strong>Apple Shortcuts <code>x-callback-url</code></strong> bidirectional callbacks.</li>
+</ul>
 <div class="gd-signpost">
   <div>
     <small>LOCAL MCP & PLUGINS · DEVELOPERS</small>
@@ -348,13 +431,15 @@
     </section>
 
     <section id="en-ai-settings">
-      <h2><span class="no">05</span><span class="h2-txt">AI Settings, 4-Slot Routing &amp; Usage Statistics</span></h2>
+      <h2><span class="no">05</span><span class="h2-txt">AI Settings, Routing, Quota Monitor &amp; Billing Dashboard</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/en/p25-ai-settings.webp" alt="Settings -&gt; AI &amp; Agent showing routing slots, providers, pricing sync, and daily usage ledger"></p>
-<p class="gd-cap">Control model specialization, local privacy, and transparent token tracking in <strong>Settings → AI &amp; Agent</strong>:</p>
+<p class="gd-cap">Control default model routing, context budgets, privacy boundaries, quota monitoring, and cost tracking under <strong>Settings → AI &amp; Agent</strong>:</p>
 <ul>
-<li><strong>4 Specialized Routing Slots</strong>: Assign independent models and reasoning efforts (<code>low</code> / <code>medium</code> / <code>high</code>) for <strong>Companion, Chat, Summary, and Thematic Reading</strong>.</li>
-<li><strong>OS Keychain, Local Endpoints &amp; Privacy Lock</strong>: API secrets stay inside your OS keychain; connect local <strong>Ollama / LM Studio / vLLM</strong> endpoints or toggle <strong>Privacy Lock</strong> to block outbound network requests.</li>
-<li><strong>Usage &amp; Rate Tracking</strong>: Syncs reference model pricing &amp; exchange rates (USD / CNY) to chart daily run counts, cache hit rates, and measured token usage cleanly.</li>
+<li><strong>Default Model Routing Slots</strong>: Schema separates <strong>AI Study Primary</strong>, <strong>Chapter &amp; Term Scan</strong>, and <strong>AI Translation</strong> (<code>AI Translation</code> UI slot is temporarily hidden in <code>0.1.0-beta.8</code>; panel headers also let you pick any model &amp; reasoning effort ad hoc).</li>
+<li><strong>Endpoints, Presets &amp; Extension Rate Guard</strong>: 7 quick presets, 3 protocols (<code>OpenAI-compatible / Anthropic / Gemini</code>), and 7 context-window presets (measured in <em>Harry Potter 1</em> volumes). External inference plugins unlock <strong>3 Rate-Guard presets</strong> (<code>Conservative / Balanced / Relaxed</code>) with countdown/override controls.</li>
+<li><strong>Context Budget &amp; Grounding</strong>: Choose <strong>Dynamic (60–70% sweet spot) / Model Max / Fixed Cap</strong> (<code>128K/256K/512K</code> or custom) and <strong>Strict Evidence (default)</strong> vs. <strong>Evidence + Background Synthesis</strong>, plus concise short titles.</li>
+<li><strong>Keychain, Privacy Lock &amp; Sync</strong>: Keys live in your OS Keychain; <strong>Local/LAN Privacy Lock</strong> blocks all public APIs, remote pricing/FX, remote web search, and remote MCP; optional <strong>E2EE API Key Sync</strong> (off by default) and zero-secret JSON profile export/import.</li>
+<li><strong>Quota Monitor &amp; Billing Dashboard</strong>: Check live balances for <strong>OpenRouter, DeepSeek, SiliconFlow, Moonshot (Kimi)</strong>, generic <strong>One-API/New-API</strong> relays, rate-limit headers, and plugin quotas (with a 5-stage top-bar ring). Sync pricing from <strong>OpenRouter / models.dev / LiteLLM</strong> or custom URLs with 24h FX calibration (<code>USD</code>/<code>CNY</code>), and inspect a 6×7 calendar, <strong>Knowledge Yield</strong> badge, module/14-day insights, full-year heatmap, 180-day receipt ledger, and 5 scoped clear actions.</li>
 </ul>
     </section>
     <nav class="gd-pager" aria-label="Pagination">
