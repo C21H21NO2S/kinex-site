@@ -14,7 +14,7 @@ Embed AI directly into reading and active recall: source-grounded citations, `.k
 
 ![AI Study panel showing cascade model picker, Push to MCP button, Companion Guide, and Self-Test quiz](assets/en/p22-ai-study.webp)
 
-*Open **AI Study** from the top header (on mobile reader views, **2-finger swipe left to open and 2-finger swipe right to close**, or tap the scrim) and switch between docked sidebar, floating mini-window, or detached OS window (shows a **Return to Roadmap** bar when launched from a Learning Path node). Press `Enter` to submit directly in In-Text Q&A, Thematic Reading, and Push to MCP inputs.*
+*Open **AI Study** from the top header (on mobile reader views, **1-finger / 2-finger swipe left to open and swipe right to close**, or tap the scrim) and switch between docked sidebar, floating mini-window, or detached OS window (shows a **Return to Roadmap** bar when launched from a Learning Path node). Press `Enter` to submit directly in In-Text Q&A, Thematic Reading, and Push to MCP inputs.*
 
 - **Scope, Chapter Lock & Joint Runs**: Toggle **`This Chapter / Whole Book`** and **`Follow Reading / Locked`** in the header. Run single-read combos (**Guide + Quiz** or **Summary + Guide + Quiz**) to share one document read and cut token usage.
 

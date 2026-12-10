@@ -235,11 +235,11 @@ Built specifically for one-handed phones and stylus tablets, KineX tucks heavy t
 
 ![Bidirectional 1:1 reader swipe drawers: Left-to-Right opens Materials/Outline/Notes, Right-to-Left opens AI Study/Chat Hub](assets/en/p13c-mobile-swipe-drawers.webp)
 
-*When reading in **100% Reader** mode, swipe horizontally across the page body with natural iOS-style rubber-band physics and 1:1 finger tracking:*
+*When reading in **100% Reader** mode, swipe horizontally across the page body with 1 or 2 fingers with natural iOS-style rubber-band physics and 1:1 finger tracking:*
 
 - **Left → Right Swipe**: Smoothly pulls open the left **Materials / Outline / Notes** drawer and automatically restores your last active tab while staying clear of the `0–18 px` left screen-back edge.
 - **Right → Left Swipe**: Opens the unified **AI Study / AI Chat** hub on the right; tapping any inline citation automatically dismisses the drawer and flashes the exact source paragraph. From anywhere—even inside a full whiteboard—swiping left from the **upper-right edge (top 52%)** summons the AI Hub while avoiding Android/iOS bottom system back zones.
-- **Smart Gesture Conflict Guards**: Works immediately with text-select, auto-excerpt, and highlight tools active; yields automatically during active stylus inking, rectangle marquee, eraser, or multi-finger pinch gestures.
+- **Smart Gesture Conflict Guards**: On stylus-equipped tablets (with Touch Ink off), **all 7 PDF tools** allow both 1-finger and 2-finger drawer swipes; on finger-only devices, Text Select / Auto-Excerpt / Highlighter / Rectangle / Selection (`R` & `M` activate via a ~`0.26s` long press) allow immediate 1-finger drawer swiping, while Eraser and Touch-Ink Pen support **2-finger horizontal swipes** cleanly across all 7 tools.
 
 ### Tablet Controls & Quick-Reference Gesture Table
 

@@ -215,9 +215,9 @@
 <li>
 <p><strong>触控设备智能适配（配笔平板 / 纯触控设备）与零误触缩放</strong>：</p>
 <ul>
-<li><strong>配笔平板（有硬件手写笔，含无需蓝牙/电池的 EMR 电磁笔）</strong>：设备首次检测到手写笔（悬停或落笔）后，会自动在本机记住「已配笔」状态（仅本机生效，不影响无笔手机）。在未开启「鼠标/触控出墨」时，<strong>手写笔直连全部标注工具</strong>，而<strong>手指在全部工具下统一保持单指滚页、长按选词与双指捏合缩放</strong>，即使刚打开新文档、手写笔尚未靠近屏幕，手指误触画框或擦除的风险也彻底消除；若临时未带笔，只需在工具栏打开「鼠标/触控出墨」，即可按下方表 2 规则用手指书写与框选。</li>
-<li><strong>纯触控设备（无手写笔）或开启「鼠标/触控出墨」时</strong>：文本类工具（<code>T / A / H</code>）下手势以单指滚页与长按选词为主；标注/图形工具（<code>B / E / R / M</code>）下单指负责当前工具操作，而<strong>双指在任意工具下都可随时直接捏合缩放或同向滚页</strong>——即使第一根手指刚轻滑起框或起笔，紧接着落下第二根手指时，系统会自动撤回未落定的临时操作并平滑切入双指缩放，不会留下误截框或误笔迹；同时优先响应 <strong>设置 → 触控手势</strong> 中自定义的「双指左/右滑」动作。</li>
-<li><strong>移动端阅读区双指展开/折叠抽屉（兼容全部 7 个 PDF 工具）</strong>：为彻底避免单指阅读、滚动或框选误触发侧边栏，左侧边栏（目录 / 素材 / 笔记，自动记忆上次分页）统一通过<strong>双指右滑展开、双指左滑折叠</strong>；右侧一体化 AI 面板（AI 研学 / AI 对话，自动记忆上次分页）统一通过<strong>双指左滑展开、双指右滑折叠</strong>（点空白蒙层或按返回键亦可关闭），全部 7 个 PDF 工具下均可用；面板内部单指滚动列表或代码块时绝不会误关抽屉。若已在 <strong>设置 → 触控手势</strong> 自定义阅读区「双指左/右滑」，则优先执行自定义动作。</li>
+<li><strong>配笔平板（有硬件手写笔，含无需蓝牙/电池的 EMR 电磁笔）</strong>：设备首次检测到手写笔（悬停或落笔）后，会自动在本机记住「已配笔」状态（仅本机生效，不影响无笔手机）。在未开启「鼠标/触控出墨」时，<strong>手写笔直连全部标注工具</strong>，而<strong>手指在全部 7 个工具下始终支持单指上下滚页、单指/双指横向展开折叠目录与 AI 面板、长按选词及双指捏合缩放</strong>，即使刚打开新文档、手写笔尚未靠近屏幕，手指误触画框或擦除的风险也彻底消除；若临时未带笔，只需在工具栏打开「鼠标/触控出墨」，即可按下方表 2 规则用手指操作。</li>
+<li><strong>纯触控设备（无手写笔）或开启「鼠标/触控出墨」时</strong>：文本类工具（<code>T / A / H</code>）下手势以单指滚页、横向滑动切换抽屉与长按选词为主；<strong>矩形框（<code>R</code>）与选区（<code>M</code>）改用单指长按约 0.26 秒起框/起选后拖动</strong>，从而让立即发起的单指滚页和单指左右滑开关侧栏、AI 面板同样顺畅不冲突；仅**橡皮（<code>E</code>）<strong>与开启「触控出墨」后的</strong>手写笔（<code>B</code>）**将单指即时拖动留给擦除或书写。同时，<strong>双指在全部 7 个工具下随时直接捏合缩放或同向滚页</strong>——即使起笔瞬间落下第二指，系统也会自动撤回未落定草稿并平滑切入缩放。</li>
+<li><strong>移动端阅读区单指 / 双指展开与折叠抽屉（全面兼容）</strong>：左侧边栏（目录 / 素材 / 笔记，自动记忆上次分页）通过<strong>右滑展开、左滑折叠</strong>；右侧一体化 AI 面板（AI 研学 / AI 对话，自动记忆上次分页）通过<strong>左滑展开、右滑折叠</strong>（点空白蒙层或按返回键亦可关闭）。<strong>配笔平板单指 / 双指全 7 工具均可直接滑动</strong>；<strong>纯触控设备下 <code>T / A / H / R / M</code> 单指即滑即开/关，全部 7 个工具及页面放大状态下均可用双指同向左右滑触发</strong>（面板内单指滚动列表或代码块绝不误关抽屉；若已在 <strong>设置 → 触控手势</strong> 自定义阅读区「双指左/右滑」，则优先执行自定义动作）。</li>
 </ul>
 <p><strong>表 1：配笔平板操作对照（已配笔且未开启「鼠标/触控出墨」）</strong></p>
 </li>
@@ -235,43 +235,43 @@
 <tr>
 <td style="text-align:left"><strong>文本选择（<code>T</code>）</strong></td>
 <td style="text-align:left">落笔直接手写（免切工具）</td>
-<td style="text-align:left">滑动滚页、轻点已有高亮、长按按词选中</td>
+<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点高亮、长按选词</td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（自定义设置优先）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>自动摘录（<code>A</code>）</strong></td>
 <td style="text-align:left">拖选文字即高亮并自动摘录至白板</td>
-<td style="text-align:left">滑动滚页、轻点已有高亮、长按按词选中</td>
+<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点高亮、长按选词</td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>高亮（<code>H</code>）</strong></td>
 <td style="text-align:left">拖选文字高亮（松手即着色）</td>
-<td style="text-align:left">滑动滚页、轻点已有高亮改色/样式、长按选中</td>
+<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点高亮、长按选中</td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>手写（<code>B</code>）</strong></td>
 <td style="text-align:left">书写与停顿自动成型（笔尾橡皮支持擦除）</td>
-<td style="text-align:left">滑动滚页</td>
+<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong></td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>橡皮（<code>E</code>）</strong></td>
 <td style="text-align:left">擦除笔迹、高亮或矩形框</td>
-<td style="text-align:left">滑动滚页（防手指误擦）</td>
+<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>（防手指误擦）</td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>矩形框（<code>R</code>）</strong></td>
 <td style="text-align:left">拖拽框选区域或截图摘录</td>
-<td style="text-align:left">滑动滚页（防手指误截框）</td>
+<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>（防手指误截框）</td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>选区（<code>M</code>）</strong></td>
 <td style="text-align:left">框选与移动、缩放、改色或删除标注</td>
-<td style="text-align:left">滑动滚页、轻点已有标注微调</td>
+<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点已有标注微调</td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
 </tr>
 </tbody>
@@ -288,38 +288,38 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong>文本选择（<code>T</code>）</strong></td>
-<td style="text-align:left">滑动滚页、轻点已有高亮、长按 <code>0.3–0.4 秒</code> 按词选中</td>
+<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点高亮、长按 <code>0.3 秒</code> 按词选中</td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（自定义设置优先）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>自动摘录（<code>A</code>）</strong></td>
-<td style="text-align:left">滑动滚页、长按按词选中或拖选文字后自动摘录</td>
+<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、长按按词选中或拖选文字后自动摘录</td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>高亮（<code>H</code>）</strong></td>
-<td style="text-align:left">滑动滚页、轻点已有高亮调样式、长按或拖选高亮</td>
+<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点已有高亮调样式、长按或拖选高亮</td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>手写（<code>B</code>）</strong></td>
-<td style="text-align:left">开启「鼠标/触控出墨」后单指直接书写；未开启时滑动滚页</td>
+<td style="text-align:left">开启「鼠标/触控出墨」后单指直接书写；未开启时可滚页及左右滑开关侧栏与 AI</td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（刚落首指即落双指自动撤回误笔迹）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>橡皮（<code>E</code>）</strong></td>
-<td style="text-align:left">滑动擦除笔迹、高亮或矩形框</td>
+<td style="text-align:left">滑动擦除笔迹、高亮或矩形框（单指直接擦除；双指可滚页、缩放或左右滑开关侧栏与 AI）</td>
 <td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（双指触发时自动取消临时擦除，防误删）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>矩形框（<code>R</code>）</strong></td>
-<td style="text-align:left">拖拽创建矩形框或截图摘录</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（刚起框即落第二指自动撤回草稿框）</td>
+<td style="text-align:left"><strong>长按约 <code>0.26 秒</code> 震动就绪后拖动框选</strong>或截图摘录（点选已有矩形框及拖拽手柄仍即时响应）；立即横滑/竖滑仍顺畅翻开抽屉或滚页</td>
+<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（落第二指自动撤回草稿框）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>选区（<code>M</code>）</strong></td>
-<td style="text-align:left">拖拽框选、移动或编辑已有标注与笔迹</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（刚起框即落第二指自动撤回临时选框）</td>
+<td style="text-align:left"><strong>长按约 <code>0.26 秒</code> 震动就绪后拖动框选</strong>（点选已有标注与拖拽调整仍即时响应）；立即滑屏照常滚页或开关抽屉</td>
+<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（落第二指自动撤回临时选框）</td>
 </tr>
 </tbody>
 </table></div>
@@ -506,9 +506,9 @@
 <li>
 <p><strong>Smart Stylus / Finger-Only Adaptation &amp; Misfire-Free Pinch</strong>:</p>
 <ul>
-<li><strong>Stylus-Equipped Tablets (including battery-free, non-Bluetooth EMR pens)</strong>: Once KineX sees a hardware stylus for the first time on a device (hover or contact), it remembers this device-local stylus profile across documents and restarts (never synced to pen-free phones). As long as <strong>Mouse/Touch Ink</strong> is off, the <strong>stylus directly drives every annotation tool</strong>, while <strong>your fingers consistently keep 1-finger scroll, long-press word selection, and 2-finger pinch-zoom across every tool</strong>—eliminating accidental finger crops or erasures even before the pen hovers near a newly opened PDF. If you travel without your pen, toggle <strong>Mouse/Touch Ink</strong> on to temporarily operate tools by finger using Table 2 below.</li>
-<li><strong>Finger-Only Devices (no stylus) or with Touch Ink Enabled</strong>: Text tools (<code>T / A / H</code>) keep smooth 1-finger scrolling and long-press word selection; annotation/geometry tools (<code>B / E / R / M</code>) respond to 1-finger drags while <strong>2 fingers can pinch-zoom or parallel-scroll at any moment</strong>—even if a first finger briefly starts a box or stroke right before the second finger lands, KineX automatically cancels the unfinished draft and enters pinch-zoom cleanly without stray boxes or marks. Custom <strong>2-Finger Left/Right Swipe</strong> bindings under <strong>Settings → Touch Gestures</strong> still take priority.</li>
-<li><strong>Mobile Two-Finger Drawer Swipes (All 7 PDF Tools)</strong>: To prevent accidental drawer openings or dismissals during single-finger reading, scrolling, or cropping, the left sidebar (Materials / Outline / Notes, remembering the last tab) opens via <strong>2-Finger Swipe Right</strong> and collapses via <strong>2-Finger Swipe Left</strong>, while the right AI Hub (AI Study / AI Chat, remembering the last tab) opens via <strong>2-Finger Swipe Left</strong> and collapses via <strong>2-Finger Swipe Right</strong> (tapping the scrim or pressing Back also closes). Single-finger swipes stay purely for scrolling and tool actions. Custom <strong>Settings → Touch Gestures</strong> bindings for <code>2-Finger Left/Right Swipe</code> take priority when configured.</li>
+<li><strong>Stylus-Equipped Tablets (including battery-free, non-Bluetooth EMR pens)</strong>: Once KineX sees a hardware stylus for the first time on a device (hover or contact), it remembers this device-local stylus profile across documents and restarts (never synced to pen-free phones). As long as <strong>Mouse/Touch Ink</strong> is off, the <strong>stylus directly drives every annotation tool</strong>, while <strong>your fingers keep 1-finger scroll, 1-finger/2-finger horizontal drawer swiping, long-press word selection, and 2-finger pinch-zoom across all 7 tools</strong>—eliminating accidental finger crops or erasures even before the pen hovers near a newly opened PDF. If you travel without your pen, toggle <strong>Mouse/Touch Ink</strong> on to operate tools by finger using Table 2 below.</li>
+<li><strong>Finger-Only Devices (no stylus) or with Touch Ink Enabled</strong>: Text tools (<code>T / A / H</code>) keep smooth 1-finger scrolling, 1-finger horizontal drawer swiping, and long-press word selection. <strong>Rectangle (<code>R</code>) and Selection (<code>M</code>) start finger boxes/marquees via a ~0.26s long press + drag</strong>, leaving immediate 1-finger vertical scrolling and horizontal drawer swiping completely smooth and conflict-free; only <strong>Eraser (<code>E</code>)</strong> and <strong>Pen (<code>B</code> with Touch Ink ON)</strong> reserve immediate 1-finger drags directly for erasing/inking. Across <strong>all 7 tools</strong>, <strong>2 fingers can pinch-zoom, parallel-scroll, or swipe drawers anytime</strong>—even if a brief draft stroke starts before the second finger lands, KineX cancels the draft cleanly. Custom <strong>2-Finger Left/Right Swipe</strong> bindings under <strong>Settings → Touch Gestures</strong> still take priority.</li>
+<li><strong>Mobile Reader Single- &amp; Two-Finger Drawer Swipes</strong>: Open the left sidebar (Materials / Outline / Notes, remembering the last tab) with a <strong>Swipe Right</strong> and collapse it with a <strong>Swipe Left</strong>; open the right AI Hub (AI Study / AI Chat, remembering the last tab) with a <strong>Swipe Left</strong> and collapse it with a <strong>Swipe Right</strong> (tapping the scrim or pressing Back also closes). On stylus tablets, both <strong>1-finger and 2-finger</strong> swipes work across <strong>all 7 PDF tools</strong>; on finger-only devices, <strong>1-finger</strong> swipes work across <strong><code>T / A / H / R / M</code></strong> (<code>B</code> when Touch Ink is OFF), while <strong>2-finger</strong> swipes work across <strong>all 7 PDF tools</strong> and even when zoomed in (custom <strong>Settings → Touch Gestures</strong> bindings for <code>2-Finger Left/Right Swipe</code> take priority; scrolling inside drawer lists never dismisses the drawer).</li>
 </ul>
 <p><strong>Table 1: Stylus-Equipped Tablets (Stylus Profile Active, Mouse/Touch Ink OFF)</strong></p>
 </li>
@@ -526,43 +526,43 @@
 <tr>
 <td style="text-align:left"><strong>Text Select (<code>T</code>)</strong></td>
 <td style="text-align:left">Instant direct ink (no tool switch needed)</td>
-<td style="text-align:left">Scroll page, tap existing highlight, long-press to select words</td>
+<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, tap highlight, long-press words</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (custom bindings take priority)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Auto-Excerpt (<code>A</code>)</strong></td>
 <td style="text-align:left">Drag across text to highlight &amp; auto-excerpt to board</td>
-<td style="text-align:left">Scroll page, tap existing highlight, long-press to select words</td>
+<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, tap highlight, long-press words</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Highlighter (<code>H</code>)</strong></td>
 <td style="text-align:left">Drag across text to highlight</td>
-<td style="text-align:left">Scroll page, tap existing highlight to restyle, long-press to select</td>
+<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, tap highlight, long-press words</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Pen / Ink (<code>B</code>)</strong></td>
 <td style="text-align:left">Draw ink &amp; Hold-to-Shape (pen-tail eraser supported)</td>
-<td style="text-align:left">Scroll page</td>
+<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong></td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Eraser (<code>E</code>)</strong></td>
 <td style="text-align:left">Erase ink, highlights, or rectangle boxes</td>
-<td style="text-align:left">Scroll page (prevents accidental finger erasing)</td>
+<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong> (prevents accidental finger erasing)</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Rectangle (<code>R</code>)</strong></td>
 <td style="text-align:left">Drag to draw rectangle or crop-excerpt to board</td>
-<td style="text-align:left">Scroll page (prevents accidental finger crops)</td>
+<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong> (prevents accidental finger crops)</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Selection (<code>M</code>)</strong></td>
 <td style="text-align:left">Marquee-select, move, resize, recolor, or delete marks</td>
-<td style="text-align:left">Scroll page or tap existing marks to adjust</td>
+<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, or tap existing marks</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
 </tr>
 </tbody>
@@ -579,37 +579,37 @@
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Text Select (<code>T</code>)</strong></td>
-<td style="text-align:left">Scroll page, tap existing highlight, long-press (<code>0.3–0.4 s</code>) to select words</td>
+<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, tap highlight, long-press (<code>0.3 s</code>) words</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (custom bindings take priority)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Auto-Excerpt (<code>A</code>)</strong></td>
-<td style="text-align:left">Scroll page, long-press/drag text to auto-excerpt to board</td>
+<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, long-press/drag text to auto-excerpt</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Highlighter (<code>H</code>)</strong></td>
-<td style="text-align:left">Scroll page, tap existing highlight, long-press/drag text to highlight</td>
+<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, tap highlight, long-press/drag to highlight</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Pen / Ink (<code>B</code>)</strong></td>
-<td style="text-align:left">Draw directly with finger when Touch Ink is ON (scrolls page when OFF)</td>
+<td style="text-align:left">Draw directly with finger when Touch Ink is ON (scrolls &amp; swipes drawers when OFF)</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (auto-cancels brief draft stroke on 2nd finger)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Eraser (<code>E</code>)</strong></td>
-<td style="text-align:left">Drag to erase ink, highlights, or rectangle boxes</td>
+<td style="text-align:left">Drag to erase ink, highlights, or rectangle boxes (1-finger erases directly; 2 fingers scroll, zoom, or swipe Sidebar &amp; AI)</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (cancels draft erase on 2nd finger)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Rectangle (<code>R</code>)</strong></td>
-<td style="text-align:left">Drag to draw rectangle or crop-excerpt</td>
+<td style="text-align:left"><strong>Long-press ~<code>0.26 s</code> (haptic tick) then drag</strong> to draw rectangle or crop-excerpt (tapping existing boxes or dragging handles stays instant); immediate drag still scrolls or swipes drawers</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (auto-discards brief draft box on 2nd finger)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Selection (<code>M</code>)</strong></td>
-<td style="text-align:left">Drag to marquee-select, move, or edit existing marks</td>
+<td style="text-align:left"><strong>Long-press ~<code>0.26 s</code> (haptic tick) then drag</strong> to marquee-select (tapping/dragging existing marks stays instant); immediate drag still scrolls or swipes drawers</td>
 <td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (auto-discards brief draft marquee on 2nd finger)</td>
 </tr>
 </tbody>
