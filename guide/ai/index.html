@@ -79,7 +79,7 @@
     <p class="kicker"><b></b><span>KineX · 使用手册 · 05</span></p>
     <h1>AI 研学、对话与学习路线</h1>
     <p class="lg-lead gd-tag">把 AI 深度嵌进阅读与思考流程：严格锚定原文、防剧透自测保护、双人音频导听、跨材料掌握度图谱、三轨联网对话、DAG 学习路线、本机 MCP 协同、局域网 AI 中继与完整账单统计。</p>
-    <p class="lg-lead"><code>0.1.0-beta.8</code> 全面升级 AI 工作台，支持多通道独立接入（自有 API Key / Ollama 等本地大模型 / 扩展插件 / 本机 MCP）、实测用量校准统计与移动端局域网 AI 中继。核心 AI 能力（BYOK、本地 Ollama、AI 研学/对话/路线、本机 MCP、局域网中继）均无需付费会员即可使用（扩展插件体系需会员权限）。</p>
+    <p class="lg-lead"><code>0.1.0-beta.8</code> 全面升级 AI 工作台，支持多通道独立接入（自有 API Key / Ollama 等本地大模型 / 扩展插件 / 本机 MCP）、实测用量校准统计与移动端局域网 AI 中继。AI 研学、对话、学习路线、本机 MCP 协同、局域网 AI 中继及扩展插件体系均属于<strong>订阅功能</strong>（内测期内随测试权益统一开放使用）。</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -116,7 +116,7 @@
     <section id="ai-study">
       <h2><span class="no">01</span><span class="h2-txt">AI 研学：伴读、防剧透自测、五种总结与主题阅读</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/p22-ai-study.webp" alt="AI 研学主面板：顶栏两级模型选择器、伴读导读与防剧透自测题库"></p>
-<p class="gd-cap">从右上角入口（或移动端右侧边缘滑动）打开 <strong>AI 研学</strong>，顶部支持「边栏停靠 / 应用内浮窗 / 独立系统小窗」三种形态自由切换（由学习路线跳转时顶部还会显示「返回学习路线 / 小窗对照」返回栏）。</p>
+<p class="gd-cap">从右上角入口（或移动端阅读区<strong>双指左滑呼出、双指右滑折叠收起</strong>，点击空白蒙层亦可关闭）打开 <strong>AI 研学</strong>，顶部支持「边栏停靠 / 应用内浮窗 / 独立系统小窗」三种形态自由切换（由学习路线跳转时顶部还会显示「返回学习路线 / 小窗对照」返回栏）。在随文答疑、主题阅读与推送 MCP 输入框内按 <code>Enter</code> 可直接提交。</p>
 <ul>
 <li><strong>范围控制与联合省流</strong>：可在顶栏切换 <strong><code>本章 / 整书</code></strong>，目录选择器提供 <strong>「跟随阅读 / 已锁定」</strong> 开关；支持单次读文联合生成 <strong>「导读 + 自测」</strong> 或 <strong>「总结 + 导读 + 自测」</strong>，避免重复读取全文消耗额度。</li>
 </ul>
@@ -159,7 +159,7 @@
 <li><strong>偷看参考答案规则</strong>：认真尝试 <strong><code>&lt;3 次</code></strong> 即偷看参考答案扣 <code>0.20 分</code> 且本题永久取消奖励资格；尝试 <strong><code>≥3 次</code></strong> 后可免费查看，同时触发 <strong>24 小时延迟重测锁</strong>（24 小时后重测达 ≥85 分仍可拿差额奖励）。</li>
 </ul>
 </li>
-<li><strong>研学版本历史浮窗</strong>：支持「组合版本」与「单项版本」（每个键保留最多 12 版，支持永久钉选），可临时并排预览、切换当前采用版本，或右键把某一条导读重点/题目/脑图分支 <strong>精选并入（Cherry-pick）</strong> 指定版本。</li>
+<li><strong>研学版本历史浮窗</strong>：支持「组合版本」与「单项版本」（每个键保留最多 12 版，支持永久钉选），可临时并排预览、切换当前采用版本，或右键把某一条导读重点/题目/脑图分支 <strong>精选并入（Cherry-pick）</strong> 指定版本；保存/重命名输入框按 <code>Enter</code> 确认，按 <code>Esc</code> 取消或关闭浮窗。</li>
 </ul>
 </div></details>
     </section>
@@ -181,8 +181,8 @@
 <li><strong>引用右键重绑与消息衍生操作</strong>：
 <ul>
 <li>点击 <code>[n]</code> 引用徽标在内置阅读窗定位原句；<strong>右键引用徽标</strong> 可执行 <strong>「下载网页到本地并同步重绑」</strong>，把全库所有 AI 对话与白板卡片里指向该网址的引用一键升级为离线本地副本；</li>
-<li>AI 回复底部支持 <strong>发到白板</strong>、<strong>拆成分枝卡</strong>（最多 10 节/8 段树形落盘）、<strong>做成学习路线 / 加入学习路线</strong>、<strong>外部接力</strong>（复制 XML 与 MCP 上下文）、<strong>重试与切换版本 <code>1/N</code></strong>、划选文字 <strong>摘录到白板 / 继续追问</strong>，以及 <strong>导出 Markdown</strong>（可选保留出处链接与 AI 说明）；</li>
-<li>左侧历史栏支持 <strong>钉住与拖宽</strong>、全文检索、<code>当前主题 / 全部 / 置顶</code> 过滤与跨端删除防复活墓碑。</li>
+<li>AI 回复底部支持 <strong>发到白板</strong>、<strong>拆成分枝卡</strong>（最多 10 节/8 段树形落盘）、<strong>做成学习路线 / 加入学习路线</strong>、<strong>外部接力</strong>（复制 XML 与 MCP 上下文）、<strong>重试与切换版本 <code>1/N</code></strong>、划选文字 <strong>摘录到白板 / 继续追问</strong>，以及 <strong>导出 Markdown</strong>（可选保留出处链接与 AI 说明）；输入框按 <code>Enter</code> 发送、<code>Shift+Enter</code> 换行，点击历史提问上的 <strong>「编辑」</strong> 可修改后从该轮重新生成，压缩历史后可点 <strong>「新开干净分支」</strong> 开启轻量新会话；</li>
+<li>左侧历史栏支持 <strong>钉住与拖宽</strong>（双击边沿复位宽度）、全文检索、<code>当前主题 / 全部 / 置顶</code> 过滤、右键会话 <strong>置顶 / 重命名 / 导出 / 删除</strong> 与跨端删除防复活墓碑。</li>
 </ul>
 </li>
 </ul>
@@ -198,9 +198,9 @@
 <li><strong>3 题诊断跳过与差异重规划</strong>：选 <strong>诊断跳过此节点</strong> 时先提示下游影响，由 AI 出 3 题核验（答对 <code>≥2/3</code> 即认证跳过并给分，也可零分跳过）；<strong>差异重规划</strong> 会强制锁定已完成/已掌握/已跳过及手动改过的节点，预览 <code>+N/~N/-N</code> 变化后单事务更新（支持 <code>Ctrl+Z</code>）。</li>
 <li><strong>素材绑定、补充路线与导出</strong>：
 <ul>
-<li><strong>3 标签绑定素材</strong>：<code>当前主题</code> / <code>其他主题（全局库）</code> / <code>本地文件</code>（支持直接导入或仅链接路径，可选同步在白板生成素材子卡）；下载推荐链接到本地后自动完成绑定；</li>
+<li><strong>3 标签绑定素材</strong>：<code>当前主题</code> / <code>其他主题（全局库）</code> / <code>本地文件</code>（支持直接导入或仅链接路径，可选同步在白板生成素材子卡）；下载推荐链接到本地后自动完成绑定，推荐书籍详情提供直达 <strong>豆瓣 / OpenLibrary / Google / 百度 / Bing</strong> 检索或内置网页阅读窗打开；</li>
 <li>支持 <strong>补充节点/新阶段</strong> 与 <strong>补充他语资料</strong>；卡片右键提供 <strong>11 项学习路线专属动作</strong> 与 <code>复制路线节点链接</code>（<code>kinex://roadmap/...</code>）；</li>
-<li>路线面板提供 <strong><code>此刻 / 下步 / 稍后</code></strong>、<strong><code>全部节点</code></strong>、<strong><code>每周排期</code></strong> 三视图，支持 <strong>Markdown / OPML 2.0 / JSON</strong> 导出与带环检测的 JSON 导入。</li>
+<li>路线面板同样支持 <strong>右栏停靠 / 应用内浮窗 / 独立系统小窗</strong> 三种窗口形态及可钉住检索的左侧路线列表（双击分隔条复位宽度），提供 <strong><code>此刻 / 下步 / 稍后</code></strong>、<strong><code>全部节点</code></strong>、<strong><code>每周排期</code></strong> 三视图，支持 <strong>Markdown / OPML 2.0 / JSON</strong> 导出与带环检测的 JSON 导入。</li>
 </ul>
 </li>
 </ul>
@@ -283,7 +283,7 @@
     <p class="kicker"><b></b><span>KineX · User Guide · 05</span></p>
     <h1>AI Study, Chat &amp; Learning Path</h1>
     <p class="lg-lead gd-tag">Embed AI directly into reading and active recall: source-grounded citations, <code>.kxa</code> encrypted anti-spoiler quizzes, 2-host Audio Overviews, Cross-Material Mastery Graphs, 3-track Web Chat, DAG Roadmaps, Local MCP, LAN AI Relay, and billing analytics.</p>
-    <p class="lg-lead"><code>0.1.0-beta.8</code> upgrades the AI workspace with flexible channel routing (BYOK API keys, local Ollama/vLLM, plugins, and Local MCP), calibrated token/cost tracking, and mobile LAN AI Relay. Core AI features (BYOK, local models, AI Study, Chat, Roadmap, Local MCP, and LAN Relay) do <strong>not</strong> require a paid membership (third-party extensions require <code>plugins</code> membership).</p>
+    <p class="lg-lead"><code>0.1.0-beta.8</code> upgrades the AI workspace with flexible channel routing (BYOK API keys, local Ollama/vLLM, plugins, and Local MCP), calibrated token/cost tracking, and mobile LAN AI Relay. The AI workspace (BYOK, local models, AI Study, Chat, Roadmap, Local MCP, and LAN Relay) and extension plugins are <strong>subscription features</strong> (open during the active beta period).</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -320,7 +320,7 @@
     <section id="en-ai-study">
       <h2><span class="no">01</span><span class="h2-txt">AI Study: Companion, Anti-Spoiler Quiz, 5 Summaries &amp; Thematic Reading</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/en/p22-ai-study.webp" alt="AI Study panel showing cascade model picker, Push to MCP button, Companion Guide, and Self-Test quiz"></p>
-<p class="gd-cap">Open <strong>AI Study</strong> from the top header (or swipe from the right edge on mobile) and switch between docked sidebar, floating mini-window, or detached OS window (shows a <strong>Return to Roadmap</strong> bar when launched from a Learning Path node).</p>
+<p class="gd-cap">Open <strong>AI Study</strong> from the top header (on mobile reader views, <strong>2-finger swipe left to open and 2-finger swipe right to close</strong>, or tap the scrim) and switch between docked sidebar, floating mini-window, or detached OS window (shows a <strong>Return to Roadmap</strong> bar when launched from a Learning Path node). Press <code>Enter</code> to submit directly in In-Text Q&amp;A, Thematic Reading, and Push to MCP inputs.</p>
 <ul>
 <li><strong>Scope, Chapter Lock &amp; Joint Runs</strong>: Toggle <strong><code>This Chapter / Whole Book</code></strong> and <strong><code>Follow Reading / Locked</code></strong> in the header. Run single-read combos (<strong>Guide + Quiz</strong> or <strong>Summary + Guide + Quiz</strong>) to share one document read and cut token usage.</li>
 </ul>
@@ -363,7 +363,7 @@
 <li><strong>Peek Policy</strong>: Peeking before <strong><code>3</code> genuine attempts</strong> costs <code>-0.20 pts</code> and forfeits rewards for that question; peeking after <code>≥3</code> attempts is free and starts a <strong>24h delayed retest unlock</strong> (<code>≥85</code> restores rewards).</li>
 </ul>
 </li>
-<li><strong>Study Version History</strong>: Tracks up to <strong>12 versions per key</strong> (plus pinned snapshots) across Composite and Single-Module histories with side-by-side preview and right-click cherry-picking.</li>
+<li><strong>Study Version History</strong>: Tracks up to <strong>12 versions per key</strong> (plus pinned snapshots) across Composite and Single-Module histories with side-by-side preview and right-click cherry-picking; press <code>Enter</code> to save/rename and <code>Esc</code> to cancel or close.</li>
 </ul>
 </div></details>
     </section>
@@ -385,7 +385,8 @@
 <li><strong>Citation Rebinding &amp; Message Actions</strong>:
 <ul>
 <li>Right-click any <code>[n]</code> web citation to <strong>Download Locally &amp; Sync Rebind</strong>—automatically upgrading citations across all Chat threads and Whiteboard cards to the offline Markdown copy;</li>
-<li>Assistant messages offer <strong>Send to Board</strong>, <strong>Split into Branch Tree</strong> (up to 10 sections/8 paragraphs), <strong>Turn Into / Add to Roadmap</strong>, <strong>External Relay</strong> (copies XML + MCP URI), <strong>Retry (<code>1/N</code>)</strong>, text-selection excerpt/follow-up, and <strong>Markdown Export</strong>. Pinnable history sidebar writes sync tombstones on delete.</li>
+<li>Assistant messages offer <strong>Send to Board</strong>, <strong>Split into Branch Tree</strong> (up to 10 sections/8 paragraphs), <strong>Turn Into / Add to Roadmap</strong>, <strong>External Relay</strong> (copies XML + MCP URI), <strong>Retry (<code>1/N</code>)</strong>, text-selection excerpt/follow-up, and <strong>Markdown Export</strong>. Press <code>Enter</code> to send (<code>Shift+Enter</code> for newline), click <strong>Edit</strong> on any past user message to revise and rerun from that turn, or click <strong>Start Clean Branch</strong> after compressing history;</li>
+<li>The pinnable history sidebar supports dragging to resize (<strong>double-click edge to reset width</strong>), full-text search, <code>Current Theme / All / Pinned</code> filters, right-click actions (<strong>Pin / Rename / Export / Delete</strong>), and sync tombstones on delete.</li>
 </ul>
 </li>
 </ul>
@@ -399,7 +400,7 @@
 <li><strong>Intake Form &amp; Background Runs</strong>: Choose <strong><code>System Learning / Book Guide / Project Sprint</code></strong>, 4 backgrounds, 3 depth levels, 7 resource types, <strong>Dual-Axis Language Policy</strong> (explanation language × 5 resource-search language presets + auto-detection), weekly hours, and up to <strong>4 AI clarifying questions</strong>; minimize progress to the bottom-right pill anytime.</li>
 <li><strong>5 Node States &amp; Anti-Cheat Scoring</strong>: <code>Not Started</code>, <code>In Progress</code>, <code>Completed</code>, <code>Mastered</code>, <code>Skipped</code>. <strong>Manual Complete grants <code>0</code> mastery points</strong>—real mastery comes from <strong>Sync Reading Progress</strong> (up to 60 pts), <strong>AI Study Quizzes</strong>, or <strong>Harvesting FSRS Flashcards</strong>.</li>
 <li><strong>3-Question Diagnostic Skip &amp; Protected Diff Replan</strong>: Verify prior knowledge via 3 targeted AI questions (<code>≥2/3</code> awards verified mastery) or skip with zero mastery; <strong>Diff Replan</strong> locks completed, mastered, skipped, and user-edited nodes, previewing <code>+N/~N/-N</code> deltas with <code>Ctrl+Z</code> undo.</li>
-<li><strong>Material Binding, Supplements &amp; I/O</strong>: Bind from <code>Current Theme</code>, <code>Other Themes</code>, or <code>Local Files</code> (import or path-link, optionally placing sub-cards on the board; downloaded recommended URLs auto-bind). Card context menus offer <strong>11 Roadmap actions</strong> + <code>kinex://roadmap/...</code> links. Drawer provides <strong><code>Now / Next / Later</code></strong>, <strong><code>All Nodes</code></strong>, and <strong><code>Weekly Schedule</code></strong> views plus <strong>Markdown / OPML 2.0 / JSON</strong> export and cycle-checked JSON import.</li>
+<li><strong>Material Binding, Supplements &amp; I/O</strong>: Bind from <code>Current Theme</code>, <code>Other Themes</code>, or <code>Local Files</code> (import or path-link, optionally placing sub-cards on the board; downloaded recommended URLs auto-bind; book cards link directly to <strong>Douban / OpenLibrary / Google / Baidu / Bing</strong> or the built-in Web Reader). Card context menus offer <strong>11 Roadmap actions</strong> + <code>kinex://roadmap/...</code> links. Like AI Study and Chat, the Roadmap panel supports <strong>docked / floating mini-window / standalone OS window</strong> modes plus a pinnable searchable left <strong>Roadmap List</strong> (double-click divider to reset width), providing <strong><code>Now / Next / Later</code></strong>, <strong><code>All Nodes</code></strong>, and <strong><code>Weekly Schedule</code></strong> views plus <strong>Markdown / OPML 2.0 / JSON</strong> export and cycle-checked JSON import.</li>
 </ul>
     </section>
 

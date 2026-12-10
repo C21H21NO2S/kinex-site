@@ -32,8 +32,8 @@ const GUIDE_PAGES = [
     navEn: 'Quick Start & Overview',
     titleZh: '使用手册 — KineX 跃知',
     titleEn: 'User Guide — KineX',
-    descZh: 'KineX 0.1.0-beta.8 快速入门与使用手册总览：4 步新建阅读主题与导入摘录、三栏工作区、手机与平板专属手势，以及功能章节导航。',
-    descEn: 'KineX 0.1.0-beta.8 Quick Start & User Guide: 4-step reading theme & excerpt onboarding, three-pane workspace, exclusive phone/tablet controls, and chapters.',
+    descZh: 'KineX 0.1.0 快速入门与使用手册总览：4 步新建阅读主题与导入摘录、三栏工作区、手机与平板沉浸式全屏与专属手势，以及功能章节导航。',
+    descEn: 'KineX 0.1.0 Quick Start & User Guide: 4-step reading theme & excerpt onboarding, three-pane workspace, mobile immersive fullscreen & gestures, and chapters.',
   },
   {
     slug: 'reading',
@@ -58,8 +58,8 @@ const GUIDE_PAGES = [
     navEn: 'Whiteboard & Ink',
     titleZh: '白板与手写笔迹 — KineX 使用手册',
     titleEn: 'Whiteboard & Ink — KineX Guide',
-    descZh: '无限多白板、结构树 Alt/触屏拖放重组、卡片折叠与 Markdown 编辑器、画纸与 6 类 9 笔型、4 种双向连接、智能辅助线与 7 格式导出。',
-    descEn: 'Infinite multi-board canvas, Alt/touch structure tree drag, card folding & Markdown editor, paper cards & 6 brush families (9 pens), 4 link types, smart guides, and 7 export formats.',
+    descZh: '无限多白板、结构树 Alt/触屏拖放重组、块模式 Markdown 编辑器、手绘停顿转矢量与无损线宽、画纸与 6 类 9 笔型、4 种双向连接、智能辅助线与智能排版导出。',
+    descEn: 'Infinite multi-board canvas, Alt/touch structure tree drag, block-mode Markdown editor, hold-to-shape vector ink & lossless stroke width, paper cards & 9 pens, 4 link types, and smart exports.',
   },
   {
     slug: 'recall',
@@ -123,8 +123,8 @@ const GUIDE_PAGES = [
     navEn: 'Account, Settings, Shortcuts & FAQ',
     titleZh: '账号、设置、快捷键与常见问题 — KineX 使用手册',
     titleEn: 'Account, Settings, Shortcuts & FAQ — KineX Guide',
-    descZh: 'KineX 账号与激活码、反馈与进度看板、版本更新、14 项设置、插件安装入门、开发者诊断模式、手写笔与触控手势、全套快捷键与常见问题。',
-    descEn: 'Account & activation codes, feedback, updates, 14 settings tabs, plugins overview, developer diagnostics, stylus & gestures, full shortcuts, and FAQ.',
+    descZh: 'KineX 账号与激活码、反馈与进度看板、关于与版本更新、15 项设置、插件安装入门、开发者诊断模式、手写笔与触控手势、全套快捷键与常见问题。',
+    descEn: 'Account & activation codes, feedback, About & updates, 15 settings tabs, plugins overview, developer diagnostics, stylus & gestures, full shortcuts, and FAQ.',
   },
 ];
 

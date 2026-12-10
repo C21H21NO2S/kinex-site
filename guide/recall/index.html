@@ -195,7 +195,7 @@
 <li><strong>文本卡（Cloze 挖空 / 问答）</strong>：保留标题、列表、代码块与行内格式；选定多个挖空或答案区后，还可在编辑器用首尾 <code>±1</code> 滑块精细微调边界；</li>
 <li><strong>图片与区域遮挡卡</strong>：支持 PNG/JPEG/WebP/AVIF（≤12 MiB）；图片 Topic 支持拉框裁剪子区域；图片 Item 支持绘制多个 <strong>矩形遮挡</strong> 与 <strong>3–64 顶点多边形遮挡</strong>（可逐点微调 X/Y 坐标与撤销一点）；</li>
 <li><strong>白板节点树卡</strong>：单张文本卡制 Topic 时与白板卡片 <strong>双向实时同步正文</strong>；多卡或结构树生成可折叠节点树，支持卡片内直接改字、上移、拉入白板后代，或一键 <strong>「每个节点独立成题」</strong> 批量制卡；含手写笔迹/画纸/编组的选区自动渲染为高清图片卡；</li>
-<li><strong>整份材料 Topic &amp; 音视频片段卡</strong>：整本书/音视频加入渐进阅读后，复习窗直接<strong>内嵌完整阅读器/播放器</strong>并独立记录阅读进度（配截图框选制卡按钮）；音视频片段卡内嵌区间播放器（到终点自动停），Item 正面自动<strong>防剧透隐藏播放器</strong>直到显示答案。</li>
+<li><strong>整份材料 Topic &amp; 音视频片段卡</strong>：整本书/音视频加入渐进阅读后，复习窗直接<strong>内嵌完整阅读器/播放器</strong>并独立记录阅读进度（配截图框选制卡按钮）；音视频片段卡内嵌区间播放器（到终点自动停），支持一键开启<strong>循环播放</strong>、<strong>从头重播</strong>及设备本地的<strong>打开自动播放</strong>勾选，Item 正面自动<strong>防剧透隐藏播放器</strong>直到显示答案。</li>
 </ol>
 </li>
 <li><strong>全部制卡与导入途径</strong>：
@@ -212,13 +212,13 @@
 <ul>
 <li><strong>复习工具栏全动作</strong>：
 <ul>
-<li><strong>本轮跳过（<code>N</code>）</strong>：仅本次跳过，不改排期；<strong>稍后再看（<code>S</code>）</strong>：完成 <strong>5 张其他卡</strong> 后再回到本轮；<strong>延期至指定日期</strong>：手动改某天而不污染 FSRS 记忆状态；</li>
+<li><strong>本轮跳过（<code>N</code>）与重新开启一轮</strong>：<code>N</code> 仅本次跳过，不改排期（完成全部到期卡后点 <strong>重新开启一轮</strong> 可重新练完本次跳过的卡片）；<strong>稍后再看（<code>S</code>）</strong>：完成 <strong>5 张其他卡</strong> 后再回到本轮；<strong>延期至指定日期</strong>：手动改某天而不污染 FSRS 记忆状态；</li>
 <li><strong>撤销评分（<code>Ctrl+Z</code> / 双指单击）</strong>：生成不可变撤销记录，无损还原模型状态并保留刚做的正文编辑或阅读进度；</li>
 <li><strong>排除复习（<code>Ctrl+D</code>）</strong> 与 <strong>已消化 / 学完了</strong>：Topic 理解透彻后点「已消化」停止排期并保留出处；整份音视频 Topic 点 <strong>「学完了」</strong> 还会自动推进多集课程序列的下一集；</li>
 <li><strong>需改写（Leech）提示</strong>：当 Item 评分「遗忘」且累计遗忘 ≥6 次（或难度 ≥9 且遗忘 ≥3 次）时自动亮起「需改写」提醒拆小改写，<strong>绝不自动删除或排除</strong>；编辑保存后自动清除标记；</li>
 <li><strong>就地编辑与重置学习</strong>：编辑 Item 时可勾选 <strong>「作为新题重新学习」</strong> 重置状态；</li>
 <li><strong>浏览模式 vs 正式复习 / 提前复习</strong>：从管理树打开进入「浏览中」（不改日程），点「正式复习此卡」可选择是否「加入提前复习内容」；</li>
-<li><strong>来源上下文与防剧透闸门</strong>：右侧来源窗在 Item 未显示答案前会锁定来源原文（需点「显示答案并查看来源」）；非材料 Topic 支持一键 <strong>「添加到白板 / 更新白板卡片 / 定位」</strong>。</li>
+<li><strong>来源上下文、多来源切换与防剧透闸门</strong>：右侧来源窗在 Item 未显示答案前会锁定来源原文（需点「显示答案并查看来源」）；合并自多张白板卡或多个 Topic 的卡片可在来源窗下拉切换不同出处；非材料 Topic 支持一键 <strong>「添加到白板 / 更新白板卡片 / 定位」</strong>。</li>
 </ul>
 </li>
 <li><strong>智能队列与自动积压分流</strong>：
@@ -258,14 +258,15 @@
 <ul>
 <li><strong>左侧管理树（虚拟化层级树）</strong>：
 <ul>
-<li>支持拖放行调整父级与排序、右键 <strong>整理</strong> 统一设置分支优先级（含继承祖先默认值与一键批量重设已有子卡）、批量排除/恢复、<strong>日期范围分流（带逐日分布预览）</strong>、<strong>关联概念（最多 64 个标签）</strong> 与 <strong>关联漫游</strong>（聚合派生链/同材料/同概念最多 300 张卡发起专题复习）；</li>
+<li>双击树行可快速展开/折叠；顶部工具栏支持一键 <strong>展开全部 / 折叠全部 / 定位当前卡片</strong>；触控端可从边缘手柄（<code>›</code>）或已展开树面横向轻滑呼出/收起管理抽屉；</li>
+<li>支持拖放行调整父级与排序、右键 <strong>整理</strong> 统一设置分支优先级（含继承祖先默认值与一键批量重设已有子卡；优先级弹窗按 <code>Enter</code> 直接保存）、批量排除/恢复、<strong>日期范围分流（带逐日分布预览）</strong>、<strong>关联概念（最多 64 个标签）</strong> 与 <strong>关联漫游</strong>（聚合派生链/同材料/同概念最多 300 张卡发起专题复习）；</li>
 <li>支持布尔搜索（<code>&amp;</code> / <code>|</code> / <code>-</code>）、按分支发起复习、回收站软删恢复，以及调用内容导出插件导出闪卡。</li>
 </ul>
 </li>
 <li><strong>复习工作区定制与 3 种布局</strong>：
 <ul>
-<li>左树与右来源窗支持拖标题互换左右位置、拖边界调宽；手机竖屏底部栏与横屏右侧 <code>4×2</code> 工具网格自适应；</li>
-<li>点 <strong><code>更多 → 调整工具栏…</code></strong> 可对 <strong>11 项复习工具</strong> 固定槽位排序、设置常驻或切换「只显示图标」（切换卡片时按钮位置绝不乱跳）。</li>
+<li>左树与右来源窗支持拖标题互换左右位置、拖边界调宽（聚焦分割线可用 <code>←</code> / <code>→</code> 方向键每次 20 px 调宽）；手机竖屏底部栏与横屏右侧 <code>4×2</code> 工具网格自适应；</li>
+<li>点 <strong><code>更多 → 调整工具栏…</code></strong> 可对 <strong>11 项复习工具</strong> 固定槽位排序（支持拖拽或按 <code>↑</code> / <code>↓</code> 方向键重排）、设置常驻或切换「只显示图标」（切换卡片时按钮位置绝不乱跳）；双击复习字号滑块可复位至 <code>20 px</code>。</li>
 </ul>
 </li>
 <li><strong>复习设置 6 大分栏</strong>：
@@ -425,7 +426,7 @@
 <li><strong>Text Cards (Cloze &amp; Q&amp;A)</strong>: Preserves headings, lists, code blocks, and inline marks; fine-tune answer boundaries in the editor with <code>±1</code> start/end sliders.</li>
 <li><strong>Image &amp; Region Occlusion Cards</strong>: Supports PNG/JPEG/WebP/AVIF (≤12 MiB). Image Topics support sub-region crops; Image Items support multiple <strong>rectangles</strong> and <strong>3–64 vertex polygons</strong> with per-vertex coordinate editing.</li>
 <li><strong>Whiteboard Node Trees</strong>: A single text card creates a <strong>bidirectionally synced Text Topic</strong>; multi-card/tree selections create collapsible node trees where you can edit text inline, pull descendants, or batch-run <strong>One Item per Node</strong>; selections containing ink, Paper cards, or Groups render to crisp PNG cards.</li>
-<li><strong>Whole-Material Topics &amp; Media Clip Cards</strong>: Whole-material Topics embed the live Reader/Media Player directly inside Review (with independent progress &amp; screenshot capture). Media clip cards play exact <code>[startMs, endMs]</code> intervals (Items hide the clip player until you reveal the answer).</li>
+<li><strong>Whole-Material Topics &amp; Media Clip Cards</strong>: Whole-material Topics embed the live Reader/Media Player directly inside Review (with independent progress &amp; screenshot capture). Media clip cards play exact <code>[startMs, endMs]</code> intervals with one-click <strong>Loop Clip</strong>, <strong>Replay from start</strong>, and per-device <strong>Autoplay on open</strong> (Items hide the clip player until you reveal the answer).</li>
 </ol>
 </li>
 <li><strong>Every Way to Create &amp; Import</strong>:
@@ -439,7 +440,7 @@
 </ul>
 <h3>Review Actions, Queue Mixing &amp; 30-Day Backlog Distribution</h3>
 <ul>
-<li><strong>Full Review Controls</strong>: <strong>Skip Round (<code>N</code>)</strong>, <strong>Snooze (<code>S</code>, returns after 5 other cards)</strong>, <strong>Postpone to Date</strong>, <strong>Undo Rating (<code>Ctrl+Z</code> / 2-finger tap)</strong>, <strong>Exclude (<code>Ctrl+D</code>)</strong>, <strong>Digest / Finished</strong> (marks Topic done while keeping provenance; advances course sequences for whole-media Topics), <strong>Reset Learning</strong> inside Edit, <strong>Leech (<code>Needs Rewrite</code>)</strong> flag (triggers at <code>lapses ≥ 6</code> or <code>difficulty ≥ 9</code> with <code>lapses ≥ 3</code>, never auto-deletes, clears when edited), <strong>Browse vs. Formal / Early Review</strong>, and <strong>Anti-Spoiler Source Context</strong> (locks Item source preview until answer reveal). Non-material Topics can also push/update directly to the whiteboard.</li>
+<li><strong>Full Review Controls</strong>: <strong>Skip Round (<code>N</code>)</strong> (click <strong>Start a New Round</strong> after finishing due cards to revisit skipped ones), <strong>Snooze (<code>S</code>, returns after 5 other cards)</strong>, <strong>Postpone to Date</strong>, <strong>Undo Rating (<code>Ctrl+Z</code> / 2-finger tap)</strong>, <strong>Exclude (<code>Ctrl+D</code>)</strong>, <strong>Digest / Finished</strong> (marks Topic done while keeping provenance; advances course sequences for whole-media Topics), <strong>Reset Learning</strong> inside Edit, <strong>Leech (<code>Needs Rewrite</code>)</strong> flag (triggers at <code>lapses ≥ 6</code> or <code>difficulty ≥ 9</code> with <code>lapses ≥ 3</code>, never auto-deletes, clears when edited), <strong>Browse vs. Formal / Early Review</strong>, and <strong>Anti-Spoiler Source Context</strong> (locks Item source preview until answer reveal; cards merged from multiple Topics/cards show a source-switcher dropdown). Non-material Topics can also push/update directly to the whiteboard.</li>
 <li><strong>Smart Queue &amp; Automatic 30-Day Distribution</strong>: New cards spread across days <strong>1–7</strong>; queue interleaves <strong>5 Items : 1 Topic</strong>; <strong>Sibling Burying</strong> (max 1 day-lane Item per parent Topic/day) and <strong>Overload Ordering</strong> (prioritize still-recallable Items when due &gt; 2× daily median) are enabled by default; overdue backlogs automatically distribute across up to <strong>30 days</strong> with Pause/Stop controls in the Background Task Bar.</li>
 </ul>
     </section>
@@ -469,8 +470,8 @@
     <section id="en-management-settings">
       <h2><span class="no">04</span><span class="h2-txt">Organizer Tree, Review Settings (6 Tabs) &amp; Conflict Resolution</span></h2>
 <ul>
-<li><strong>Organizer Tree</strong>: Virtualized tree supporting drag-and-drop reparenting, boolean search (<code>&amp;</code> / <code>|</code> / <code>-</code>), <strong>Organize</strong> modal (batch branch priorities, batch exclude/restore, <strong>date-range distribution with per-day preview</strong>), up to <strong>64 Concept Tags</strong>, <strong>Related Roaming</strong> (gathers up to 300 linked cards by lineage/material/concepts), Trash restore, and plugin export.</li>
-<li><strong>Customizable Toolbar &amp; 3 Layouts</strong>: Swap Tree/Source panes, adapt cleanly across desktop, portrait phone, and landscape tablet <code>4×2</code> rails, and customize <strong>11 fixed-slot tools</strong> (<code>More → Customize Toolbar…</code> or <strong>Icons Only</strong>).</li>
+<li><strong>Organizer Tree</strong>: Virtualized tree—double-click rows to expand/collapse, use toolbar buttons for <strong>Expand All / Collapse All / Locate Current Card</strong>, or swipe on touch edge handles (<code>›</code>) to toggle the drawer; supports drag-and-drop reparenting, boolean search (<code>&amp;</code> / <code>|</code> / <code>-</code>), <strong>Organize</strong> modal (batch branch priorities—press <code>Enter</code> to save—batch exclude/restore, <strong>date-range distribution with per-day preview</strong>), up to <strong>64 Concept Tags</strong>, <strong>Related Roaming</strong> (gathers up to 300 linked cards by lineage/material/concepts), Trash restore, and plugin export.</li>
+<li><strong>Customizable Toolbar &amp; 3 Layouts</strong>: Swap Tree/Source panes, drag borders or focus dividers and press <code>←</code> / <code>→</code> to resize in 20 px steps, adapt cleanly across desktop, portrait phone, and landscape tablet <code>4×2</code> rails, and customize <strong>11 fixed-slot tools</strong> (<code>More → Customize Toolbar…</code>, reorder via drag or <code>↑</code>/<code>↓</code> keys, or toggle <strong>Icons Only</strong>); double-click the review font-size slider to reset to <code>20 px</code>.</li>
 <li><strong>6 Review Settings Tabs</strong>:
 <ol>
 <li><strong>Display</strong>: Font size (<code>14–36 px</code>), <strong>5 card palettes</strong> (<code>Follow App / Warm Paper / Graphite / Mist Blue / Celadon</code>), Home due reminder toggle;</li>

@@ -9,14 +9,47 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   // plain text with its line breaks; web addresses (http, https only) become links
   const rich = value => esc(value).replace(/https?:\/\/[^\s<>"']+/g, url => `<a href="${url}" target="_blank" rel="noopener noreferrer nofollow">${url}</a>`);
-  const releaseText = value => esc(value).replace(/\[([^\]\n]+)\]\((https:\/\/[A-Za-z0-9.\-_/]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  const releaseInline = value => esc(value).replace(/\[([^\]\n]+)\]\((https:\/\/[A-Za-z0-9.\-_/#?=&%]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+  const releaseBlock = lines => {
+    const out = [];
+    let para = [], items = [];
+    const flushPara = () => { if (para.length) { out.push(`<p>${releaseInline(para.join(' '))}</p>`); para = []; } };
+    const flushList = () => { if (items.length) { out.push(`<ul>${items.map(item => `<li>${releaseInline(item)}</li>`).join('')}</ul>`); items = []; } };
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) { flushPara(); flushList(); continue; }
+      const item = /^[-*]\s+(.+)$/.exec(line);
+      if (item) { flushPara(); items.push(item[1]); continue; }
+      flushList();
+      para.push(line);
+    }
+    flushPara(); flushList();
+    return out.join('');
+  };
+  const releaseText = value => {
+    const text = String(value ?? '').replace(/\r\n?/g, '\n');
+    if (!text.includes('\n')) return releaseInline(text);
+    const out = [];
+    let para = [], quote = [];
+    const flushPara = () => { if (para.length) { out.push(`<p>${releaseInline(para.join(' '))}</p>`); para = []; } };
+    const flushQuote = () => { if (quote.length) { out.push(`<blockquote class="rel-quote">${releaseBlock(quote)}</blockquote>`); quote = []; } };
+    for (const raw of text.split('\n')) {
+      const q = /^\s*>\s?(.*)$/.exec(raw);
+      if (q) { flushPara(); quote.push(q[1]); continue; }
+      flushQuote();
+      if (!raw.trim()) { flushPara(); continue; }
+      para.push(raw.trim());
+    }
+    flushPara(); flushQuote();
+    return out.join('');
+  };
   const beijing = ms => new Date(ms + 8 * 3_600_000).toISOString();
   const date = ms => beijing(ms).slice(0, 10);
   const short = ms => beijing(ms).slice(5, 10);
 
   const WORDS = {
     leadRoadmap: ['KineX 接下来要做什么、正在做什么、最近做完了什么。想要的功能可以去“建议”里提，也可以给别人的建议投票。', 'What KineX does next, what is in progress and what was finished lately. Want something? Suggest it under Ideas, or vote for someone else’s.'],
-    leadChangelog: ['KineX 每个版本改了什么。应用里的 设置 › 通用 › 版本 也能看到这些内容。', 'What changed in each version of KineX. The app shows the same under Settings › General › Version.'],
+    leadChangelog: ['KineX 每个版本改了什么。应用里的 设置 › 关于 也能看到这些内容。', 'What changed in each version of KineX. The app shows the same under Settings › About.'],
     leadFeedback: ['想要的功能在这里提，也可以给别人的建议投一票。新建议审核后公开；问题报告只有你和开发者能看到，在应用的 设置 › 反馈 里提交会自动带上版本和设备信息。', 'Suggest what you want, or vote for other people’s ideas. New ideas appear after review; bug reports are seen only by you and the developer — sent from the app (Settings › Feedback), they carry the version and device.'],
     planned: ['计划中', 'Planned'], started: ['进行中', 'In progress'], completed: ['已完成', 'Done'],
     all: ['全部', 'All'], updatedNow: ['实时更新', 'Live'], ideasVotes: ['{0} 条建议 · {1} 票', '{0} ideas · {1} votes'], target: ['目标 {0}', 'Target {0}'], shipped: ['{0} 完成', 'Shipped in {0}'],

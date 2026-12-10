@@ -2,7 +2,7 @@
 
 Welcome to KineX: reading, infinite whiteboards, handwritten ink, FSRS spaced repetition, and AI study in one cohesive workspace. Follow the **4 lightweight steps** below to start reading and excerpting in just a couple of minutes—explore deeper chapters and Developer Docs whenever you need them.
 
-> Written for **KineX 0.1.0-beta.8**. Browse chapters below; legacy URL bookmarks (such as `guide/#en-sync`) automatically redirect to their new page.
+> Written for **KineX 0.1.0**. Browse chapters below; legacy URL bookmarks (such as `guide/#en-sync`) automatically redirect to their new page.
 
 <a id="quick-start"></a>
 ## 1. Quick Start: Begin Reading in 4 Simple Steps
@@ -124,7 +124,7 @@ flowchart TD
   <a class="gd-card" href="whiteboard/">
     <small>CHAPTER · 03</small>
     <strong>Whiteboard & Ink</strong>
-    <span>Multi-board splits & detached windows, Alt/touch structure tree drag, Markdown slash editor, Paper cards, 6 brush families (9 pens) & 7 exports.</span>
+    <span>Multi-board splits & detached windows, Alt/touch structure drag, block-mode Markdown editor, hold-to-shape vector ink & lossless stroke width, Paper cards & smart exports.</span>
   </a>
   <a class="gd-card" href="recall/">
     <small>CHAPTER · 04</small>
@@ -149,7 +149,7 @@ flowchart TD
   <a class="gd-card" href="settings/">
     <small>CHAPTER · 08</small>
     <strong>Account, Settings, Shortcuts & FAQ</strong>
-    <span>14-day relayed verification, feedback & updates, 14 settings tabs, stylus side-buttons & touch gestures, 115+ shortcuts & FAQ.</span>
+    <span>14-day relayed verification, feedback & About updates, 15 settings tabs, stylus side-buttons & touch gestures, 120+ shortcuts & FAQ.</span>
   </a>
 </div>
 
@@ -170,9 +170,14 @@ flowchart TD
 *One theme works like an integrated study desk: sources and outlines on the left, reader or video player in the center, and infinite whiteboard on the right.*
 
 - **One-Step Layout Switching & Divider Gestures**:
-  - Shortcuts: `Alt + 1` (100% Reader, press again for split), `Alt + 2` (Split), `Alt + 3` (100% Whiteboard, press again for split), `Alt + Q` (switch pane), `Alt + \` (horizontal/vertical axis), `Alt + Shift + \` (swap Reader and Whiteboard sides);
-  - Divider: Pull **`≥40 px`** past an edge to snap full-screen; pull **`≥32 px`** inward from the screen edge to restore split; **double-click** the divider to reset 50/50.
-  - **12-Second Return Chips**: Jumping from 100% Whiteboard to an original source shows a **Return to Board** chip (and vice versa **Return to Reader**); excerpting from 100% Reader shows **Excerpted to Board · View**.
+  - Shortcuts: `Alt + 1` (100% Reader, press again for split), `Alt + 2` (100% Whiteboard, press again for split), `Alt + A` (restore split), `Alt + Q` (focus the hovered or last-clicked pane to 100% in split view, or switch to the other pane in 100% view), `Alt + \` (horizontal/vertical axis), `Alt + Shift + \` (swap Reader and Whiteboard sides); when hovering or focused in the left sidebar (outside text fields), press `← / →` directly to switch between **Materials / Outline / Notes**; in split view, shared shortcuts (`T/B/H/E/M`, `Ctrl+Z/Y`, `Ctrl+F`, `Ctrl+=/−/0`) automatically target the hovered or last-clicked pane;
+  - Smart layout auto-switching: switching to 100% Reader with no open file automatically expands the Materials sidebar; opening Outline (`Alt+O`) from 100% Board switches to the Reader; pressing `Alt+W` in 100% Reader restores split view and opens the Boards list in a single press;
+  - Divider: Pull **`≥40 px`** past an edge to snap full-screen; pull **`≥32 px`** inward from the screen edge to restore split; **double-click** the main divider to reset 50/50 (or double-click multi-board dividers and AI Study/Chat/Roadmap drawer edges to reset default sizes), or hover the main divider center and click **`⇄`** to swap sides;
+  - **12-Second Return Chips**: Jumping from 100% Whiteboard to an original source shows a **Return to Board** chip (and vice versa **Return to Reader**); placing a material onto the board shows **Placed on Board · View**.
+- **Floating Windows, Global Favorites & Search Tricks**:
+  - Floating windows (Search, Shared Library, Tag Picker) can collapse to title-bar-only, reset size/position in one click, and nudge position or resize via arrow keys (`Shift+Arrow` for larger steps) when focused;
+  - The Global Favorites window supports double-clicking edges to reset size, dragging blank space to marquee-select (`Ctrl/Cmd` appends), `Shift+Click` range-select, `Ctrl+A`, and `Delete`;
+  - In-document Find (`Ctrl+F`) steps next/previous with `Enter` / `Shift+Enter` (pressing `Ctrl+F` while collapsed expands and focuses it); search supports exact phrases `"..."`, grouping `(...)`, booleans (`AND/OR/NOT`, `&/|/-`), and field prefixes (`title:`, `tag:`, `note:`, `excerpt:`, `filename:`).
 - **Nested Multi-Pane Readers**: Drag any file from the Materials sidebar—or drag an open reader title bar—onto another reader's **top / bottom / left / right (split)** or **center (replace)** drop zone to compare multiple documents side-by-side with independent `1–4` column/page layouts.
 - **Detached Whiteboard Window (Desktop)**: Pop the whiteboard out to a second monitor (remembers multi-monitor window geometry), keep a **Switch to Board / Reclaim Board** pill in the main header, and drag excerpts across screens straight onto the detached board.
 - **Draggable Bottom-Left Float Controls**: Quickly toggle the Sidebar or 100% Reader from the bottom-left dock; drag anywhere in the reader or right-click to reset to the corner.
@@ -200,10 +205,11 @@ Built specifically for one-handed phones and stylus tablets, KineX tucks heavy t
   </figure>
 </div>
 
-### Phone Home Bar, Reader Tap Bar & Edge Float Dock
+### Immersive Fullscreen, Smart Auto-Hide & Top Slim Strip (`0.1.0`)
 
+- **Immersive Fullscreen & Cutout Awareness**: Entering a reading theme or whiteboard automatically hides system status and navigation bars (swipe from the top edge to peek), adapting across tablets, notchless phones, and cutout screens (configurable in **Settings → Appearance**).
+- **Smart Auto-Hide on Scroll & Ink**: Scrolling or writing automatically hides 7 UI chrome categories—including top bar, reader title/toolbars, floating dock, and board toolbars/badges (individually toggleable in **Settings → Appearance**); tap the center of a reading page to reveal the title bar and bottom **progress scrubber**.
 - **Phone Home Bottom Tab Bar**: `Overview · Repository · Favorites · Recent · More`; tapping **More** slides out the full navigation drawer (Tags, Unclassified, Missing Materials, Archive, and all nested folders).
-- **Reader Tap Bar**: Tap the center of any reading page (`28%–72%` width, avoiding links and marks) to summon the floating **Reading Bar** (`Outline · Materials · Progress Slider · Typography · Read Aloud · Whiteboard`), auto-hiding after 3 seconds or another tap.
 - **Reader Edge Float Dock**: Translucent chevron anchored to the reader edge—tap to toggle Sidebar or 100% Reader (auto-collapses after 3s), drag vertically or across sides to snap, or long-press/right-click to reset.
 - **Android Layered System Back**: Pressing hardware Back closes overlays one layer at a time (modals → drawers → settings sub-pages) before exiting a theme to Home.
 
@@ -211,9 +217,9 @@ Built specifically for one-handed phones and stylus tablets, KineX tucks heavy t
 
 ![Top Slim Strip controls: swipe sideways 48px to toggle 100% Reader and 100% Whiteboard, tap or pull down to reveal actions](assets/en/p13a-mobile-strip-swipe.webp)
 
-*Phones display an 18 px slim strip across the top of a workspace with **Home** on the left, **Notifications** on the right, and an interactive center handle.*
+*In phone workspaces and hidden immersive states, the top edge compacts to a slim strip with **Home**, **Notifications**, and an interactive center handle.*
 
-- **Swipe Sideways (`≥48 px`) Across the Top Strip**: Flips directly between **100% Reader** and **100% Whiteboard** without stepping through a cramped phone split view; swipe back anytime to return (customizable under **Settings → Touch Gestures → Top Strip Horizontal Swipe**).
+- **Swipe Sideways (`≥48 px`) Across the Top Strip**: Works even while chrome is hidden to flip directly between **100% Reader** and **100% Whiteboard** without stepping through a cramped split view; swipe back anytime to return (customizable under **Settings → Touch Gestures → Top Strip Horizontal Swipe**).
 - **Tap or Pull Down (`≥14 px`)**: Drops down the layout segmented bar (`Reader / Split / Board`) and action grid. While a voice recording is running, the center handle becomes a glowing live red timer pill—tap it to jump straight into the recording dialog.
 
 ### Long-Press Drag Reordering Inside the Strip Menu
@@ -246,6 +252,7 @@ Built specifically for one-handed phones and stylus tablets, KineX tucks heavy t
 | **Phone** | **Top Strip Horizontal Swipe (≥48 px)** | Instant **100% Reader ⇄ 100% Whiteboard** flip |
 | **Phone / Foldable** | **Strip Tile Long-Press (0.3s)** | Reorder, **replace**, **squeeze**, or demote primary actions per device |
 | **Phone / Tablet** | **Center Page Tap / Left→Right / Right→Left Swipe** | Summon **Reading Bar** / 1:1 drawer for **Materials·Outline·Notes** or **AI Study·Chat** |
+| **Phone / Tablet** | Reader **2-Finger Parallel Drag** (while annotation tools active) | Scroll or turn pages without switching tools, separate from pinch-zoom |
 | **Phone / Tablet** | **Far-Left Screen Edge (`0–16 px`) Right Swipe** | Interactive `<` back bubble returns straight to Home |
 | **Phone / Tablet** | **Upper-Right Screen Edge (top 52%) Left Swipe** | Open the AI Hub from any workspace state without fighting system back |
 | **Tablet** | **Collapse Header Strip & Customize Top Bar** | Collapse top bar to a slim phone strip (`↑`), or pin up to 6 icons (`4` on phones) |

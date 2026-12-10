@@ -89,7 +89,7 @@ flowchart TD
     E --> F["Compare both versions and keep one"]
 ```
 
-- Sync Center handles **9 conflict categories** (theme/folder deletions & renames, file edits, board edits, and flashcard body/history conflicts) and warns if device clocks differ by `>2 min`.
+- Sync Center handles **9 conflict categories** (theme/folder deletions & renames, file edits, board edits, and flashcard body/history conflicts) and warns if device clocks differ by `>2 min`. Use Merge Sync by default; **Overwrite Local with Cloud** auto-saves a Data History recovery point first, while **Overwrite Cloud with Local** preserves the replaced cloud snapshot locally under **Recoverable Candidates**.
 - **Settings → Sync → Advanced** offers **Inspect Sync Diff** (paginated Pending Upload / Pending Download / Conflicts / Errors + deduplicated byte estimate), **Download Only**, **Recoverable Candidates**, **Clean Flashcard Conflict Copies**, **Cloud Pending Uploads**, **Deactivate Encrypted Space**, and **Reclaim Unused Cloud Objects**.
 
 <a id="self-hosted-sync"></a>
@@ -119,7 +119,15 @@ The self-hosted Docker sync server (`kinex-sync`) is **currently not available**
 
 *Open **Data History** from the header tray. Compacted automatically across 7 tiers within a `2 GiB` default budget: **`12×5m / 12×30m / 24×1h / 30×1d / 12×1wk / 24×1mo / 10×1yr`**.*
 
-- Starred and manual checkpoints are kept forever. Search with `&` / `|` / `-`, verify integrity, inspect net diffs, choose **Keep Newer Flashcards vs. Rollback**, **Restore Missing Annotations Only**, or save an independent copy.
+- **Protected Checkpoints, Pre-Upgrade Auto-Protection & Selective Restore**:
+  - Manual backups (press `Ctrl+Enter` to save version notes; in-progress manual backups can be cancelled anytime), starred checkpoints, and 30-day pre-restore protection points stay protected from routine thinning. Search with `&` / `|` / `-`, verify integrity, inspect net diffs, choose **Keep Newer Flashcards vs. Rollback**, **Restore Missing Annotations Only**, or save an independent copy; after restoring, a **Pending Verification** banner lets you jump back to the pre-restore point or dismiss once verified;
+  - Use **Select Versions** for batch deletion (click **Select Auto Versions** to select only unstarred auto snapshots safely), and **Storage & Maintenance** to tune the storage budget or manage history trash and independent copies;
+  - **Pre-Upgrade Auto-Protection**: Before in-app updates, manual overwrite upgrades, or schema migrations, KineX automatically saves a version-tagged, deduplicated **Pre-upgrade backup** (without duplicating large media). It auto-cleans after **14 days** by default—configurable under **Settings → Data → Advanced → Version history** (`7 / 14 / 30 days` or off)—and starring any point in **Data History → Protected** keeps it forever.
+
+<div class="gd-callout info">
+  <strong>Safest Way to Upgrade</strong>
+  <span>① <strong>For regular updates, install directly over the app or use in-app updates—never uninstall first</strong> (KineX auto-creates a 14-day pre-upgrade restore point and prevents older builds from overwriting newer formats); ② <strong>On desktop</strong>, bind a local Workspace Folder (outside real-time cloud drives) or enable sync so your library stays independent of the app binary; ③ <strong>On phones & tablets</strong>, uninstalling clears private storage—always export a <code>.zip</code> archive or sync before uninstalling or downgrading; ④ Android debug builds stay isolated from release data.</span>
+</div>
 
 ![Settings -> Data tab for full-library archive export and maintenance](assets/en/p12-settings-data.webp)
 

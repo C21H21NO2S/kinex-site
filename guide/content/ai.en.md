@@ -2,7 +2,7 @@
 
 Embed AI directly into reading and active recall: source-grounded citations, `.kxa` encrypted anti-spoiler quizzes, 2-host Audio Overviews, Cross-Material Mastery Graphs, 3-track Web Chat, DAG Roadmaps, Local MCP, LAN AI Relay, and billing analytics.
 
-> `0.1.0-beta.8` upgrades the AI workspace with flexible channel routing (BYOK API keys, local Ollama/vLLM, plugins, and Local MCP), calibrated token/cost tracking, and mobile LAN AI Relay. Core AI features (BYOK, local models, AI Study, Chat, Roadmap, Local MCP, and LAN Relay) do **not** require a paid membership (third-party extensions require `plugins` membership).
+> `0.1.0-beta.8` upgrades the AI workspace with flexible channel routing (BYOK API keys, local Ollama/vLLM, plugins, and Local MCP), calibrated token/cost tracking, and mobile LAN AI Relay. The AI workspace (BYOK, local models, AI Study, Chat, Roadmap, Local MCP, and LAN Relay) and extension plugins are **subscription features** (open during the active beta period).
 
 <div class="gd-callout info">
   <strong>Note on AI Translation in 0.1.0-beta.8</strong>
@@ -14,7 +14,7 @@ Embed AI directly into reading and active recall: source-grounded citations, `.k
 
 ![AI Study panel showing cascade model picker, Push to MCP button, Companion Guide, and Self-Test quiz](assets/en/p22-ai-study.webp)
 
-*Open **AI Study** from the top header (or swipe from the right edge on mobile) and switch between docked sidebar, floating mini-window, or detached OS window (shows a **Return to Roadmap** bar when launched from a Learning Path node).*
+*Open **AI Study** from the top header (on mobile reader views, **2-finger swipe left to open and 2-finger swipe right to close**, or tap the scrim) and switch between docked sidebar, floating mini-window, or detached OS window (shows a **Return to Roadmap** bar when launched from a Learning Path node). Press `Enter` to submit directly in In-Text Q&A, Thematic Reading, and Push to MCP inputs.*
 
 - **Scope, Chapter Lock & Joint Runs**: Toggle **`This Chapter / Whole Book`** and **`Follow Reading / Locked`** in the header. Run single-read combos (**Guide + Quiz** or **Summary + Guide + Quiz**) to share one document read and cut token usage.
 
@@ -35,7 +35,7 @@ Embed AI directly into reading and active recall: source-grounded citations, `.k
   - **Summaries**: Tiered `-1.00` to `-3.00 pts` (`~1/3` rate for media; bidirectional chapter/book dedup); **Thematic Reading** refunds `0` if evidence is insufficient, else `0.08–0.25 pts`.
   - **Quiz Rewards**: Passing (`≥60` / `≥75` / `≥90`) awards `+0.04` to `+0.12 pts` (daily cap = `min(2.50, 50% of today's non-AI points)`).
   - **Peek Policy**: Peeking before **`3` genuine attempts** costs `-0.20 pts` and forfeits rewards for that question; peeking after `≥3` attempts is free and starts a **24h delayed retest unlock** (`≥85` restores rewards).
-- **Study Version History**: Tracks up to **12 versions per key** (plus pinned snapshots) across Composite and Single-Module histories with side-by-side preview and right-click cherry-picking.
+- **Study Version History**: Tracks up to **12 versions per key** (plus pinned snapshots) across Composite and Single-Module histories with side-by-side preview and right-click cherry-picking; press `Enter` to save/rename and `Esc` to cancel or close.
 
 </div></details>
 
@@ -54,7 +54,8 @@ Embed AI directly into reading and active recall: source-grounded citations, `.k
   3. **External MCP Tools**: Up to 4 tool-calling rounds when enabled MCP servers are present.
 - **Citation Rebinding & Message Actions**:
   - Right-click any `[n]` web citation to **Download Locally & Sync Rebind**—automatically upgrading citations across all Chat threads and Whiteboard cards to the offline Markdown copy;
-  - Assistant messages offer **Send to Board**, **Split into Branch Tree** (up to 10 sections/8 paragraphs), **Turn Into / Add to Roadmap**, **External Relay** (copies XML + MCP URI), **Retry (`1/N`)**, text-selection excerpt/follow-up, and **Markdown Export**. Pinnable history sidebar writes sync tombstones on delete.
+  - Assistant messages offer **Send to Board**, **Split into Branch Tree** (up to 10 sections/8 paragraphs), **Turn Into / Add to Roadmap**, **External Relay** (copies XML + MCP URI), **Retry (`1/N`)**, text-selection excerpt/follow-up, and **Markdown Export**. Press `Enter` to send (`Shift+Enter` for newline), click **Edit** on any past user message to revise and rerun from that turn, or click **Start Clean Branch** after compressing history;
+  - The pinnable history sidebar supports dragging to resize (**double-click edge to reset width**), full-text search, `Current Theme / All / Pinned` filters, right-click actions (**Pin / Rename / Export / Delete**), and sync tombstones on delete.
 
 <a id="ai-roadmap"></a>
 ## 3. AI Learning Path Whiteboard (DAG Roadmaps)
@@ -66,7 +67,7 @@ Embed AI directly into reading and active recall: source-grounded citations, `.k
 - **Intake Form & Background Runs**: Choose **`System Learning / Book Guide / Project Sprint`**, 4 backgrounds, 3 depth levels, 7 resource types, **Dual-Axis Language Policy** (explanation language × 5 resource-search language presets + auto-detection), weekly hours, and up to **4 AI clarifying questions**; minimize progress to the bottom-right pill anytime.
 - **5 Node States & Anti-Cheat Scoring**: `Not Started`, `In Progress`, `Completed`, `Mastered`, `Skipped`. **Manual Complete grants `0` mastery points**—real mastery comes from **Sync Reading Progress** (up to 60 pts), **AI Study Quizzes**, or **Harvesting FSRS Flashcards**.
 - **3-Question Diagnostic Skip & Protected Diff Replan**: Verify prior knowledge via 3 targeted AI questions (`≥2/3` awards verified mastery) or skip with zero mastery; **Diff Replan** locks completed, mastered, skipped, and user-edited nodes, previewing `+N/~N/-N` deltas with `Ctrl+Z` undo.
-- **Material Binding, Supplements & I/O**: Bind from `Current Theme`, `Other Themes`, or `Local Files` (import or path-link, optionally placing sub-cards on the board; downloaded recommended URLs auto-bind). Card context menus offer **11 Roadmap actions** + `kinex://roadmap/...` links. Drawer provides **`Now / Next / Later`**, **`All Nodes`**, and **`Weekly Schedule`** views plus **Markdown / OPML 2.0 / JSON** export and cycle-checked JSON import.
+- **Material Binding, Supplements & I/O**: Bind from `Current Theme`, `Other Themes`, or `Local Files` (import or path-link, optionally placing sub-cards on the board; downloaded recommended URLs auto-bind; book cards link directly to **Douban / OpenLibrary / Google / Baidu / Bing** or the built-in Web Reader). Card context menus offer **11 Roadmap actions** + `kinex://roadmap/...` links. Like AI Study and Chat, the Roadmap panel supports **docked / floating mini-window / standalone OS window** modes plus a pinnable searchable left **Roadmap List** (double-click divider to reset width), providing **`Now / Next / Later`**, **`All Nodes`**, and **`Weekly Schedule`** views plus **Markdown / OPML 2.0 / JSON** export and cycle-checked JSON import.
 
 <a id="mcp-inbox"></a>
 ## 4. Local MCP Dispatch, AI Inbox, LAN Relay & On-Device Mobile AI

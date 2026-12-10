@@ -85,5 +85,21 @@ export default defineConfig({
       output: { manualChunks: id => (id.includes('node_modules/three') ? 'three' : undefined) },
     },
   },
-  server: { host: '127.0.0.1' },
+  optimizeDeps: {
+    entries: ['index.html'],
+  },
+  server: {
+    host: '127.0.0.1',
+    watch: {
+      ignored: [
+        '**/.codex_tmp/**',
+        '**/proposals/**',
+        '**/site-qa/**',
+        '**/docs/**',
+        '**/beta-notice/**',
+        '**/scripts/**',
+        '**/tests/**',
+      ],
+    },
+  },
 });
