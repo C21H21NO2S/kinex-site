@@ -119,3 +119,5 @@ Manage all document and image formats, Shared Material Library, batch web extrac
 ![Sidebar Notes tab listing highlights and annotations](assets/en/p14-notes.webp)
 
 *Switch to **Notes (`Alt+N`)** in the left sidebar to filter by **Unexcerpted (default) / Excerpted / All**, jump back in one click, send missed highlights to the board, or run installed export plugins.*
+
+- **Save web images locally**: Imported `.md` clippings display external images directly, and you can right-click any Markdown document in **Materials** and choose **Save web images locally** to batch-download external images into local WebP files for permanent offline reading.
