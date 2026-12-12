@@ -37,4 +37,36 @@
 
   fetch(`${API}/v1/releases`).then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))))).then(body => { data = body; render(); }).catch(() => { failed = true; render(); });
   new MutationObserver(render).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(text); return true; } catch {}
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    ta.remove();
+    return ok;
+  }
+
+  document.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-copy-cmd]');
+    if (!btn) return;
+    const text = btn.getAttribute('data-copy-cmd') || '';
+    if (!text) return;
+    const ok = await copyText(text);
+    if (!ok) return;
+    btn.dataset.copied = 'true';
+    btn.title = en() ? 'Copied' : '已复制';
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+      delete btn.dataset.copied;
+      btn.title = en() ? 'Copy command' : '复制命令';
+    }, 1800);
+  });
 })();
