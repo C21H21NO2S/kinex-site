@@ -25,12 +25,12 @@
       <div class="meta"><span>KineX ${esc(latest.version)}</span><span class="dot"></span><span>${date(latest.releasedAt)}</span><span class="dot"></span><span>${size(file.size)}</span></div>
       <p class="fine">${needs}</p>
       <div class="row-b"><a class="btn" href="${esc(file.url)}">${en() ? `Download ${kind}` : `下载${kind}`}</a>${files.mirror && !sharedMirrors.has(files.mirror) ? `<a class="btn ghost" href="${esc(files.mirror)}" rel="noopener">${en() ? 'Mirror (China)' : '国内备用'}</a>` : ''}</div>
-      <p class="hash">SHA-256 ${esc(file.sha256)}</p>
+      <div class="hash"><span>SHA-256</span><code>${esc(file.sha256)}</code></div>
     </article>`;
     box.innerHTML = `<div class="dl-grid">
-      ${files.windows ? card('Windows', files.windows, en() ? 'installer (.exe)' : '安装包（.exe）', en() ? 'Windows 10 or 11, 64-bit.' : 'Windows 10 / 11，64 位。') : ''}
-      ${files.macos ? card('macOS', files.macos, en() ? 'installer (.dmg)' : '安装包（.dmg）', en() ? 'macOS 13+ (Apple Silicon). If Gatekeeper warns on first launch, allow it in System Settings → Privacy & Security.' : 'macOS 13 及以上（Apple Silicon）。首次打开如提示未验证开发者，在「系统设置 → 隐私与安全性」点击「仍要打开」。') : ''}
-      ${files.android ? card('Android', files.android, en() ? 'APK' : ' APK', en() ? 'Android 7.0 or later. The first install asks you to allow installs from this browser.' : 'Android 7.0 及以上。第一次安装时，系统会问是否允许这个浏览器安装应用。') : ''}
+      ${files.windows ? card('Windows', files.windows, en() ? 'installer (.exe)' : '安装包（.exe）', en() ? 'Windows 10 or 11 (64-bit) with in-app one-click updates.' : 'Windows 10 / 11（64 位），安装后支持应用内一键更新。') : ''}
+      ${files.macos ? card('macOS', files.macos, en() ? 'installer (.dmg)' : '安装包（.dmg）', en() ? 'macOS 13+ (Apple Silicon). See the first-launch note below.' : 'macOS 13 及以上（Apple Silicon），首次打开见下方提示。') : ''}
+      ${files.android ? card('Android', files.android, en() ? 'APK' : '安装包（.apk）', en() ? 'Android 7.0+ (ARM64). Allow browser installs on first install.' : 'Android 7.0 及以上（ARM64），首次安装需允许浏览器安装。') : ''}
     </div>
     <p class="dl-note">${en() ? `What’s new in ${esc(latest.version)}: <a class="inline-link" href="../updates/#changelog">the changelog</a>. The checksum lets you confirm the file is the one we published.` : `${esc(latest.version)} 更新了什么：见<a class="inline-link" href="../updates/#changelog">更新日志</a>。校验值可以用来确认下载的文件和我们发布的一致。`}</p>`;
   }

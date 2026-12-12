@@ -175,9 +175,9 @@
       const hasCloud = Boolean(d.mirror || d.windows || d.macos || d.android);
       const customMirror = d.mirror && d.mirror !== LANZOU && d.mirror !== BAIDU ? d.mirror : null;
       const links = [
-        d.windows && `<a href="${esc(d.windows.url)}">Windows</a>`,
-        d.macos && `<a href="${esc(d.macos.url)}">macOS</a>`,
-        d.android && `<a href="${esc(d.android.url)}">Android</a>`,
+        d.windows && `<a class="dl-primary" href="${esc(d.windows.url)}">Windows</a>`,
+        d.macos && `<a class="dl-primary" href="${esc(d.macos.url)}">macOS</a>`,
+        d.android && `<a class="dl-primary" href="${esc(d.android.url)}">Android</a>`,
         hasCloud && `<a href="${LANZOU}" target="_blank" rel="noopener noreferrer">${t('lanzou')}</a>`,
         hasCloud && `<a href="${BAIDU}" target="_blank" rel="noopener noreferrer">${t('baidu')}</a>`,
         customMirror && `<a href="${esc(customMirror)}" target="_blank" rel="noopener noreferrer">${t('mirror')}</a>`,
