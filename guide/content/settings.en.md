@@ -70,18 +70,18 @@ Press **`Ctrl + ,`** to configure **15 settings tabs**:
 
 | Tab | Key Options |
 | :--- | :--- |
-| **General** | Language (`简体中文 / English`), Simultaneous whiteboard limit (`Auto / 2–4`), **Developer & Diagnostics** |
+| **General** | Language (`简体中文 / English`), Simultaneous whiteboard limit (`Auto / 2–4`), **Smooth Scroll & Zoom (independent Scroll/Zoom tuning, Crisp/Balanced/Silky presets, live test pad & trackpad passthrough)**, **Developer & Diagnostics** |
 | **Reading** | Keep screen awake (10-min idle timeout), default Excerpt Target (`Tree / Group`), Dictionary (`Bing / Youdao / Custom {q}`), **12 TXT chapter regex rules** (+ presets), **Per-site web extraction rules** (8 presets) |
 | **Read-Aloud** | Engine & voice, speed/pitch/volume, local/LAN speech endpoints, 5 skip toggles, **Pronunciation Dictionary (≤500 synced)**, follow/highlight style, desktop mini window options, global shortcut toggles, **Opus local cache (`16/24/32 kbps`, `0.5–16 GB`)** |
 | **Appearance** | Theme (`System / Light / Dark`), Light (`Neutral / Warm`) & Dark (`Neutral / Slate`) palettes, **Theme Cover Style (`Cloth / Index Card`)**, **Custom Reading Fonts (`.ttf/.otf/.woff/.woff2` ≤32 MiB, up to 32 synced E2EE)**, **Menu Visual Effects (`Auto / Frosted / Low-Perf Solid` + GPU tier diagnostics)**, **[Mobile/Tablet] Immersive Fullscreen (Status Bar Policy / Whiteboard No Auto-Fullscreen / Auto-Hide on Board Stroke / Top Wake Pill) & 7 Auto-Hide Chrome Toggles** |
-| **Shortcuts** | Rebind 7 command categories, per-row or per-area reset |
+| **Shortcuts** | **Grouped "All" view & modifier-key filtering**, 7 keyboard categories + **"Pointer & Modifiers" tab** (Reader/Whiteboard mouse, wheel & stylus modifiers), per-row or full reset |
 | **Pen / Stylus** | Android Wet Ink toggle, external tablet side-key capture, 4 areas × 5 triggers |
 | **Touch Gestures** | Whiteboard pan mode, multi-tap mode, 5 gesture areas, Android volume-key paging, gesture HUD toggle |
 | **Search Index** | Scoped build/rebuild/pause/pin, local index cap & search memory limit, auto background indexing, Import OCR/Transcript JSON, Index Device Connection (WebRTC) & read-only legacy cloud download |
 | **AI & Agent** | Default model routing, local Ollama/endpoints & Keychain, Extension Rate Guard, Privacy Lock & opt-in E2EE key sync, context budget & grounding, Local MCP, LAN AI Relay, pricing/FX sync & billing/quota views |
 | **Plugins & Extensions** | Drag `.kxplugin` install, permission audit, self-test, config drawer, 3-failure circuit breaker, local folder debug (see Developers Hub) |
 | **Sync** | Master toggle, KineX Realtime / S3 / WebDAV / Zero-Config LAN Direct Sync, `KX2` keys, schedule & LAN acceleration, cloud management & diff inspection |
-| **Data** | Workspace folder New/Open/Switch/Pin/Remove, 7-bucket storage breakdown, `.kinex/trash` recycle bin, cleanup, `.kinex` & `.zip` archive I/O, **Pre-Upgrade Auto-Protection Toggle & Retention (`7/14/30d`)**, **Card Copy-Link Format/Scheme Presets & Custom Copy Templates**, cache purge & **Two-Tier Clear Data** |
+| **Data** | Workspace folder New/Open/Switch/Pin/Remove, 7-bucket storage breakdown, `.kinex/trash` recycle bin, cleanup, `.kinex` & `.zip` archive I/O, **Pre-Upgrade Auto-Protection Toggle & Retention (`7/14/30d`)**, **Card "Share" Default Link Format, Scheme, Custom Template & Image Copy Format Presets**, cache purge & **Two-Tier Clear Data** |
 | **Account / Feedback** | Email OTP, activation codes, devices, bug reports & suggestions (shown when account service is enabled) |
 | **About** | Version check & auto-updates, latest download, full changelog, copyable runtime info & sanitized diagnostics, website/legal links, and **open-source notices** |
 
@@ -134,7 +134,7 @@ Press **`Ctrl + ,`** to configure **15 settings tabs**:
 <a id="shortcuts"></a>
 ## 6. Complete Desktop Keyboard Shortcuts (120+)
 
-Examples use `Ctrl` (`Cmd ⌘` on macOS). Pressing an active Reader or Whiteboard tool key toggles back to your previous tool; **double-click any slider to reset its default**; press `Ctrl+Enter` in Version History to save a note.
+Examples use `Ctrl` (`Cmd ⌘` / `Option ⌥` on macOS). **Settings → Shortcuts** opens on the grouped **All** view where you can press modifier keys directly in the search bar to filter bindings, and includes a **Pointer & Modifiers** tab (grouped into Reader and Whiteboard) to customize wheel zoom, PDF stylus zoom, temporary highlight/eraser, marquee select, overview blank-card pick, click-to-fold body, and single-node detach drag. Pressing an active Reader or Whiteboard tool key toggles back to your previous tool; **double-click any slider to reset its default**; press `Ctrl+Enter` in Version History to save a note.
 
 ### High-Frequency Essentials
 
@@ -176,7 +176,7 @@ Examples use `Ctrl` (`Cmd ⌘` on macOS). Pressing an active Reader or Whiteboar
 | :--- | :--- | :--- | :--- |
 | `V / T / B / H / E / M` | Move / Text(Paper) / Pen / Highlight / Eraser / Select | `L` / `Alt+Shift+G` | Quick Link (`Backspace` repicks start) / Smart Guides |
 | `Ctrl+Z` / `Ctrl+Y` / `Ctrl+Shift+Z` | Undo / Redo | `Ctrl+A / C / V / D` / `Delete` | Select All / Copy / Paste / Duplicate / Delete |
-| `Ctrl+G` | Group selection | `Ctrl+]` / `Ctrl+[` / `Ctrl+Shift+]` / `Ctrl+Shift+[` | Front / Back / Forward / Backward |
+| `Ctrl+G` / `Ctrl+Shift+G` | Group / Ungroup selection | `Ctrl+]` / `Ctrl+[` / `Ctrl+Shift+]` / `Ctrl+Shift+[` | Front / Back / Forward / Backward |
 | `Ctrl+Alt+Enter` | Fold / Expand card body | `Ctrl+Alt+[` / `Ctrl+Alt+]` | Fold / Expand descendant bodies |
 | `Z` / `Shift+2` | Fit Canvas / Reset Zoom (or double-click blank) / Fit Selection | `Ctrl+=` / `Ctrl+-` / `Ctrl+0` | Zoom around cursor / Reset zoom |
 | `Alt+↑` / `Enter` | Parent board / Open Material · Enter board · Edit card | `Alt+X` / `Alt+Z` | Make Topic / Item from selection |

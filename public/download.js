@@ -15,7 +15,7 @@
     if (!data) return;
     const latest = data.releases[0];
     const files = latest?.downloads;
-    if (!latest || !files || (!files.windows && !files.android)) {
+    if (!latest || !files || (!files.windows && !files.android && !files.macos)) {
       box.innerHTML = `<p class="dl-note">${en() ? 'The beta installers are being prepared and will appear here once published. What is being worked on: <a class="inline-link" href="../updates/">Updates</a>.' : '内测安装包正在准备，发布后就在这里下载。正在做什么，可以在<a class="inline-link" href="../updates/">动态</a>里看。'}</p>`;
       return;
     }
@@ -29,6 +29,7 @@
     </article>`;
     box.innerHTML = `<div class="dl-grid">
       ${files.windows ? card('Windows', files.windows, en() ? 'installer (.exe)' : '安装包（.exe）', en() ? 'Windows 10 or 11, 64-bit.' : 'Windows 10 / 11，64 位。') : ''}
+      ${files.macos ? card('macOS', files.macos, en() ? 'installer (.dmg)' : '安装包（.dmg）', en() ? 'macOS 13+ (Apple Silicon). If Gatekeeper warns on first launch, allow it in System Settings → Privacy & Security.' : 'macOS 13 及以上（Apple Silicon）。首次打开如提示未验证开发者，在「系统设置 → 隐私与安全性」点击「仍要打开」。') : ''}
       ${files.android ? card('Android', files.android, en() ? 'APK' : ' APK', en() ? 'Android 7.0 or later. The first install asks you to allow installs from this browser.' : 'Android 7.0 及以上。第一次安装时，系统会问是否允许这个浏览器安装应用。') : ''}
     </div>
     <p class="dl-note">${en() ? `What’s new in ${esc(latest.version)}: <a class="inline-link" href="../updates/#changelog">the changelog</a>. The checksum lets you confirm the file is the one we published.` : `${esc(latest.version)} 更新了什么：见<a class="inline-link" href="../updates/#changelog">更新日志</a>。校验值可以用来确认下载的文件和我们发布的一致。`}</p>`;
