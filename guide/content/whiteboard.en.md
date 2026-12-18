@@ -1,164 +1,191 @@
 # Whiteboard & Ink
 
-Infinite multi-board canvas, **`Alt` / touch structure-tree drag**, **block-mode Markdown editor**, **Hold-to-Shape vector ink & lossless stroke width**, Paper cards with 6 brush families (9 pen types), 4 linking systems, smart alignment guides, and smart 7-format exports.
+An infinite GPU-accelerated multi-board canvas featuring smart structure-tree auto-reflow with manual placement protection, 1-based multi-level outline folding, a block-mode Markdown editor, top-right quick connectors with collapsed proxy anchors, 6 pressure brush families, and 7-format exports with bidirectional clickable links.
 
 <a id="whiteboard"></a>
-## 1. Multi-Board Workspace, Split Panes & Canvas Shortcuts
+## 1. Multi-Board Workspace, Canvas Navigation & Action History
 
 <video controls preload="none" playsinline poster="assets/en/v02-board.webp">
   <source src="assets/en/v02-board-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
   <source src="assets/en/v02-board-h264.mp4" type="video/mp4">
 </video>
 
-*Arrange excerpt cards, Markdown notes, paper sheets, media cards, and sub-boards across an infinite GPU-accelerated canvas.*
+*Arrange excerpt cards, Markdown notes, paper sheets, and media cards across an infinite canvas; nest sub-boards inside any theme, compare 2–4 boards side by side, or pop a board out onto a second monitor.*
 
-- **Open 2–4 Simultaneous Boards, Fullscreen & Detached Windows**: Open sibling, child, or reference boards side-by-side or stacked top-to-bottom (configure limit in **Settings → General**), or click the path bar's fullscreen icon to hide toolbars; multi-board pane headers let you switch split axis, maximize/restore a pane, or close it. Dragging cards across open panes moves them; **holding `Alt` while dragging copies them**. Desktop users can also pop the whiteboard into a standalone secondary-monitor window.
-- **Board Manager Panel (`Alt+W`) & Blank Canvas Context Menu**:
-  - Create nested **Sub-boards** (leaves an entry card on parent—press `Enter` or double-click to enter, `Alt+↑` to go up), **Standalone Boards**, or **Cross-Theme Reference Boards** (live edits write back to the original theme with no duplication);
-  - Assign 8 board colors, duplicate a single board or **Duplicate (incl. N sub-boards)**, choose on delete whether to promote or delete children;
-  - Drag rows to reparent/reorder, or **drag a board row straight onto the canvas** to replace a pane (center) or split a new pane (edges); **right-click (or touch long-press) blank canvas** to Paste, New Sub-board, Add Material…, New Excerpt Group, Generate Learning Path, or Start Hand-Drawn Link.
+- **Open 2–4 Simultaneous Boards & Detached OS Windows**:
+  - Split multiple boards side by side or top-to-bottom from the Boards list or path bar (set the pane cap in **Settings › General**), or click the path bar's fullscreen icon to hide chrome;
+  - Drag cards across open board panes to move them, or hold `⌥` (macOS) / `Alt` (Windows) while dragging to copy them;
+  - Desktop builds can pop any whiteboard into a native OS window on a secondary display (syncing Light/Dark window chrome automatically and returning to the main window with zero delay when closed).
+- **Resizable Boards List (macOS `⌥W` / Windows `Alt+W`) & Blank-Canvas Menu**:
+  - Drag the **left edge of the floating Boards list** to resize its width (**double-click the left edge** to reset default width);
+  - Create nested **Sub-boards** (places an entry card on the parent—double-click or press `↩` / `Enter` to enter, `⌥↑` / `Alt+↑` to go up), **Standalone Boards**, or **Cross-Theme Reference Boards** (edits write live to the original theme with zero duplication);
+  - Drag any board row onto the canvas center to replace a pane or onto an edge to split; right-click (or long-press) blank canvas to Paste, create a Sub-board, Add Material, create an Excerpt Group, Generate Learning Path, or start a Hand-Drawn Link.
+- **Visual Action History Panel (macOS `⌥H` / Windows `Alt+H`)**:
+  - Every whiteboard and reading document maintains its own step timeline—click any entry to jump directly to that state, expand or collapse grouped handwriting strokes, and click **Locate** to center on changed cards;
+  - Stepping back multiple actions prompts a one-click **Save snapshot** guard before branching over redo history; undo history survives in-session theme switches and retains recent milestones locally across restarts (never synced or exported; configure `30 / 50 / 100 / 200` max steps and retention policy under **Settings › General › Action History & Undo**).
 
-### Essential Mouse, Keyboard & Modifier Tricks
+### Canvas Navigation, Multi-Select & Lock Protection Reference
 
-| Goal | Mouse / Keyboard / Touch Action | Notes |
-| :--- | :--- | :--- |
-| **Pan Canvas** | `Hold Space + Drag` / **Middle-drag** / **Right-drag (>4 px)** / 2-finger pan | Works from any active tool (short right-clicks still open menus); click the active **Move (`V`)** tool icon again to toggle 1-finger vs. 2-finger pan |
-| **Zoom & Return to Origin** | Vertical wheel zoom / Horizontal wheel pan / **`Ctrl/Cmd + Left-Drag`** / **`Z` or Double-click blank** | `Ctrl+Drag` gives continuous drag-zoom; `Ctrl+=` / `-` / `0` zooms around the cursor; press **`Z`** or double-click blank to toggle Fit Canvas / Reset Zoom; click the bottom-right center button to return to origin at 100%; scrolling over tall cards scrolls card text |
-| **Quick Marquee & Lasso (Any Tool)** | **`Alt + Drag`** (Rectangle) / **`Ctrl/Cmd + Alt + Drag`** (Freehand Lasso) | Press `Alt+Delete` right after an Alt-marquee; in Move tool, `Alt+Drag` on blank canvas selects while `Alt+Drag` on cards performs structure drag; the **Select (`M`)** drawer filters Cards vs. Ink independently; `Shift` appends |
-| **Select Whole Tree / Fold Body** | **Slow second click (>0.42s)** on selected structure card / **`Shift + Click`** (or 2-finger double-tap) | Slow 2nd click selects the entire connected node tree; `Shift+Click` toggles card body folding |
-| **Resize, Reset & Open Target** | Drag edge/corner directly / Selection Rail **Resize** / **Double-click border** / **`Enter`** | Corners **lock aspect ratio by default**—hold **`Shift`** for free aspect; on touch, tap **Resize** for 8 handles and double-tap selection to reset; press `Enter` on a single card to open a Material, enter a Sub-board, or edit text |
-| **Nudge, Bypass Guides & Cancel** | **`Arrow` (1 unit) / `Shift + Arrow` (10 units)** / **`Esc`** | Hold **`Ctrl / Cmd / Alt`** while dragging or resizing to disable Smart Guide snapping; press **`Esc`** to dismiss Hold-to-Shape preview, Quick Link, Image Viewer, Board Search, drawers/menus, or clear selection |
-| **Reposition Floating Toolbar** | Press-and-hold or drag the **Move** button | Dock the toolbar anywhere; drawers automatically flip upward near the bottom edge |
+| Canvas Goal | macOS | Windows | Touch, Stylus & Pointer Details |
+| :--- | :--- | :--- | :--- |
+| **Switch Core Tools** | `V / T / B / H / E / M` | `V / T / B / H / E / M` | Move / Text(Paper) / Pen / Highlighter / Eraser / Select (press active key again for previous tool) |
+| **Pan Canvas** | `Space + Drag` / Middle or Right-Drag | `Space + Drag` / Middle or Right-Drag | 2-finger pan (tap active **Move `V`** icon again to toggle 1-finger pan) |
+| **Smooth Zoom & Center View** | `⌘ + Left-Drag` / `⌘=` `-` `0` | `Ctrl + Left-Drag` / `Ctrl+=` `-` `0` | 2-finger pinch-zoom; click bottom-right **Center View** to recenter; wheel over long cards scrolls text |
+| **Canvas Overview ↔ Prior View** | `Z` (overview) / `⇧Z` (toggle back) | `Z` (overview) / `Shift+Z` (toggle back) | **Double-click blank canvas** for full overview + return pill; `⇧2` / `Shift+2` zooms to selection |
+| **Click-Toggle Multi-Select** | `⌘ + Left-Click` (or `⇧ + Click`) | `Ctrl + Left-Click` (or `Shift + Click`) | On touchscreens, toggle **Multi-select** on the selection rail to tap cards in or out continuously |
+| **Quick Marquee / Lasso** | `⌥ + Drag` / `⌘⌥ + Drag` | `Alt + Drag` / `Ctrl+Alt + Drag` | In Move tool, `⌥/Alt + Drag` on blank canvas box-selects while `⌥/Alt + Drag` on a card restructures trees |
+| **Move in Far Overview** | `⇧ + Drag` card or group | `Shift + Drag` card or group | Plain drag at far blank-card overview pans safely; on touch, **hold ~`0.3 s` then slide** to move cards/groups live |
+| **Nudge, Resize & Bypass Snap** | `Arrows` / `⇧ + Arrows` | `Arrows` / `Shift + Arrows` | Corner resize locks aspect by default (hold `⇧`/`Shift` for free ratio); hold `⌘`/`Ctrl`/`⌥`/`Alt` to bypass Smart Guides |
+| **Lock / Unlock / Unlock All** | `⌘2` / `⌘⇧2` / `⌘⌥U` | `Ctrl+2` / `Ctrl+Shift+2` / `Ctrl+Alt+U` | Locked items ignore clicks, marquees & Select All; `⌘⇧2` / `Ctrl+Shift+2` also unlocks hovered locked items |
+| **Lock / Unlock Entire Board** | `⌘⌥L` | `Ctrl+Alt+L` | Also available via the lock badge beside the board title; blocks accidental edits while keeping pan, zoom, copy & source jumps |
 
 <a id="structure-drag"></a>
-## 2. Structure Tree Drag & Reorganization (`Alt`-Drag & Touch)
+## 2. Smart Structure Trees, Keyboard Mind-Map Flow & Outline Folding
 
-For hierarchical outline trees built from excerpts or structure cards, KineX separates four distinct drag behaviors:
+When cards connect into hierarchical structure trees, KineX balances **instant automatic tidiness** with **manual layout freedom**—giving you full keyboard mind-map expansion without ever disturbing branches you arranged by hand.
 
-| Drag Gesture | Target | Result |
-| :--- | :--- | :--- |
-| **Plain Drag (Unselected)** | Any unselected structure node | Moves the **entire descendant subtree** rigidly together |
-| **Click to Select, Then Drag** | A single pre-selected structure card | Nudges **only that single card** while keeping parent/child links intact |
-| **`Shift + Drag`** | An unselected child node | **Detaches** that node from its parent and moves only it |
-| **`Alt + Drag`** | **Any card or structure node** (even while typing—dragging >5 px auto-commits edit) | Enters **live whole-tree layout preview** to reparent, reorder siblings, bridge-insert, or detach |
+### Four Distinct Drag Gestures
 
-### Four Drop Intents with `Alt + Drag`
+| Drag Mode | macOS | Windows | Touch Gesture & Behavior |
+| :--- | :--- | :--- | :--- |
+| **Move Entire Subtree Rigidly** | Plain drag an **unselected** node | Plain drag an **unselected** node | Moves the node and all descendants together while preserving spacing |
+| **Nudge a Single Node** | **Click once to select**, then drag | **Click once to select**, then drag | Moves only that card (marking it as manually placed) while keeping parent/child links |
+| **Detach Child Node** | `⇧ + Drag` unselected child | `Shift + Drag` unselected child | Disconnects the parent link and pulls that single card free |
+| **Live Tree Restructuring** | `⌥ + Drag` (single or multi-select) | `Alt + Drag` (single or multi-select) | **On touch, long-press until menu opens, then keep holding and drag**: drop on target **center** for child, **top/bottom edges** for sibling (pairs two standalone roots under a new parent), **left** for new parent, or pull away to detach |
 
-1. **Become Child (incl. Bridge-Insert)**: Drop onto the **middle 80%** of a target card to attach as its child—if the target already had direct children, your card bridge-inserts and adopts them one column to the right.
-2. **Reorder Siblings / Combine Roots**: Drag into the **top/bottom 10% edges** or sibling lane to push neighbors aside live and reveal a blue drop slot. Dropping two independent root cards as siblings automatically creates a **temporary parent node** uniting them.
-3. **Become Parent**: Drag to the **left** of a target card past the horizontal threshold to become its new parent.
-4. **Detach Node + Subtree**: Drag away past the detach threshold (dashed bridge disappears) to split the node and its entire subtree off as an independent tree.
-- **Compact Proxy & Auto-Pan**: Large screenshots and multi-node subtrees collapse into a compact blue proxy with a miniature tree badge while dragging; moving near the outer `15%` viewport edges pans the canvas smoothly.
+### Smart Auto-Reflow, Manual Placement Protection & Zero-Overlap Reset
 
-### Touch Structure Drag & Toolbar Moves
+- **Automatic Sibling Compaction**: Deleting, detaching, merging, folding card bodies, or grouping sibling cards smoothly compacts remaining ungrouped, unmoved siblings with instant responsiveness even on 1,000+ node trees.
+- **Manual Node Protection**: Any node you dragged manually—or positioned via Align, Distribute, or Auto Layout—keeps its exact coordinates and parent connector untouched during sibling reflows, while its own unmoved children continue to auto-layout neatly to its right.
+- **Two Zero-Overlap Reset Actions** (Right-click card › **Size & Layout**):
+  - **Reset Node Position**: Returns just that card to its automatic sibling column, opening a clean slot and stepping past manual cards with zero overlap while leaving direct children in place;
+  - **Reset Subtree Position**: Re-tidies the card and its entire ungrouped descendant branch with zero card overlap.
 
-- **Touch Finger Structure Drag**: Long-press any card until the context menu opens, then **keep holding and drag `≥12 px`**—the menu cancels and Touch Structure Drag activates (card preview lifts `56 px` above your finger, a dashed **Become Parent** frame appears left of targets, and haptic ticks confirm slot changes).
-- **4-Way `+` Handles & Selection Rail**: Selecting a structure card reveals 4 directional `+` buttons (Parent / Sibling Before / Sibling After / Child). Use Selection Rail **Structure** (`Move Up / Move Down / Promote / Demote`) or Right-click **Size & Layout** (`Fit Height / Reset Size / Fold Descendants / Reset Node / Reset Subtree / Detach Subtree / Delete Subtree`).
+### 3-Step Tree Selection & Cross-Platform Structure Shortcuts
+
+You never need an existing outline tree first—**any standalone plain card** or multi-selected branch can grow and reorganize directly from the keyboard (new nodes display clean placeholder hints ready for immediate typing with zero leftover text, and inserting a parent automatically shifts around nearby board content):
+
+- **3-Step Slow-Click Selection**: Click once to select a card → click a second time slowly for **its subtree** → click a third time slowly for **the entire connected tree** (rapid double-clicks still edit text or open original images as usual).
+
+| Structure Action | macOS | Windows | Notes |
+| :--- | :--- | :--- | :--- |
+| **Demote / Promote Node** | `Tab` / `⇧Tab` | `Tab` / `Shift+Tab` | Supports multi-selected branches with ancestor deduplication and single-step undo |
+| **Move Sibling Up / Down** | `⌘↑` / `⌘↓` | `Ctrl+↑` / `Ctrl+↓` | Reorders single or multi-selected siblings (also on Selection Rail **Structure**) |
+| **Insert Child / Insert Parent** | `⌘↩` / `⌥↩` | `Ctrl+Enter` / `Alt+Enter` | Selected cards also expose 4 directional `+` handles around their edges |
+| **Insert Sibling Below / Above** | `↩` / `⇧↩` | `Enter` / `Shift+Enter` | Disable `Enter` in **Settings › Shortcuts** if you prefer `Enter` to edit cards |
+| **Collapse / Expand Subtree** | `⌘/` (or `⌥ + Click`) | `Ctrl+/` (or `Alt + Click`) | Hovering a stylus near a collapse handle lets you tap to fold without leaving stray ink |
+| **Select Node & Subtree** | `⌘⇧A` | `Ctrl+Shift+A` | Matches a slow 2nd click or context-menu **Select Subtree** |
+| **Select Whole Tree** | `⌥⇧⌘A` | `Ctrl+Alt+Shift+A` | Matches a slow 3rd click while skipping locked nodes |
+
+### Pinned Excerpt Parent & 1-Based Multi-Level Outline Folding
+
+- **Pinned Excerpt Parent**: Pin any card so Reader auto-excerpts and menu excerpts mount directly underneath it while keeping the parent stationary and connectors uniform; a matching pin pill appears immediately left of **Center View** at the bottom-right, synced live with the Reader's **"Excerpt to ▾"** pill (which remembers your last 6 pinned parents).
+- **1-Based Multi-Level Outline Folding & Exact Position Restore**: Anchored with **Level 1 as the target node itself** (applies across all trees on the board when nothing is selected), fold or expand to any depth via Selection Rail **Outline** (supports continuous single-finger horizontal scrubbing on touch), context menu, **right-clicking any collapse dot**, or keyboard shortcuts. **Pressing the same active level shortcut a second time expands the outline right back**, restoring every card to its exact pre-collapse coordinates.
+
+| Pin & Outline Action | macOS | Windows | UI & Touch Entry |
+| :--- | :--- | :--- | :--- |
+| **Pin / Unpin Excerpt Parent** | `⌘⌥P` | `Ctrl+Alt+P` | Selection Rail push-pin (**Excerpt Here**), card context menu, bottom-right pin pill |
+| **Collapse to Level 1 (fold current node)** | `⌘⌥1` (press again to expand) | `Ctrl+Alt+1` (press again to expand) | Selection Rail **Outline › Level 1** or right-click a card's collapse dot |
+| **Expand to Outline Levels 2 – 6** | `⌘⌥2` – `⌘⌥6` | `Ctrl+Alt+2` – `Ctrl+Alt+6` | Pressing the active level shortcut again expands all levels; touch scrubs across the level bar |
+| **Expand All Outline Levels** | `⌘⌥~` | `Ctrl+Alt+~` | Selection Rail **Outline › All** |
 
 <a id="cards-groups"></a>
-## 3. Card Types, Paper Cards, Groups & Selection Rail
+## 3. Card Types, Paper Cards, Group Collapse & Selection Layout
 
 ![Whiteboard multi-selection rail for grouping, borders, transparency, folding, and structure moves](assets/en/p05-board-selection.webp)
 
-*Selecting one or more cards reveals the floating Selection Rail with visual, structural, layout, and flashcard actions.*
+*Selecting cards or ink brings up the floating Selection Rail for grouping, alignment, styling, sharing, and flashcard creation.*
 
-### Paper Cards & Specialized Card Types
+### Paper Cards, Media Cards & Body Folding
 
-- **Paper Cards (`Text / Paper` tool, or Right-click plain text card → `Convert to Paper Card`)**:
-  - **Exclusive Host for Watercolor & Crayon**: Watercolor and Crayon write **only inside Paper cards** (clipped cleanly to paper bounds, excluded from hand-drawn links). Double-click a Paper card or right-click **Add Text Box** to layer transparent editable text boxes (ink passes through to the paper).
-  - **8 Patterns & Textures**: `Blank / Dot / Lined / Grid` (`12–72 px` spacing) + 4 realistic textures (`Fiber / Speckle / Speckle 2 / Speckle 3` with `0–100%` intensity) + paper tint presets and 4 custom colors; right-click to **Copy** or **Export Paper Image (PNG)**.
-  - **Scaling Rule**: Resizing ordinary cards scales attached ink along with them; resizing **Paper cards and Groups** adjusts only the outer frame without distorting internal notes or ink.
-- **Images, PDF Rectangles & Video Frames**:
-  - Ordinary image cards show **4 hover corner-radius handles** (double-click dot to reset);
-  - Double-click images or PDF rectangle excerpts to open the **Original Image Viewer** (`0.1×–8×` pan/zoom). On video frame cards, double-click the image for original size or double-click the note below to edit text; click `▶` timestamp chips to jump straight to media.
-- **Custom Fold Titles, Comment Management, Context Actions & External Drop/Paste**:
-  - Folded card bodies (`Ctrl+Alt+Enter`) remember custom widths; right-click **Edit Fold Title…** to replace the default first-line preview; `Ctrl+Alt+[` / `]` folds or expands all descendant bodies; right-click any text/excerpt card → **Size & Layout** to **Fit Height to Content** or **Reset Card Size**;
-  - Comment cards (`Ctrl+Enter` to submit) include a left source stripe back to the original card, and **right-clicking a card's comment badge** opens the full comment thread popover for inline editing/deletion; right-click Material cards to **Open / Set Cover / Refresh Cover**, Sub-board cards to **Open Side-by-Side / Rename**, or any card for **Tags**, **AI Study / Send to MCP**, and **Learning Path**;
-  - Pasting copied cards or strokes automatically avoids overlap (repeated `Ctrl+V` arranges copies neatly in order); drop or paste external URLs, images, HTML, or files onto blank canvas to auto-create online video cards, web materials, Markdown cards (text >3,000 chars imports as `.md` with a one-click toast to convert to a text card), or image grids.
+- **Paper Cards**:
+  - Switch the `Text / Paper` tool or right-click a plain text card → **Convert to Paper Card**; **Watercolor and Crayon draw exclusively inside Paper cards** (clipped cleanly to paper edges and excluded from link recognition), and double-clicking adds layered transparent text boxes;
+  - Choose `Blank / Dot / Lined / Grid` patterns plus 4 realistic paper grain textures, copy or export crisp PNGs from the context menu, and resize outer bounds without distorting internal handwriting.
+- **Images, PDF Crops & Video Frames**:
+  - Hover ordinary image corners to drag rounded corner radii (double-click to reset square corners); double-click any image or PDF rectangle excerpt to open the **Original Image Viewer** (`0.1×–8×` zoom);
+  - On video frame cards, double-click the upper frame for full-size viewing, double-click the lower caption to edit notes, or click `▶` timestamp pills to seek playback.
+- **Body Folding & External Drop/Paste**:
+  - Toggle card body folding via `⌘⌥↩` (macOS) / `Ctrl+Alt+Enter` (Windows) or `⇧ + Click` (`Shift+Click`), batch-fold descendant bodies via `⌘⌥[` / `]` (`Ctrl+Alt+[` / `]`), and customize collapsed summaries via **Edit Fold Title…**;
+  - Drop or paste URLs, images, or files onto blank canvas to auto-create online video cards, web material cards, Markdown notes, or clean image grids—repeated pastes tile automatically without overlap.
 
-### Groups, Selection Layout Tools & Board Settings (`⋯`)
+### Group Minimap Collapse, Layout Tools & Board Settings (`⋯`)
 
-| Area | Key Capabilities |
+| Feature Area | Key Capabilities |
 | :--- | :--- |
-| **Groups & Excerpt Pin** | Press `Ctrl+G` on a single card, multiple cards, pure ink strokes, or mixed card+ink selections (freehand ink attaches automatically; or use **Box Group** / right-click blank canvas → **New Excerpt Group**). Supports **No Border / Solid / Dashed**, weights `1–8`, 7 presets + Transparent + 6 custom colors, height presets or Fit Content, layout-safe collapse, **Ungroup (Keep Members)** in Selection Rail, and **Pin as Excerpt Target** (routes new excerpts into that group; click the title-bar pin to clear). |
-| **Selection Rail Layout & Share** | 6 Align modes, Distribute H/V (≥3 cards), **Auto Layout** (`Row / Column / Grid` with `0–400` gap & columns), single/batch exact sizing (aspect lock), **No Background / Restore Default Color** & tree-node tinting, layer order (`Ctrl+]`/`[`), Lock, Star Favorite, Play Linked Recording, **Move / Copy to Adjacent Board** in multi-board splits, and **Card Share** (single-row `Markdown` default / `KineX` / `Compact` / `HTML` / `Custom` templates + `kinex://` / `web+kinex://` schemes, one-click Board Link, Source Link, or **Copy Original / Copy Image**; single or multi-card selections containing images support `WebP` default / `PNG` / `JPG` quality-matched transcoding with automatic PNG clipboard fallback). |
-| **Board Settings (`⋯`)** | 4 canvas patterns + spacing, 15 presets + 14 custom background colors + Follow System, default card font size (`10–28 px`), stylus hover ring, double-click zoom %, **Infinite Print Guides** (`A4/A3` portrait/landscape + opacity), and collapsible **Links & Performance** thresholds. |
-| **Board Favorites Drawer** | Pinnable floating drawer supporting boolean + `tag:` search, rating/type/category filters, and direct drag-and-drop of multi-selected favorites as independent clones onto any board. |
+| **Groups & Collapsed Layout Minimap** | Press `⌘G` (macOS) / `Ctrl+G` (Windows) on cards or ink to group, and `⌘⇧G` / `Ctrl+Shift+G` to **Ungroup (Keep Members)**. Customize border styles, fills, and **Pin as Excerpt Target**; **`⇧ + Click` (`Shift+Click`)** a group's frame or header to collapse it—rendering a **proportional pastel layout minimap** inside the collapsed tile with independent collapsed resizing (double-click border to reset). |
+| **Align, Distribute, Layers & Share** | 6 alignment modes, horizontal/vertical equal distribution (≥3 cards), **Auto Layout** (`Row / Column / Grid`), exact W×H inputs, transparent background toggle, layer ordering (`⌘]` / `⌘[` or `Ctrl+]` / `Ctrl+[`), one-click move/copy across split boards, and **Card Share** (`Markdown / KineX / Compact / HTML / Custom` templates, `kinex://` deep links, and `WebP / PNG / JPG` image copy). |
+| **Board Settings (`⋯`)** | 4 canvas patterns, 15 background tints + Follow System, **layout-preserving card font size** (adjusting font size preserves all card dimensions, trees, and groups while long text scrolls smoothly inside cards), **Infinite Print Guides** (`A4 / A3` portrait/landscape), and connector performance controls. |
+| **Pinnable Favorites Drawer** | Dock beside any whiteboard to filter starred items by boolean queries, `tag:`, ratings, or categories, and drag multiple favorites onto the canvas as independent clones. |
 
 <a id="markdown-editor"></a>
-## 4. In-Card Block-Mode Markdown Editor, Block Menu & `/` Slash Commands
+## 4. Block-Mode Markdown Editor, Block Menu & `/` Slash Commands
 
-Double-click any text card to edit in **Block-Mode WYSIWYG Markdown**, or click `</>` top-right to toggle **Live-Styled Markdown Source mode** (rendering heading sizes, bold, highlights, code blocks, and math right alongside raw Markdown syntax).
+Double-click any text card for **Block-Mode WYSIWYG Markdown**, or click `</>` at the card's top-right corner for **Live-Styled Markdown Source mode**—keeping raw syntax visible alongside live heading scales, bolding, highlights, code blocks, and math.
 
-- **Block Editing, List Dragging & Shortcuts**:
-  - Edit mode matches the rendered card layout and keeps an empty trailing paragraph at the bottom (pressing `↓` at the end of a trailing code block, table, math block, or divider also inserts a new paragraph below); press `Esc` to save and exit card editing (or cancel a comment card / block drag); press `Tab` / `Shift+Tab` in plain paragraphs or source mode to indent/outdent by 2 spaces (supports multi-line selections in source mode);
-  - Lists and nested sub-lists expose left block handles: hover a handle to insert an empty line above or below, drag to **move whole lists, nest items, split into a standalone list, or merge with neighboring lists**, or press **`Alt+Shift+↑ / ↓`** to move the current block up or down;
-  - **Markdown Typing Shortcuts & Chinese Full-Width IME**: Supports `==highlight==`, `++underline++`, `^^superscript^^`, `,,subscript,,`, `$inline math$` (ignores currency like `$5`), `$$`+Enter for math blocks, `1) ` numbered lists, `~~~lang` code fences, CJK-adjacent `**bold**` / `*italic*` / `~~strike~~` without spaces, and typing `[ ] ` or `【】 ` inside an existing list item to convert it to a todo item; in Chinese IME, supports `【】 ` for tasks, `— ` / `· ` for bullets, `1、 ` / `1。 ` for numbered lists, `＃ `..`＃＃＃＃＃＃ ` for H1–H6, `》 ` for quotes, `——— ` for dividers, `···` / `｀｀｀` for code fences, and inline `＊＊bold＊＊`, `～～strike～～`, `＝＝highlight＝＝`, `＋＋underline＋＋`, and `【label】（url）`.
-- **Block Action Menu**: Click any block handle to open the block menu for **Turn into** (Paragraph / H1–H6 / Bullet / Numbered / Todo / Quote / Code), list indent/split/merge, insert empty line above/below, move up/down, copy (Markdown or plain text), duplicate, cut, and delete.
-- **14 `/` Slash Commands & Floating Format Bar**:
-  - Type `/` at line start (searchable by English, Chinese, or pinyin initials; navigate with `↑/↓`, `PageUp/PageDown`, `Home/End`, confirm with `Enter` or `Tab`) to insert **H1–H6, Bullet List, Numbered List, Todo List, Blockquote, Code Block, Math Block (`$$`), Table, and Divider**;
-  - Selecting text opens a floating format bar with text color, 4 highlight styles (`Fill / Half / Underline / Wave`), Bold/Italic/Underline/Strikethrough/Inline Code/Clear Format, plus **Superscript, Subscript, `<kbd>`, Inline Math, and `H1–H6`**;
-  - Text color and background highlights use compact syntax `{{fg:#HEX|...}}` / `{{bg:#HEX|...}}` in source mode and convert automatically on export.
-- **Quick Links & Rich Paste**:
-  - Pressing **`Ctrl+K`** when your clipboard contains a valid URL (`http/https/mailto/kinex:` or `www.`) applies the link immediately without a popover (opening the edit dialog only when no URL is on the clipboard);
-  - **`Ctrl/Cmd + Click`** any link while editing to open it directly; **right-click any link on a text card**—whether editing or directly on the canvas—to open **Edit Link**;
-  - **Pasting a URL onto selected text** wraps it as `[text](url)`; rich HTML pasted from web/Word converts cleanly to Markdown.
-- **Direct Non-Edit Canvas Interactions**: Without entering edit mode, rendered whiteboard text cards let you **check/uncheck task checkboxes in place**, **copy code**, click the **code language badge** to switch syntax highlighting, or toggle **Word-Wrap** via `⋯`; hovering inside tables reveals row/column controls (`Tab` / `Shift+Tab` navigates cells, `Tab` in the last cell adds a row), and clicking any formula opens a live-preview LaTeX edit popover (inline submits with `Enter`, block with `Ctrl+Enter`, `Esc` cancels).
+- **Block Handles & Full-Width CJK Typing**:
+  - Click or drag the left block handle on paragraphs and lists to reorder whole lists, nest sub-items, split lists, or convert block types (Paragraph, `H1–H6`, Bullet / Numbered / Todo List, Quote, Code);
+  - Supports `==highlight==`, `++underline++`, `^^superscript^^`, `,,subscript,,`, `$inline math$`, `$$` math blocks, and direct full-width Chinese IME triggers (`【】 `, `— `, `1、 `, `＃ `, `》 `, `···`) without switching keyboard layouts.
+- **14 `/` Slash Commands & Direct Canvas Interactions**:
+  - Type `/` at line start to insert headings, lists, checklists, quotes, code fences, math blocks, tables, or dividers;
+  - **Without entering edit mode**, click rendered cards directly on the canvas to toggle todo checkboxes, copy code, switch syntax languages or word-wrap, or click formulas to edit live LaTeX; on mixed text+image cards, **double-click any inline image** (with no modifier keys held) to open full-screen viewing (`←` / `→` flips across multiple images).
+
+| Card Editor Action | macOS | Windows | Notes |
+| :--- | :--- | :--- | :--- |
+| **Bold / Italic / Underline / Strike** | `⌘B` / `⌘I` / `⌘U` / `⌘⇧X` | `Ctrl+B` / `Ctrl+I` / `Ctrl+U` / `Ctrl+Shift+X` | Also available on the floating selection format bar |
+| **Inline Code / Clear Inline Style** | ``⌘` `` / `⌘Space` | ``Ctrl+` `` / `Ctrl+Space` | Strips inline formatting while keeping block structure |
+| **Text Color / Highlight** | `⌘⌥C` / `⌘⌥H` | `Ctrl+Alt+C` / `Ctrl+Alt+H` | Highlights support Fill, Half, Underline, and Wave styles |
+| **Superscript / Subscript / `<kbd>` / Math** | `⌘⌥=` / `⌘⌥-` / `⌘⌥K` / `⌘⌥M` | `Ctrl+Alt+=` / `Ctrl+Alt+-` / `Ctrl+Alt+K` / `Ctrl+Alt+M` | Live inline LaTeX preview |
+| **Insert or Edit Link** | `⌘K` | `Ctrl+K` | Applies clipboard URL instantly; pasting a URL onto selected text wraps `[text](url)`; right-click any link to edit |
+| **Move Block Up / Down** | `⌘⌥↑` / `⌘⌥↓` | `Ctrl+Alt+↑` / `Ctrl+Alt+↓` | Reorders paragraphs and list items cleanly |
+| **Save & Exit / Submit Math or Comment** | `Esc` / `⌘↩` | `Esc` / `Ctrl+Enter` | Hold `⌘` / `Ctrl` + Click to open links while editing; `Tab` in last table cell adds a row |
 
 <a id="quick-link"></a>
-## 5. Four Linking Systems & Smart Alignment Guides
+## 5. Quick Connectors, Hand-Drawn Bidirectional Links & Smart Guides
 
 ![Quick Knowledge Link mode (hotkey L) and smart alignment/spacing guides](assets/en/p05b-board-quicklink-guides.webp)
 
-*Press **`L`** or right-click empty canvas → **Start quick hand-drawn link** to connect cards in two clicks (press **`Backspace`** after picking the start card to re-pick without exiting, `Esc` to exit), while Smart Guides (`Alt+Shift+G`) snap edges, centers, equal spacing, and equal dimensions.*
+*KineX pairs a lightweight **Top-Right Quick-Link Handle** for clean node diagrams with expressive **Hand-Drawn Bidirectional Links** across panes and boards—backed by **Smart Alignment Guides** (`⌘⌥G` on macOS / `Ctrl+Alt+G` on Windows).*
 
-- **Direct Pen-Stroke Linking & Cross-Board Badges**: With **Hand-Drawn Bidirectional Links** enabled in the Pen drawer, drawing a freehand stroke from one card (or blank point) to another converts it into a clickable bidirectional link—a **3-second toast offers "Keep as Ink"** to undo conversion. Drawing across split panes creates **Reader ⇄ Whiteboard** portal links or **Cross-Board / Cross-Theme** links (target cards show incoming link badges even when the source theme is closed; click any badge to **Locate**, **Open Side-by-Side**, or delete).
-- **Curve Handles, Endpoints, Rebinding & Notes**:
-  - Click any **hand-drawn link, structure-tree edge, or comment edge** (in Move/Select tool) to customize **9 endpoint styles** (None, Hook, Chevron, Stealth, Solid/Open Triangle, Solid/Open Diamond, Bar), **Swap Ends**, and **6 line styles** (Solid, Dotted, Short Dash, Long Dash, Dash-Dot, Dash-Dot-Dot);
-  - Select any hand-drawn link to drag its **2 Bézier control points** (double-click to reset), **Locate Both Ends**, or **Rebind Endpoint** to another card or blank space without redrawing;
-  - Double-click a hand-drawn or structure-tree link (or click Note) to add an inline label up to 200 chars and **drag the note anywhere along the curve (12%–88%)**.
+- **Top-Right Quick-Link Handle (Node Connectors)**:
+  - **One-Drag Connect & Blank-Canvas Card Creation**: Hovering or selecting a card/group reveals a quick-link dot at the top-right (protected by a steady diagonal aim corridor so moving toward it never flickers). Drag to any card or group to draw an arrowed connector remembering your last color, dash style, and curved / orthogonal / straight route; **drop onto blank canvas to create and type a new linked card on the spot**; click once to pick a target across panes, or right-click anytime to cancel cleanly;
+  - **4-Side Magnetic Anchors & Curve Control**: Select any connector to slide endpoints along all 4 card borders with midpoint snapping, reconnect to another card, or detach to open canvas (double-click anchor to reset), and drag Bezier curve handles to shape the arc; double-click any line to add a draggable inline note.
+- **Hand-Drawn Bidirectional Links & Cross-Pane Portals**:
+  - Press **`L`** and click two cards (`Backspace` re-picks the start card), or enable **Hand-Drawn Bidirectional Links** in the Pen drawer and draw a stroke straight from one card to another (a 3-second toast offers **Keep as Ink**);
+  - Drawing across split dividers creates **Reader ⇄ Whiteboard** portal links or **Cross-Board / Cross-Theme** links (target cards display incoming link count badges with one-click **Locate** or **Open Side-by-Side**).
+- **Tangent Arrowheads, Zoom Decluttering & Collapsed Proxy Anchors (`+N anchors`)**:
+  - Connector lines stay neatly beneath card bodies while tangent-aligned arrowheads sit crisply above card edges, fading in graded steps at distant zoom levels so overviews stay uncluttered;
+  - **Collapsed-Tree Proxy Anchors**: Collapsing a structure-tree branch routes hidden descendants' external connectors and hand-drawn links cleanly to the visible parent's edges (never pulling grouped child cards out of their groups); dense connections bundle automatically into a **`+N anchors`** pill for instant **Jump to Target** or **Expand & Locate**.
 
 <a id="ink"></a>
-## 6. Six Brush Families (9 Pens), Pressure Curve & Eraser
+## 6. Six Pressure Brush Families, Hold-to-Shape & Lossless Stroke Width
 
-### Pen Types & Paper-Card Rules
+### Pressure Brush Matrix & Paper Rules
 
-| Family | Concrete Pen(s) | Material Behavior & Scope |
+| Brush Family | Pen Types | Feel & Scope |
 | :--- | :--- | :--- |
-| **Gel Pen** | `Gel Pen` | **Free basic tier**; opaque smooth vector ink (`#000000` auto-contrasts to light ink in dark theme). |
-| **Pencil (4 grades)** | `3H`, `HB`, `6B`, `Colored Pencil` | Graphite grain & pressure shading from crisp pale `3H` to lifted soft `6B` and rich `Colored Pencil` (keeps true shading in dark theme). |
-| **Fountain Pen** | `Fountain` | Oblique nib (`oblique-nib-v2`) with expressive stroke-width variation. |
-| **Calligraphy Pen** | `Calligraphy` | Flat chisel nib (`chisel-nib-v1`)—hairline along the nib edge, broad strokes across it. |
-| **Crayon** | `Crayon` | Procedural wax tooth. **Paper cards only** (clipped to paper bounds; excluded from links). |
-| **Watercolor Brush** | `Watercolor` (7 presets) | Translucent rim-pooling wash with 7 presets (`Standard / Wash / Wet / Dry / Smooth Wet / Smooth Dry / Granulated`) and `Wetness (0–100%)` slider. **Paper cards only**. |
-| **Highlighter** | Dedicated tool (`H`) | Semi-transparent emphasis with independent palette, thickness (`1–40 px`), and free/straight modes. |
+| **Gel Pen** | `Gel Pen` | **Free core brush**; smooth opaque vector ink (pure black auto-inverts cleanly between light and dark themes) |
+| **Pencil (4 grades)** | `3H` / `HB` / `6B` / `Colored Pencil` | Realistic graphite tooth and pressure shading from pale `3H` to rich `6B`, preserving true sketch shading in dark theme |
+| **Fountain Pen** | `Fountain` | Angled oblique nib with expressive stroke-weight modulation |
+| **Calligraphy Pen** | `Calligraphy` | Flat chisel nib—crisp hairlines along the edge, broad strokes across |
+| **Crayon** | `Crayon` | Textured wax grain; **writes exclusively inside Paper cards** (auto-clipped to paper edges) |
+| **Watercolor Brush** | `Watercolor` (7 presets) | Translucent edge-pooling wash with 7 wet/dry/granulated presets and Wetness slider; **Paper cards only** |
+| **Highlighter** | Dedicated tool (`H`) | Semi-transparent emphasis with independent palette, width, and straight-line mode |
 
-### Workflow, Pressure & Customization
+### Hold-to-Shape Vector Geometry, Lossless Width & Palm Rejection
 
-- **Hold-to-Shape Vector Ink (`0.1.0`)**: With **Shape** enabled in the Pen drawer (ON by default), pausing at the end of a pen or highlighter stroke converts it into crisp vector geometry—lines (`15°` snapping; hold `Shift` to force 15° snap, `Ctrl`/`Alt` for free angle, `Esc` to cancel), arrows, waves, rectangles, circles, polygons, and stars; drag horizontally to scale or vertically to rotate before lifting, with a one-tap **Revert to freehand** toast. Select any shape to move, snap endpoints, resize/rotate (`Ctrl/Alt` scales from center, `Shift` unlocks aspect ratio; `Shift` snaps / `Ctrl/Alt` frees angle during rotation and vertex dragging), drag on-canvas **diamond handles** (corner radius on rectangles, inner radius on stars, amplitude on waves), or drag individual polygon vertices with live angle/length readouts and right-angle/symmetry snapping; the Selection Rail's **Vector Shape** panel supports switching across 15 shapes, exact angle input or `-15° / 0° / +15°` steps, wave period/amplitude controls, dash/fill/flip toggles, and one-click **Regularize**.
-- **Lossless Stroke Width (`0.1.0`)**: Select any whiteboard stroke or vector shape and adjust thickness in the selection rail's **Stroke width** drawer (slider, `-20% / +25%` steps, **Uniform**, **Proportional**, and **Reset original width**) without losing pressure detail.
-- **Straight Lines & `Shift` 45° Snap**: Toggle Free vs. Straight in the Pen/Highlighter drawer, or hold **`Shift`** while drawing to snap straight lines to **45° increments**.
-- **Mouse/Touch Ink Toggle & 500ms Palm Rejection**: Kept OFF by default so your stylus writes immediately (even from Move tool) while fingers drag cards, pan, or box-select without switching tools; stray single touches within `500 ms` of pen activity are ignored.
-- **Pinned Compact Bar & Wheel Sizing**: Pin the Pen or Highlighter drawer for a persistent quick strip with **3 customizable quick-size dots** (click an active dot again to adjust & save), switch between horizontal and vertical layouts with scrollable brush selection, and drag freely to reposition; **scroll the mouse wheel over Pen / Highlighter / Eraser toolbar icons** to resize directly.
-- **Pressure Curve Editor & 14 Custom Swatches**: Expand **Pressure Settings** for 5 presets or a **3-handle cubic-Bézier editor** plus Floor & Smoothing sliders; **right-click any color swatch** to edit, reset, or remove custom colors (up to 14 per tool).
-- **Dual-Mode Eraser & Side Buttons**: Independent sizes for **Pixel Erase** vs. **Whole-Stroke Erase** (also erases touched hand-drawn links; 85ms finger guard prevents 2-finger tap accidents). Customize stylus side buttons and pen tail under **Settings → Stylus**.
+- **Hold-to-Shape Vector Ink**: Pause briefly at the end of a pen or highlighter stroke to snap into vector lines, single/double arrows, waves, rectangles, circles, polygons, or stars (drag horizontally to scale or vertically to rotate before lifting; drag on-canvas diamond handles for corner radius, star depth, or wave amplitude, drag individual polygon vertices, or switch across 15 shapes and **Regularize** from the Selection Rail). Hold `⇧` / `Shift` while drawing for instant `45°`-snapped straight lines.
+- **Lossless Stroke Width**: Select any handwritten stroke or vector shape to scale thickness proportionally or uniformly from **Stroke Width**, with one-click reset to original pressure data.
+- **Zero-Switch Stylus Flow & Quick Sizing**: **Mouse/Touch Ink** defaults to OFF so a hardware stylus writes immediately while fingers pan, drag cards, or marquee-select (with automatic palm rejection right after pen lift). Pin the Pen or Highlighter drawer for 3 customizable quick-size dots, **scroll the mouse wheel directly over Pen / Highlighter / Eraser toolbar icons** to resize on the fly, tune a 3-point Bezier pressure curve, and right-click color swatches to save up to 14 custom colors per tool.
 
 <a id="export"></a>
-## 7. Board Export Workbench (4 Scopes × 7 Formats × 4 Presets)
+## 7. Export Workbench & Bidirectional Clickable Links
 
-Click **Export** in the top-right menu (`⋯`) for a resizable/maximizable split Export Workbench (remembered window & splitter geometry, custom saved presets, and **4 one-click presets**: `Clean Document MD`, `Obsidian Package`, `Printable Handout PDF`, `HD Long Image`) with live previews (Rendered / Source / Reading Order / Wireframe; pan via `Space+Drag` or middle-drag, **double-click preview** or press `Z` to toggle Fit Page / 100%, `Esc` to close) and issue diagnostics:
+Open `⋯` › **Export** at the top-right of the whiteboard for a resizable split Export Workbench featuring **4 one-click presets** (`Clean Document MD`, `Obsidian Package`, `Printable Handout PDF`, `HD Long Image`) and interactive live preview (double-click preview or press `Z` to toggle Fit Page / 100%, and merge or split loose ink clusters interactively):
 
-- **4 Scopes**: `Current Board`, `Selection`, `Entire Node Tree`, or `Multiple Boards` (across themes).
-- **7 Formats & Smart Document Typography**:
-  - **Semantic Document Formats (Subscription)**: `Markdown + Assets`, `Obsidian Package` (with `^blockId` anchors & internal links), and `SiYuan Markdown Package` (split by group, optional text alongside paper/ink images, reorder reading sequence in preview); Markdown supports **Smart Document Layout** (headings, excerpt citation blockquotes, optional YAML frontmatter, TOC, and tags) alongside Hierarchical Outline lists;
-  - **Pro Visual / Print Formats (Membership)**: `PDF (Searchable Text)` (embeds offline CJK text layer, auto-expands folded cards, clickable backlinks, outline bookmarks, and internal card-to-card PDF jumps; 128 MiB limit), `Paged Print Images`, `Content Image`, and `Full Board Long Image` (`96 / 150 / 192 / 288 DPI` presets, custom DPI & outer padding).
-- **Print Pagination, Backlinks & Interactive Ink Grouping**:
-  - Configure `A4 / A3 / Letter / B5` portrait/landscape, custom page margins, header/footer presets (Standard / Book / Centered / Page Only) with independent divider toggles, `36–600 DPI` resolution, **Avoid Cutting Cards** vs. **Along Print Guides**, preview wheel zoom/pan + **`Z` fit-page**, apply print scale back to board guides, keep blank pages, merge multi-board PDFs, or export image-only PDFs (Android saves directly to Downloads);
-  - Insert customizable **`kinex://`** (desktop/mobile app) or **`web+kinex://`** (browser) backlinks per card/group/board plus hand-drawn/cross-board target backlinks;
-  - Interactively **merge or split loose handwriting image clusters** in preview and click **Retry Failed Items** if any tile fails.
-
-### Groups, Lock Protection & Blank-Card Overview Movement
-
-- **Group & Ungroup**: Select multiple cards or strokes and press `Ctrl + G` (`⌘ + G` on macOS) to create a group; select a group and press `Ctrl + Shift + G` (`⌘ + Shift + G` on macOS) or choose **Ungroup** from the context menu or selection rail to remove the group frame while keeping all member cards in place (customizable in **Settings → Shortcuts**). Non-transparent groups render a subtle soft drop shadow for clearer spatial layering.
-- **Lock Protection & One-Click Unlock**: Once a card, group, or stroke is **Locked**, it (including member cards and strokes inside a locked group) cannot be hit by clicks, marquee/lasso selection, or `Ctrl / ⌘ + A` Select All, preventing accidental shifts while arranging nearby content. To unlock, **right-click (or touch long-press) → Unlock**, or click the **lock icon** directly on a locked group header.
-- **Real-Time Move in Blank-Card Overview (≤ 38% Zoom)**: At far overview zoom where cards render as clean blank blocks, normal dragging pans the canvas; hold `Shift` and drag on desktop—or **press and hold ~0.3 s then slide** on phones and tablets—to move any unlocked card or group (with all group member cards following smoothly in real time; continuing to hold stationary opens the context menu).
+- **4 Export Scopes**: `Current Board`, `Selection`, `Entire Node Tree`, or `Multiple Boards` (across themes).
+- **7 Export Formats**:
+  - **Structured Documents (Subscription)**: `Markdown + Assets` (**Smart Document Layout** or hierarchical outline), `Obsidian Package` (with `^blockId` anchors), and `SiYuan Markdown Package` (split by group and reorder reading sequence in preview);
+  - **Print & High-DPI Visuals (Subscription)**: `PDF (Searchable Text)` (embeds offline CJK searchable text layer, auto-expands folded cards, and builds outline bookmarks), `Paged Print Images`, `Content Image`, and `Full Board Long Image` (`96–288 DPI` presets and up to `600 DPI` custom print resolution).
+- **Bidirectional Clickable Connectors Outside the Board**:
+  - **Markdown Bidirectional Jumps**: Card connectors and hand-drawn links automatically generate intra-document two-way jump links at the end of card passages—supporting cross-file relative links in split exports, direction arrows, link notes, block references, and `kinex://` (`web+kinex://`) deep-link fallbacks for out-of-scope targets;
+  - **Searchable PDF Cross-Page Portals**: Same-page links use subtle outer-edge hotspots so card text stays freely selectable for copy-pasting, while cross-page and merged multi-board links place clickable page-number jump pills at both ends alongside full-text searchable link notes.

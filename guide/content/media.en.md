@@ -1,23 +1,23 @@
 # Media, Read-Aloud, Recording, Search & Stats
 
-Turn lectures into timestamped whiteboard cards, screen-ink spotlights, and article-style transcripts; pair them with customizable Read-Aloud & LAN voice relay, 3-mode synced recording, boolean/regex search with batch highlights, Global Favorites, Study DNA, custom rewards, and Leaderboard.
+Turn video lectures into screen-ink spotlights, article-style transcripts, and timestamped flashcards—paired with custom Read-Aloud endpoints & LAN voice relay, 3-mode synced audio recording, boolean/regex Global Search with batch highlighting, Global Favorites, Study DNA analytics, custom rewards, and an opt-in Leaderboard.
 
 <a id="media"></a>
-## 1. Audio, Video, Screen Ink, Subtitles & OpenList Courses
+## 1. Audio & Video Learning, Screen Ink, Subtitles & OpenList
 
 ![Built-in media player with timestamps, subtitle follow, and one-click whiteboard excerpts](assets/en/p07-player.webp)
 
-*Seek frame-by-frame, follow dual subtitles, draw spotlight annotations on paused frames, and send timestamped clips to your whiteboard or flashcards.*
+*Step frame by frame, follow dual subtitles, draw spotlight annotations directly over paused video frames, and clip key explanations onto your whiteboard or flashcard queue.*
 
-### Three Storage & Streaming Modes (Reference vs. Import)
+### Three Media Modes (Reference vs. Import vs. OpenList)
 
-> **Membership Note**: The **14-platform online video cards** in Chapter 2 are **free for all users**; local files, direct HTTP media streams, and OpenList playback require an active membership.
+> **Membership Note**: The **14-platform online video cover cards** covered in Chapter 2 are free for all users; local media files, direct HTTP streams, and OpenList cloud playback require an active subscription.
 
-| Storage / Source Mode | Where Media Lives | Best For |
+| Media Mode | Where Files Live | Best Use Case |
 | :--- | :--- | :--- |
-| **Reference Local File (`.knxmedia`)** | Keeps only the disk reference (no duplicate copy) | Huge lecture videos; with **LAN Sync Acceleration** enabled, peer devices on the same Wi-Fi can stream directly over LAN without copying |
-| **Import to Library** | Copies media into your workspace for cloud sync & backup | Compact audio/video lessons you want available offline on every device |
-| **OpenList Cloud Drive** | Registers server URL + path and fetches live 302 links | Full video libraries on personal cloud/NAS; supports folder sorting, batch course import (up to 2,000 files / depth 12), loading same-folder `.srt/.vtt/.ass/.ssa` subtitles, and **Batch Reconnect with path-prefix rewrite** |
+| **Reference Local File (`.knxmedia`)** | Stores only the file path without duplicating bytes | Large lecture videos; with **LAN Sync Acceleration** enabled, peer phones/tablets on the same Wi-Fi stream directly over LAN |
+| **Import to Workspace** | Copies media into your workspace for cloud sync & backup | Compact audio/video lessons you want playable offline on every device |
+| **OpenList Drive** | Stores server URL + folder path and resolves live 302 streams | Full course libraries on a personal NAS/cloud; supports batch folder import, companion `.srt/.vtt/.ass/.ssa` subtitles, and path-prefix reconnect |
 
 ```mermaid
 flowchart TD
@@ -27,36 +27,43 @@ flowchart TD
     Q2 -->|Too large| R3["Reference Local File<br/>Stream over LAN or<br/>mount via OpenList"]
 ```
 
-- **Ordered Course Sequences**: When importing multiple audio/video files, check **Build Ordered Incremental Sequence** so only episode 1 enters Incremental Reading initially—subsequent episodes show `Waiting N` until you explicitly click **Finished**.
+- **Ordered Course Sequences**: Check **Build Ordered Incremental Sequence** when batch-importing multi-episode courses so Episode 1 enters Incremental Reading first and subsequent episodes unlock automatically each time you click **Finished**.
 
-### Player Controls, Seek Pad, Screen Ink & Subtitles
+### Player Controls, Screen-Ink Spotlights & Subtitle Article Mode
 
-- **Two-Row Player Chrome & Shortcuts**: **Playback Row** houses Play/Pause, short/long seek, prev/replay/next cue, editable `hh:mm:ss.xxx`, 9 presets from `0.5×–3×` (settings support `0.25×–4×`), volume (dbl-click reset), CC, audio track switcher, PiP, and Fullscreen (**double-click the video stage** to toggle fullscreen; jumping from a whiteboard timestamp auto-plays if the player was closed, or keeps current play/pause state if already open); **Study Row** houses Frame Capture (Mark on audio), Timestamp Excerpt, Screen Ink, Clip/Topic/Item/IR, and Marks/Chapters filters.
-- **Floating Seek Pad & Multi-Segment A–B Loops**: Toggle the draggable Seek Pad for short/long jumps and **`±1 frame` stepping** (hold to repeat). Save multiple named A–B segments via timeline handles or exact timestamps (right-click the seekbar or A/B handles while a segment is active to deselect it; otherwise right-click opens the chapter editor), drag segments onto the whiteboard, or turn them into clip flashcards.
-- **Screen Ink Toolbar (`P`)**: Pause video to draw directly onto the frame with **Fountain / Gel / Highlighter**, **Rectangle / Ellipse / Spotlight** (dims outside `10%–90%` to spotlight details), Arrow, Text, **Auto-Numbering**, dual-mode Eraser, and 100-step Undo. Saved drawings replay live during playback and **bake automatically into captured frame cards** (without burning subtitles into images).
-- **MKV Embedded Subtitles, Article Mode & Multi-Select**: Extract embedded text tracks directly from MKV/WebM files (image-based PGS/VobSub tracks are unsupported); display independent Browse, Primary, and Secondary subtitles with millisecond offsets, cross-cue search, chapter folding, and **Article Mode** (joins cues into paragraphs by `1–10s` pauses). `Ctrl`/`Shift` multi-select cues to create marks, Topics, Cloze Items, or ask AI (**right-click the subtitle list** to clear multi-selection; scrolling or touching pauses auto-follow; focus the stage/subtitle divider and press `←` / `→` to resize in 20 px steps).
-- **Embedded & External Chapters + Frame Cover**: Reads embedded chapters from MKV/MP4/MOV/M4A/M4B/MP3 (amber ticks) alongside pasted YouTube/Bilibili timestamp lists (cyan ticks). Right-click any video frame → **Set as Video Cover**; drag any mark or segment straight onto the whiteboard.
-- **3-Tab Global Player Settings**: Customize **Subtitle Styling** (inside/outside position, offsets, colors, weights, outlines, shadows, article rules), **Playback & Capture** (autoplay, seek lengths, WebP quality/resolution, card width), and **24 rebindable shortcuts**.
+- **Two-Row Chrome & Floating Frame Pad**: Supports `0.25×–4×` playback speeds, multi-track audio, Picture-in-Picture, double-click fullscreen, and a draggable **Floating Seek Pad** with **`±1 frame`** stepping (hold to repeat). Save multiple named **A–B loop segments** (right-click the seekbar or loop handles to clear active looping) and drag segments straight onto your whiteboard or flashcard editor.
+- **Screen-Ink & Spotlight Toolbar (`P`)**: Pause any video to draw directly over the frame with Fountain/Gel/Highlighter pens, arrows, auto-incrementing callout numbers, or **Spotlight** (dims the surrounding frame to highlight details). Saved ink replays live at that timestamp and **bakes cleanly into captured frame cards without burning subtitle text**.
+- **MKV Embedded Subtitles, Article Mode & Multi-Select**: Extracts embedded text tracks from MKV/WebM files, supports dual primary/secondary subtitles, millisecond offset nudging, and **Article Mode** (joins short cues into readable paragraphs by natural pauses). Hold `⌘` / `⇧` (macOS) or `Ctrl` / `Shift` (Windows) to multi-select cues for Topics, Cloze Items, or AI questions.
+- **Streamlined Online Video Companion Dock**: Online video players omit redundant top headers and place Locate on Board, Companion Sidebar (Subtitles / AI Study), and `⋯` overflow (`16:9 ⇄ 9:16` aspect toggle, Web Reader, Open Media Plugins) cleanly in the bottom dock for maximum video height.
+
+| Media Player Action | macOS | Windows | Touch & Mouse Gesture |
+| :--- | :--- | :--- | :--- |
+| **Play-Pause / Mute / Fullscreen** | `Space` / `M` / `F` | `Space` / `M` / `F` | Tap stage to play/pause; double-click stage for fullscreen |
+| **Seek ±5s / ±30s / ±1 Frame** | `←` `→` / `⇧←` `⇧→` / `,` `.` | `←` `→` / `Shift+←` `Shift+→` / `,` `.` | Tap or hold buttons on the draggable Floating Seek Pad |
+| **Prev / Next / Replay Subtitle Cue** | `A` / `D` / `R` | `A` / `D` / `R` | Tap any subtitle cue in the transcript sidebar to seek |
+| **Speed Down / Up / Reset 1.0×** | `[` / `]` / `\` | `[` / `]` / `\` | Bottom playback speed popover |
+| **Frame Mark / Timestamp / Screen Ink** | `S` / `T` / `P` | `S` / `T` / `P` | **2-Finger Tap** Undo Ink · **3-Finger Tap** Redo Ink |
+| **Set Point A / Point B / Toggle Loop** | `I` / `O` / `L` | `I` / `O` / `L` | Drag A/B handles on timeline; right-click handle to exit loop |
 
 <a id="read-aloud"></a>
-## 2. Read-Aloud, Custom Endpoints & LAN Voice Relay
+## 2. Read-Aloud, Custom Speech Endpoints & LAN Voice Relay
 
 <video controls preload="none" playsinline poster="assets/en/v04-read-aloud.webp">
   <source src="assets/en/v04-read-aloud-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
   <source src="assets/en/v04-read-aloud-h264.mp4" type="video/mp4">
 </video>
 
-*Listen while reading with sentence highlighting across documents and media (`Listen-Read` mode), keeping progress cleanly across desktop and mobile.*
+*Follow sentence-by-sentence highlighting across books and media transcripts (`Listen-Read` mode), picking up right where you left off across devices.*
 
 ![Floating Read-Aloud control bar](assets/en/p08-read-aloud.webp)
 
-*Draggable floating bar (double-click to reset): adjust speed (`±0.05`), set a **Sleep Timer** (`15–90 min` or End of Sentence/Paragraph/Chapter/Page/Material), one-click **Excerpt Sentence / Paragraph**, jump **Back to Reading Position**, pop out the desktop mini window, or switch between 3 sentence highlight styles.*
+*Draggable Read-Aloud bar (double-click to reset): fine-tune speed in `±0.05` steps, set a **Sleep Timer** (`15–90 min` or End of Sentence/Paragraph/Chapter/Page), excerpt the current sentence or paragraph in one click, or pop out a floating desktop lyric mini-window.*
 
-### Choosing Voices: System TTS, Speech Endpoints, Plugins & LAN Relay
+### System Voices, TTS Plugins & Borrowing Phone Voices over Wi-Fi
 
 ![Read-Aloud voice configuration in Settings](assets/en/p08-settings.webp)
 
-*KineX does not bundle third-party cloud voice packs. Use your device's **System TTS**, add a **Speech Forwarding Endpoint** (e.g., localhost or LAN MultiTTS on default port `8774`), install **TTS plugins** (such as `local-tts-bridge.kxplugin` for Edge-TTS / Kokoro / GPT-SoVITS), or borrow voices from a phone on the same Wi-Fi.*
+*Alongside built-in OS voices, open **Settings › Read-Aloud** to connect a local HTTP speech forwarder (default port `8774`), enable **TTS plugins** (Edge-TTS, Kokoro, GPT-SoVITS, OpenAI Speech), or borrow natural voices running on a phone on the same Wi-Fi (click **Find on LAN** or enter your phone's LAN IP—never `127.0.0.1`, which points to your computer itself).*
 
 ```mermaid
 flowchart TD
@@ -68,26 +75,31 @@ flowchart TD
     E --> F
 ```
 
-- **Borrow Phone Voices from Desktop**: With your phone's TTS forwarder active on the same Wi-Fi, click **Find on LAN** under **Settings → Read-Aloud** (or enter the phone's LAN IP like `http://192.168.x.x:8774`—remember `127.0.0.1` points to your PC itself). Android builds auto-detect localhost forwarders and let you link a native engine to reduce screen-off throttling.
+| Read-Aloud Command (Optional Global OS Hotkey on Desktop) | macOS | Windows |
+| :--- | :--- | :--- |
+| **Play / Pause Read-Aloud** | `⌘⌥Space` | `Ctrl+Alt+Space` |
+| **Previous / Next / Replay Current Sentence** | `⌘⌥←` / `⌘⌥→` / `⌘⌥↓` | `Ctrl+Alt+←` / `Ctrl+Alt+→` / `Ctrl+Alt+↓` |
+| **Slower / Faster Speed (±0.05)** | `⌘⌥-` / `⌘⌥=` | `Ctrl+Alt+-` / `Ctrl+Alt+=` |
+| **Excerpt Current Sentence / Current Paragraph** | `⌘⌥E` / `⌘⌥⇧E` | `Ctrl+Alt+E` / `Ctrl+Alt+Shift+E` |
+| **Toggle Desktop Floating Mini-Window** | `⌘⌥F` | `Ctrl+Alt+F` |
 
 <details class="gd-fold">
-<summary>Expand: 5 Skip Filters, Pronunciation Dictionary, Opus Cache, Mini Window & Android Lock Screen</summary>
+<summary>Expand: 5 Content Skip Filters, Synced Pronunciation Dictionary, Opus Cache & Lock Screen</summary>
 <div class="gd-fold-body">
 
-- **5 Content Skip Toggles (Audio Only)**: Skip **Headers/Footers & Page Numbers** (PDF), **Footnotes/Citations**, **Code Blocks**, **Formulas**, and **Image Captions**; URLs and emails read cleanly as words. PDF Read-Aloud buffers up to **40 pages** ahead when the screen is off.
-- **Pronunciation Dictionary (Synced)**: Define up to **500** custom term/polyphone replacements across devices (blank replacement skips the word).
-- **Local Opus Cache**: Caches custom endpoint audio locally at `16 / 24 / 32 kbps` (`0.5–16 GB` cap; never synced or backed up) while protecting the current and adjacent chapters during cleanup.
-- **Desktop Mini Window & Head-Tail Truncation**: Supports Always-on-Top and Hide-from-Taskbar; drag anywhere on the card to move and drag the outer edge to resize across **Mini Capsule / Standard / Large Lyric** layouts, hover for **Always on Top / Return to KineX / Close**, click **More → Sleep Timer** to cycle `15 → 30 → 60 min → End of Chapter → Off`, or click **Locate this sentence in KineX** to jump right back (`Start……End` truncation keeps long sentences readable).
-- **Android Lock Screen & Shortcuts**: Toggle screen-off / background lock-screen controls (with lock-screen Excerpt & Undo). Desktop builds allow toggling **Global OS-wide** mode per shortcut across all 9 Read-Aloud commands.
+- **5 Audio-Only Skip Filters**: Skip PDF running headers/footers & page numbers, footnotes/citations, code blocks, math formulas, and image captions while buffering up to 40 PDF pages ahead.
+- **Synced Pronunciation Dictionary**: Define up to 500 custom pronunciations or silent-skip terms synced across every device.
+- **Local Opus Audio Cache**: Stores synthesized endpoint speech locally at `16 / 24 / 32 kbps` for instant replay without consuming cloud sync quota.
+- **Android Lock-Screen Controls**: Excerpt sentences or undo directly from the lock screen while listening with your display off.
 
 </div></details>
 
 <a id="recording"></a>
-## 3. Synced Audio Recording & Replay
+## 3. Synced Audio Recording & Note-Linked Replay
 
 ![Recordings and Linked Notes panel](assets/en/p09-recording.webp)
 
-*Record lectures while writing on your whiteboard or PDF; tap any linked card's badge later to start playback right before you wrote it.*
+*Record lectures while taking notes on your whiteboard or PDF—every card and ink stroke automatically captures its creation timestamp so tapping its audio badge replays what was said right before you wrote it.*
 
 ```mermaid
 sequenceDiagram
@@ -103,34 +115,30 @@ sequenceDiagram
     Recorder-->>You: Plays with 1s pre-roll (0–10s)
 ```
 
-- **Sources, Pre-Roll & 3 Linking Modes**: Record from **Microphone**, **System/Tab Audio**, or **Mic + System** (`16–64 kbps`, configurable `0–10s` pre-roll defaulting to `1s`). Link notes via ① **Auto-link while recording**, ② **Auto-link during playback**, or ③ **Manual Bind Now / Time Range** across boards and PDFs (`Alt+B` bookmark, `Alt+L` bind; a single note can bind to multiple time segments in the same recording with dropdown jump, and accidental unlinks support one-click **Undo last unlink**).
-- **Persistence, Export & Recovery**: Closing the recording window keeps recording running cleanly in the header pill; single-segment recordings export directly as `.webm / .ogg / .m4a`; soft-deleted recordings can be restored via **Restore Recording**, and interrupted sessions can be salvaged via **Recover Saved Prefix**. Note: browsers pause recording if backgrounded, and recording time does not earn study points.
+- **Audio Sources & 3 Linking Modes**: Capture **Microphone**, **System/Tab Audio**, or **Mic + System** with adjustable `0–10 s` replay pre-roll (default `1 s`). Link notes automatically while recording, automatically during replay, or manually via **Bind Now / Bind Time Range** across existing whiteboard cards and PDF annotations (`Space` plays/pauses inside Recorder, `⌥B` / `Alt+B` adds a bookmark, `⌥L` / `Alt+L` binds current time).
+- **Background Recording & Crash Recovery**: Closing the recorder dialog keeps recording active in the top bar (glowing red timer pill on phones); export `.webm / .ogg / .m4a`, restore soft-deleted recordings, or salvage interrupted sessions via **Recover Saved Prefix**.
 
 <a id="search"></a>
-## 4. Global Search, Regex Filters, Batch Highlights & Favorites
+## 4. Global Search, Regex Condition Groups, Batch Highlights & Favorites
 
 ![Global Search overlay across themes, materials, cards, highlights, and flashcards](assets/en/p10-search.webp)
 
-*Use `Ctrl+F` to search the **current material or whiteboard**, and `Ctrl+Shift+F` for **Global Search** across all themes, materials, cards, highlights, and flashcards.*
+| Search & Favorites Entry | macOS | Windows | Scope |
+| :--- | :--- | :--- | :--- |
+| **Find in Current Pane** | `⌘F` | `Ctrl+F` | Search active document or whiteboard (`↩` / `⇧↩` next/previous) |
+| **Global Workspace Search** | `⌘⇧F` | `Ctrl+Shift+F` | Search across all themes, books, board cards, notes, and flashcards |
+| **Global Favorites Window** | `⌥F` | `Alt+F` | Browse starred excerpts, ink, and cards across themes; drag to any board |
 
-### Query Syntax, Condition Groups & Batch Highlights
-
-- **Operators & 9 Fields**: Combine spaces/`&`/`AND`, `|`/`OR`, `-`/`!`/`NOT`, `(...)`, and `"exact phrases"`, plus field filters `filename:`, `title:`, `content:`, `tag:`, `path:`, `card:`, `excerpt:`, `note:`, and `source:`.
-- **Condition Groups & RE2 Regex**: Build nested `AND / OR / NOT` groups and run per-paragraph **RE2 regex** (no backreferences or lookarounds for safety); filter by object type, format, hierarchical tags, text source (native/OCR/subtitles/transcript), file availability, or highlight color, and **Save / Load Search Presets**.
-- **Batch Highlight & Optional Auto-Excerpt**: In Theme Material Search, select multiple results to **Send to AI Thematic Reading** or run **Batch Highlight & Excerpt** (exact match / sentence / paragraph scope, keep or overwrite existing highlights, mandatory count preview, pause/retry/undo). Shared reflow materials can also toggle **Other Themes' Annotations** read-only overlays.
-- **Search Index & Cross-Device Sync**: Manage per-scope index budgets, offline pinning, and **Import OCR / Transcript JSON** under **Settings → Search Index**. Share indexes via **Index Device Connection** (LAN WebRTC pairing for indexes and text layers); legacy **WebDAV / S3** index sync is **download-only** (publishing stopped due to lack of E2EE).
-
-### Global Favorites (`Alt+F`)
-
-- Accessible as an app-wide floating panel (`Alt+F`) and a pinnable whiteboard drawer—referencing starred excerpts, strokes, images, Markdown, and links without duplicating files.
-- Supports boolean search (`&`/`|`/`-`, plus `tag:` in drawer), Grid/List views (click active button for `40%–160%` thumbnail & `1–30` column sliders), 6 sorts, theme/rating/nested-category filters (retaining previews even for deleted themes), `2,000`-char notes, global tags, placement jump lists, and multi-select drag-to-board cloning.
+- **Boolean Operators, 9 Fields & RE2 Regex**: Combine space/`&` (AND), `|` (OR), `-` (NOT), `(...)`, and `"exact phrases"` with `filename:`, `title:`, `content:`, `tag:`, `path:`, `card:`, `excerpt:`, `note:`, and `source:` prefixes—or expand visual nested condition groups to run fast **RE2 regular expressions** and save reusable search presets.
+- **Batch Highlight & Auto-Excerpt**: From Theme Material Search, select matching passages to send straight to **AI Thematic Reading** or run **Batch Highlight & Excerpt** by word, sentence, or paragraph (with exact count preview and single-step undo).
+- **LAN Search Index Pairing**: Import external OCR or transcript JSON layers under **Settings › Search Index** and transfer prebuilt full-text indexes directly between desktop and mobile over LAN WebRTC pairing.
 
 <a id="learning"></a>
-## 5. Study Statistics, Random Fun, Custom Rewards & Leaderboard
+## 5. Study Statistics, Study DNA, Custom Rewards & Leaderboard
 
 ![Study Statistics dashboard with activity heatmap, points, streaks, and custom rewards](assets/en/p15-stats.webp)
 
-*Track focused reading, organizing, and flashcard review across 6 tabs—turning daily effort into Study DNA analytics, gear bonuses, custom real-world rewards, and friendly leaderboards.*
+*Measure real focused time across reading, whiteboard synthesis, and flashcard review—turning daily consistency into Study DNA insights, streak protection, and custom real-world rewards.*
 
 ```mermaid
 flowchart LR
@@ -142,12 +150,7 @@ flowchart LR
     D --> G["Custom Rewards<br/>4-tier redeem ceremony"]
 ```
 
-- **Activity Timer, Manual Log & Re-Attribution**: Timer auto-pauses after `5 min` idle in Reading or `2 min` idle in Organizing/Reviewing (and on lock/blur). Use **+ Manual Entry** for offline study (never awards points, qualifying days, or tasks). Blocks within `15 min` merge cleanly and can be **Re-Attributed** to the right book/theme anytime.
-- **Calendars, Charts & Study DNA**: Monthly calendars scale pie charts by study hours; the **Year view** renders an **Annual Heatmap** and **Projected Annual Total** (≥7 basis days). Explore 30-day bars, 24h **Study Clock**, **4 Session Archetypes**, **Study DNA** (unlocks at 20 study days), and **Theme Material 4-Stage Funnels + Waiting to Continue**.
-- **Points Formula, Random Fun & Annual Companion**:
-  - Every **25 effective minutes** (carried across days) earns **1 base point**, scaled by **Daily Cumulative Bonus** (`60/120/180/240 min` → `+10%` to `+40%`) plus equipped Title & Boost percentages;
-  - **Random Fun** combines Base Luck (`0–100`) with **Annual Companion Extra Luck** (`+5` per 365-day year with `≥243` active study days, capped at `+20`—boosting `Good Luck / Great Fortune / Legendary Chest +10 pts` odds while Guards block `-0.5` slips).
-- **3 Equipment Slots, Streak Guards, Custom Rewards & Leaderboard**:
-  - Equip 1 **Title** (39 active titles), 1 **Boost Card**, and 1 **Streak Guard** (auto-repairs streak gaps once today hits `25 min`, up to **6 repaired days/month**; unused unequipped shop items are **100% refundable**);
-  - **Custom Rewards**: 6 one-tap presets (milk tea, movie, new book, dinner, weekend trip, long journey) or custom images with pace estimates, **4-tier animated redeem ceremonies & SFX**, and Fulfilled / Cancel-Refund tracking;
-  - **Leaderboard**: Publicly viewable hourly (`Weekly / Monthly / All-Time` × `Total / Reading / Organizing / Reviewing`). Opt-in requires sign-in, a permanent nickname (anonymizable), `≥14` age/guardian consent, uploads daily durations only (never book titles), and supports reporting & instant data deletion.
+- **Focused Idle Detection & Re-Attribution**: Auto-pauses after `5 min` idle in Reading or `2 min` idle in Organizing/Reviewing (and when locked or backgrounded). Log offline paper reading via **+ Manual Entry** (excluded from points and leaderboards) and batch **Re-Attribute** merged study blocks anytime.
+- **Annual Heatmap & Study DNA**: Explore 6 tabs (`Calendar / Ledger / Inventory / Titles & Tasks / Exchange / Leaderboard`), unlocking a 24-hour **Study Clock** and **Study DNA** focus profile once you reach 20 active study days.
+- **Multipliers, Streak Guards & Custom Rewards**: Every 25 effective minutes earns `1` base point (boosted by daily session multipliers, equipped Titles/Boosts, and optional Random Fun luck drops). **Streak Guards** automatically repair missed days once you complete 25 minutes the next day, while **Custom Rewards** let you redeem earned points toward real-life treats with celebratory animations (unused gear and unfulfilled rewards refund 100%).
+- **Privacy-First Opt-In Leaderboard**: Browse weekly, monthly, and all-time rankings without signing in; opting onto the board uploads **daily study durations only—never book titles, filenames, or note contents**—and lets you leave and wipe server entries anytime.

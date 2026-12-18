@@ -1,8 +1,8 @@
-# Plugin API v1.2 Complete Specification
+# Plugin API v1.3 Complete Specification
 
-Complete reference for plugin authors and AI coding agents: `manifest.json` rules, all 8 active runnable contribution domains, reserved manifest fields, `stdio` / `local-http` wire framing, `configSchema`, all 25 exact permission keys, and a minimal copy-pasteable plugin template.
+Complete reference for plugin authors and AI coding agents: `manifest.json` rules, all 8 active runnable contribution domains (including the **v1.3 Open Media Plugin spec**), reserved manifest fields, `stdio` / `local-http` wire framing, `configSchema`, all 25 exact permission keys, and a minimal copy-pasteable plugin template.
 
-> Applies to **Plugin API `1.2`** (backward-compatible with `1.0` & `1.1` · **KineX 0.1.0-beta.8+** · Package: `.kxplugin` ZIP)
+> Applies to **Plugin API `1.3`** (backward-compatible with `1.0`, `1.1`, & `1.2` · **KineX 0.1.3+** · Package: `.kxplugin` ZIP)
 > Single-file machine-dense spec for AI Coding Agents: [`/developers/llms.txt`](../llms.txt).
 
 <a id="manifest"></a>
@@ -13,14 +13,14 @@ Every `.kxplugin` archive must place `manifest.json` (`<= 256 KiB`) at the root.
 ```json
 {
   "manifestVersion": 1,
-  "apiVersion": "1.2",
+  "apiVersion": "1.3",
   "id": "com.example.my-kinex-plugin",
   "name": "My KineX Extension",
   "version": "1.0.0",
   "description": "One-sentence summary of what this plugin does",
   "author": "Developer Name",
   "license": "MIT",
-  "minKinexVersion": "0.1.0-beta.8",
+  "minKinexVersion": "0.1.3",
   "platforms": ["windows", "macos"],
   "runtime": {
     "kind": "stdio",
@@ -50,7 +50,7 @@ Every `.kxplugin` archive must place `manifest.json` (`<= 256 KiB`) at the root.
 
 ### `stdio` & `local-http` Wire Framing
 
-1. **Request / Response**: KineX writes one JSON object to `stdin` and closes the stream (EOF), then reads `stdout`. For `local-http`, KineX sends HTTP `POST` with `Content-Type: application/json` and `X-KineX-Plugin-Api: 1.2`.
+1. **Request / Response**: KineX writes one JSON object to `stdin` and closes the stream (EOF), then reads `stdout`. For `local-http`, KineX sends HTTP `POST` with `Content-Type: application/json` and `X-KineX-Plugin-Api: 1.3`.
 2. **Formatting & Logs**: `stdout` accepts both single-line compact JSON and pretty-printed multi-line JSON. Write debug logs to `stderr` (only surfaced on non-zero exit).
 3. **Response Byte Caps**: `readAloudProviders` up to **12 MiB**, `contentImporters` & `contentExporters` up to **8 MiB**, `mediaSubtitles` up to **4 MiB**, and all other JSON queries (`searchProviders`, `lookupProviders`, `mediaSources`) up to **512 KiB**.
 4. **Windows `stdin` Warning**: Child process pipes on Windows are non-blocking. **NEVER call `fs.readFileSync(0, 'utf8')`** in Node.js adapters (it fails with `EAGAIN`). Always read asynchronously:
@@ -112,8 +112,8 @@ KineX renders a native settings form from `configSchema.properties` under **Sett
 | `contentImporters` | v1.0 / **v1.2** | `content.import` | Material Sidebar **`+` Import** menu |
 | `lookupProviders` | **v1.2** | `reader.lookup.register` | Reader selection popup **Look Up** action (inline card with provider switcher + Web Dictionary button) |
 | `searchProviders` | v1.1 | `ai.search.register` | **AI Chat** multi-track web search |
-| `mediaSources` | v1.1 | `media.source.register` | Course URL import & native media playback |
-| `mediaSubtitles` | v1.1 | `media.subtitles.register` | Media Player external subtitles & transcription panel |
+| `mediaSources` | v1.1 / **v1.3** | `media.source.register` | Open/private media URL resolver, cover art, isolated auth session, quality & entitlement negotiation, companion playback |
+| `mediaSubtitles` | v1.1 / **v1.3** | `media.subtitles.register` | Media Player Companion Sidebar (**Subtitles**) one-click external subtitle lookup & local transcription |
 
 > **Other & Reserved Manifest Fields**:
 > - `oauth` (`auth.oauth`): Configures standard OAuth 2.0 + PKCE browser login returning to `kinex://plugin-auth/<pluginId>`.
@@ -257,7 +257,20 @@ KineX renders a native settings form from `configSchema.properties` under **Sett
 }
 ```
 
-### G. Private Media Connectors (`mediaSources` · v1.1)
+### G. Open Media Sources (`mediaSources` · v1.3)
+
+Plugin API `1.3` upgrades media connectors into the **Open Media Plugin Specification**, decoupling playback transport, cover art resolution, isolated session state, quality switching, entitlement negotiation, and subtitle track discovery into user-installed plugins while keeping the KineX host on an official compliance baseline.
+
+- **Request Actions (`action`)**: `"resolveMetadata"` (title, cover, duration, qualities, subtitle tracks), `"resolvePlayback"` (active transport, optionally passing `preferredQualityId`), `"checkAuth"` (probe isolated session or OAuth entitlement state), `"logout"` (sign out and clear plugin session).
+- **Response Fields (`kinex.media-source.v1` · cap `<= 512 KiB`)**:
+  - `playback`: `stream` (`streamUrl` + `mimeType` + optional `headers`), `embed-iframe` (`embedUrl`), or `webview-page` (`pageUrl` + `partitionScope: "plugin-isolated"` + optional `bridgeProfile`: `"standard-media-v1"` / `"standard-media-v2"` / `"none"`; requires `reader.webview.partition` / `reader.webview.bridge` and must omit `"ios"` from `platforms`).
+  - `auth` (optional): `status` (`"anonymous"` / `"logged-in"` / `"vip-entitled"` / `"expired"`), `displayName` (`<= 64`), `tierLabel` (`<= 48`), `loginUrl` (must be `https:` and match `allowedHosts`).
+  - `qualities` (max `16`): `{ id (<=32), label (<=48), entitlement: "free" | "login-required" | "paid-or-vip", active? }`; switching quality re-queries `resolvePlayback` with `preferredQualityId`.
+  - `subtitleTracks` (max `32`): `{ id (<=48), lang (<=24), label (<=64), source: "official" | "auto-generated" | "community" }`; surfaced in the player's **288px Companion Sidebar (Subtitles tab)**.
+  - `entitlementRequired` (optional): `"none"` / `"login"` / `"paid-or-vip"`.
+- **Compliance & Security Guardrails**: Every returned `coverUrl`, `streamUrl`, `embedUrl`, `pageUrl`, and `auth.loginUrl` must match declared `allowedHosts` (`auth.loginUrl` requires `https:`); `webview-page` runs inside an isolated plugin partition (auto-wiped on plugin uninstall), or authenticates via standard OAuth 2.0 + PKCE.
+
+#### LAN Private Media Example (v1.1 Compatible)
 
 ```json
 // Request (action: "resolveMetadata" | "resolvePlayback")
@@ -274,7 +287,9 @@ KineX renders a native settings form from `configSchema.properties` under **Sett
 }
 ```
 
-### H. External Subtitles & OAuth PKCE (`mediaSubtitles` / `oauth` · v1.1)
+### H. External Subtitles & Companion Sidebar (`mediaSubtitles` / `oauth` · v1.1 / v1.3)
+
+Plugins declaring `media.subtitles.register` surface directly inside the online video player's **288px Companion Sidebar (Subtitles tab)** for one-click `url-lookup`, `local-transcribe`, or `file-import`:
 
 ```json
 // Request

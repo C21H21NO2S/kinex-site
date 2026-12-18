@@ -1,100 +1,102 @@
 # AI Study, Chat & Learning Path
 
-Embed AI directly into reading and active recall: source-grounded citations, `.kxa` encrypted anti-spoiler quizzes, 2-host Audio Overviews, Cross-Material Mastery Graphs, 3-track Web Chat, DAG Roadmaps, Local MCP, LAN AI Relay, and billing analytics.
+Embed AI directly into reading and active recall: source-grounded citations, encrypted `.kxa` anti-spoiler self-tests, two-host Audio Overviews, Cross-Material Mastery Graphs, 3-track Web Chat, visual DAG Learning Paths, Local MCP collaboration, LAN AI Relay, and transparent usage billing.
 
-> `0.1.0-beta.8` upgrades the AI workspace with flexible channel routing (BYOK API keys, local Ollama/vLLM, plugins, and Local MCP), calibrated token/cost tracking, and mobile LAN AI Relay. The AI workspace (BYOK, local models, AI Study, Chat, Roadmap, Local MCP, and LAN Relay) and extension plugins are **subscription features** (open during the active beta period).
+> The AI workspace connects your own API keys (BYOK), local models such as Ollama or vLLM, extension plugins, and Local MCP assistants, complete with mobile LAN AI Relay. AI Study, AI Chat, Learning Paths, Local MCP, LAN Relay, and plugins are **subscription features** (unlocked during active public beta windows).
 
 <div class="gd-callout info">
-  <strong>Note on AI Translation in 0.1.0-beta.8</strong>
-  <span>KineX is currently re-architecting the <strong>AI Translation</strong> engine and side-by-side bilingual reader UX. Translation UI entries are temporarily hidden in this release until the rework is ready.</span>
+  <strong>Note on AI Translation</strong>
+  <span>KineX is currently rebuilding the <strong>AI Translation</strong> engine and side-by-side bilingual reading experience. Translation UI entries remain hidden until the upgraded engine is ready.</span>
 </div>
 
+### Opening AI Panels Across Desktop & Mobile
+
+AI Study, AI Chat, and Learning Path panels all switch freely among **docked sidebar**, **in-app floating window**, and **detached OS window** modes (double-click any panel divider to reset default width).
+
+| Panel Action | macOS | Windows | Phone & Tablet Gesture |
+| :--- | :--- | :--- | :--- |
+| **Open AI Study** | `⌥S` | `Alt+S` | **Right → Left swipe** on a reading page (or swipe left from the **upper-right edge** anywhere) |
+| **Open Global AI Chat** | `⌘⇧L` | `Ctrl+Shift+L` | Switch to the **AI Chat** tab in the unified AI drawer, or launch directly from Home |
+| **Open Learning Path** | `⌥P` | `Alt+P` | Right-click or long-press blank whiteboard canvas › **Generate Learning Path** |
+| **Send Prompt / New Line** | `↩` / `⇧↩` | `Enter` / `Shift+Enter` | Tap the send button beside the composer |
+
 <a id="ai-study"></a>
-## 1. AI Study: Companion, Anti-Spoiler Quiz, 5 Summaries & Thematic Reading
+## 1. AI Study: Companion, Anti-Spoiler Quizzes, 5 Summaries & Thematic Reading
 
 ![AI Study panel showing cascade model picker, Push to MCP button, Companion Guide, and Self-Test quiz](assets/en/p22-ai-study.webp)
 
-*Open **AI Study** from the top header (on mobile reader views, **1-finger / 2-finger swipe left to open and swipe right to close**, or tap the scrim) and switch between docked sidebar, floating mini-window, or detached OS window (shows a **Return to Roadmap** bar when launched from a Learning Path node). Press `Enter` to submit directly in In-Text Q&A, Thematic Reading, and Push to MCP inputs.*
+*Switch scope between **`This Chapter / Whole Book`** and toggle **`Follow Reading / Locked`** in the header. Run single-pass combos (**Guide + Quiz** or **Summary + Guide + Quiz**) so one document read powers multiple outputs without extra token cost.*
 
-- **Scope, Chapter Lock & Joint Runs**: Toggle **`This Chapter / Whole Book`** and **`Follow Reading / Locked`** in the header. Run single-read combos (**Guide + Quiz** or **Summary + Guide + Quiz**) to share one document read and cut token usage.
-
-| Main Tab | Key Capabilities |
+| Main Tab | Core Capabilities |
 | :--- | :--- |
-| **Companion (Guide · Self-Test · Q&A)** | **Guide**: Focus points, pitfalls, and framework cards with clickable `[n]` reader citations.<br/>**Self-Test**: **L1 Concept / L2 Logic / L3 Transfer** questions across **Starter / Standard / Deep** difficulty (Starter skips L3). Switching questions auto-saves drafts as `paused`; multi-round Socratic grading provides weighted rubrics, Round-2 binary scaffolds, Round-3 cloze scaffolds, progressive hints, Compact mode, and cleanup tools. Unrevealed keys stay encrypted in **`.kxa` anti-spoiler vaults** (physically blocked from whiteboard push until unlocked).<br/>**In-Text Q&A**: 3 toggles—**Learning Guide Mode**, **Allow Background Knowledge**, and **Spoiler-Free Reading Progress Mode** (physically truncates unread chapters before sending). |
-| **Summary (5 Formats + Audio Overview)** | Choose **Hierarchical Outline (with inline Mindmap toggle)**, **Briefing**, **FAQ** (1-click export to FSRS), **Timeline**, and **Audio Overview**. **Audio Overview** reuses existing summaries (~85%–95% fewer tokens) for a 2-speaker podcast dialogue (`0.8×–1.5×` speed, chapter chips, and **Interrupt to Ask**). |
-| **Thematic Reading & Mastery Graph** | Synthesizes across selected docs & transcripts into **Consensus / Conflict / Complement / Evolution** claims (honestly listing unmentioned sources). Built-in **Cross-Material Mastery Graph** scans public verdicts (never decrypts `.kxa`) to surface weak (`<60%`), developing, mastered, and due-for-retest concepts—push up to **16 weak concepts to FSRS** or project to the board. |
-| **AI Chapters** | Generates non-invasive 2-level external chapters for untitled PDFs, scans, TXTs, or long lectures (**0 bytes altered, always 0.00 study points / free**). |
+| **Companion (Guide · Self-Test · Q&A)** | **Guide**: Distills key arguments, common pitfalls, and framework cards with clickable `[n]` reader anchors.<br/>**Self-Test**: **L1 Concept / L2 Logic / L3 Transfer** prompts across **Starter / Standard / Deep** difficulty. Socratic multi-round grading offers progressive hints, binary scaffolds, and cloze prompts while keeping unrevealed answer keys encrypted inside **`.kxa` anti-spoiler vaults** (physically blocked from whiteboard export until unlocked).<br/>**In-Text Q&A**: Independent toggles for **Learning Guide Mode**, **Allow Background Knowledge**, and **Spoiler-Free Reading Progress Mode** (truncates unread chapters before sending). |
+| **Summary (5 Formats + Audio Overview)** | Generate **Hierarchical Outline (with inline Mindmap view)**, **Briefing**, **FAQ** (one-click export to FSRS cards), **Timeline**, and **Audio Overview**. **Audio Overview** turns existing summaries into a two-speaker podcast (`0.8×–1.5×` speed, chapter chips, and **Interrupt to Ask**) using ~85%–95% fewer tokens than re-reading raw text. |
+| **Thematic Reading & Mastery Graph** | Synthesizes multiple books and lecture transcripts into **Consensus / Conflict / Complement / Evolution** claims (transparently noting unmentioned sources). The **Cross-Material Mastery Graph** highlights weak and due-for-retest concepts across the theme—push weak concepts straight into FSRS or project the graph onto your whiteboard. |
+| **AI Chapters** | Creates non-invasive 2-level external TOCs for untitled scanned PDFs, plain TXTs, or long lectures (**alters 0 bytes of your original file and always costs 0.00 study points**). |
 
 <details class="gd-fold">
-<summary>Expand: Anti-Cheat Guard, Study Points Economy & Version History</summary>
+<summary>Expand: Local Anti-Copy Guard, Study Points Economy & Version History</summary>
 <div class="gd-fold-body">
 
-- **Anti-Cheat & Isolation**: Verbatim copy-paste replies (5-gram overlap `≥65%`) are blocked locally at zero token cost. Learner submissions are wrapped against prompt injection, and `.kxa` vaults remain isolated from MCP and exports.
-- **Study Points Economy** (`1.00 pt` = 25 min focused study; overdraft floor `-3.00 pts`):
-  - **External Chapters**: Free (`0.00 pts`).
-  - **Summaries**: Tiered `-1.00` to `-3.00 pts` (`~1/3` rate for media; bidirectional chapter/book dedup); **Thematic Reading** refunds `0` if evidence is insufficient, else `0.08–0.25 pts`.
-  - **Quiz Rewards**: Passing (`≥60` / `≥75` / `≥90`) awards `+0.04` to `+0.12 pts` (daily cap = `min(2.50, 50% of today's non-AI points)`).
-  - **Peek Policy**: Peeking before **`3` genuine attempts** costs `-0.20 pts` and forfeits rewards for that question; peeking after `≥3` attempts is free and starts a **24h delayed retest unlock** (`≥85` restores rewards).
-- **Study Version History**: Tracks up to **12 versions per key** (plus pinned snapshots) across Composite and Single-Module histories with side-by-side preview and right-click cherry-picking; press `Enter` to save/rename and `Esc` to cancel or close.
+- **Anti-Copy & Vault Isolation**: Verbatim copy-pasted quiz answers are caught locally at zero token cost so you summarize in your own words; `.kxa` vaults and credentials remain physically inaccessible to MCP tools and exports.
+- **Study Points Rules** (`1.00 pt` per 25 effective study minutes; `-3.00 pts` overdraft buffer):
+  - **External Chapters**: Always `0.00 pts`; **Summaries** scale by length (media transcripts enjoy ~1/3 rates with chapter/book deduplication);
+  - **Quiz Rewards**: Passing grades (`≥60 / ≥75 / ≥90`) earn `+0.04` to `+0.12 pts` by difficulty;
+  - **Answer Peek Guard**: Peeking before 3 genuine attempts deducts `0.20 pts` and forfeits rewards on that question; after 3 attempts, peeking is free and starts a 24-hour retest timer.
+- **Study Version History**: Keeps up to 12 versions per module (plus pinned snapshots) for side-by-side comparison or right-click cherry-picking of individual takeaways, questions, or mind-map branches.
 
 </div></details>
 
 <a id="ai-chat"></a>
-## 2. AI Chat: Global Launcher, 4 Personas, 3-Track Search & Citation Rebinding
+## 2. AI Chat: 4 Personas, 3-Track Web Search & Citation Rebinding
 
 ![AI Chat workspace with pinnable history sidebar, pinned source chip, and grounded citations](assets/en/p23-ai-chat.webp)
 
-*Launch AI Chat inside any theme or globally from Home (`Ctrl+Shift+L`) as a docked sidebar, floating window, or detached OS window.*
+*Chat inside any reading theme or open AI Chat globally from Home via `⌘⇧L` (macOS) / `Ctrl+Shift+L` (Windows).*
 
-- **4 Personas**: `Standard`, `Concise`, `Socratic Tutor`, and `Roadmap Mentor`.
-- **Drag-to-Attach & Context Hygiene**: Drop theme materials or local files (50+ text/code formats + PDF/EPUB/HTML/MOBI/AZW3/FB2, up to 80,000 chars/attachment). Distinguish **Context Packs**, **Pinned (multi-turn)**, and **This Turn** chips; leverages **L0–L4 prompt caching** and manual **History Compression Checkpoints** (at `≥4` messages).
-- **3-Track Neutral Web Search** (configured via **Web Search Settings** inside Chat):
-  1. **Model-Native Search**: Gemini, Claude, Perplexity, OpenRouter, OpenAI, GLM, Qwen, Kimi, Grok, and DeepSeek Flash;
-  2. **BYOK Search / Self-Hosted / Plugins**: DeepSeek Search & Fetch (auto-fetches up to 3 pasted URLs), Tavily, Bocha, Brave Search, self-hosted **SearXNG** (works even under Privacy Lock on LAN), or `ai.search-provider` plugins (`2–12` results);
-  3. **External MCP Tools**: Up to 4 tool-calling rounds when enabled MCP servers are present.
-- **Citation Rebinding & Message Actions**:
-  - Right-click any `[n]` web citation to **Download Locally & Sync Rebind**—automatically upgrading citations across all Chat threads and Whiteboard cards to the offline Markdown copy;
-  - Assistant messages offer **Send to Board**, **Split into Branch Tree** (up to 10 sections/8 paragraphs), **Turn Into / Add to Roadmap**, **External Relay** (copies XML + MCP URI), **Retry (`1/N`)**, text-selection excerpt/follow-up, and **Markdown Export**. Press `Enter` to send (`Shift+Enter` for newline), click **Edit** on any past user message to revise and rerun from that turn, or click **Start Clean Branch** after compressing history;
-  - The pinnable history sidebar supports dragging to resize (**double-click edge to reset width**), full-text search, `Current Theme / All / Pinned` filters, right-click actions (**Pin / Rename / Export / Delete**), and sync tombstones on delete.
+- **4 Tutor Personas**: `Standard`, `Concise`, `Socratic Tutor`, and `Roadmap Mentor`.
+- **Drag-to-Attach Multi-Format Context**: Drop materials from the left sidebar, attach your current reading page, or drop local documents and source code files; context chips distinguish **Pinned (multi-turn)** vs. **This Turn**, backed by layered prompt caching and one-click **Compress History** checkpoints.
+- **3-Track Web Search** (configured inside **Web Search Settings**):
+  1. **Model-Native Search**: Built-in web grounding on supported cloud models;
+  2. **BYOK / Self-Hosted / Search Plugins**: DeepSeek Search & Fetch (auto-fetches pasted URLs), Tavily, Bocha, Brave Search, LAN-hosted **SearXNG**, or scholarly search plugins;
+  3. **External MCP Tools**: Multi-round tool queries when external MCP servers are enabled.
+- **One-Click Offline Citation Rebinding & Tree Splitting**:
+  - Click any `[n]` citation badge to jump to the exact passage; **right-click a web citation** → **Download Locally & Sync Rebind** to upgrade every matching URL across Chat threads and Whiteboard cards into an offline Markdown material;
+  - Turn any assistant reply into a whiteboard card, **Split into Branch Tree**, convert into a Learning Path, or export clean Markdown.
 
 <a id="ai-roadmap"></a>
-## 3. AI Learning Path Whiteboard (DAG Roadmaps)
+## 3. AI Learning Paths: Prerequisite DAGs, Evidence Scoring & Diagnostic Skip
 
 ![Whiteboard Learning Path drawer paired with projected roadmap card tree](assets/en/p24-ai-roadmap.webp)
 
-*Right-click empty canvas → **Generate Learning Path** (or seed from a card or book TOC) to create a prerequisite DAG tree.*
+*Right-click empty whiteboard canvas › **Generate Learning Path** (or seed from existing cards or a book TOC) to map prerequisites and recommended readings onto a visual knowledge tree.*
 
-- **Intake Form & Background Runs**: Choose **`System Learning / Book Guide / Project Sprint`**, 4 backgrounds, 3 depth levels, 7 resource types, **Dual-Axis Language Policy** (explanation language × 5 resource-search language presets + auto-detection), weekly hours, and up to **4 AI clarifying questions**; minimize progress to the bottom-right pill anytime.
-- **5 Node States & Anti-Cheat Scoring**: `Not Started`, `In Progress`, `Completed`, `Mastered`, `Skipped`. **Manual Complete grants `0` mastery points**—real mastery comes from **Sync Reading Progress** (up to 60 pts), **AI Study Quizzes**, or **Harvesting FSRS Flashcards**.
-- **3-Question Diagnostic Skip & Protected Diff Replan**: Verify prior knowledge via 3 targeted AI questions (`≥2/3` awards verified mastery) or skip with zero mastery; **Diff Replan** locks completed, mastered, skipped, and user-edited nodes, previewing `+N/~N/-N` deltas with `Ctrl+Z` undo.
-- **Material Binding, Supplements & I/O**: Bind from `Current Theme`, `Other Themes`, or `Local Files` (import or path-link, optionally placing sub-cards on the board; downloaded recommended URLs auto-bind; book cards link directly to **Douban / OpenLibrary / Google / Baidu / Bing** or the built-in Web Reader). Card context menus offer **11 Roadmap actions** + `kinex://roadmap/...` links. Like AI Study and Chat, the Roadmap panel supports **docked / floating mini-window / standalone OS window** modes plus a pinnable searchable left **Roadmap List** (double-click divider to reset width), providing **`Now / Next / Later`**, **`All Nodes`**, and **`Weekly Schedule`** views plus **Markdown / OPML 2.0 / JSON** export and cycle-checked JSON import.
+- **Guided Intake & Background Runs**: Pick **`System Learning / Book Guide / Project Sprint`**, prior background, depth, and dual-axis language preferences (explanation language × search-resource languages), minimizing generation to the bottom-right pill anytime.
+- **Evidence-Backed Mastery & 3-Question Diagnostic Skip**: Nodes progress across `Not Started / In Progress / Completed / Mastered / Skipped`. Manually clicking Complete awards `0` mastery points—real mastery comes from **synced reading progress**, **AI Study quizzes**, or **harvested FSRS flashcards**. Already know a topic? Run a **3-Question Diagnostic Skip** (`≥2/3` correct awards verified mastery).
+- **Protected Diff Replanning**: Updating your goal locks completed, mastered, skipped, and user-edited nodes automatically, previewing additions/edits before applying in a single undoable step (`⌘Z` / `Ctrl+Z`), with **`Now · Next · Later`**, **`All Nodes`**, and **`Weekly Schedule`** views plus Markdown / OPML / JSON import & export.
 
 <a id="mcp-inbox"></a>
-## 4. Local MCP Dispatch, AI Inbox, LAN Relay & On-Device Mobile AI
+## 4. Local MCP Collaboration, AI Inbox & LAN AI Relay
 
 ![AI Inbox listing pending external agent proposals grouped by book and chapter](assets/en/p26-mcp-inbox.webp)
 
-### Connect Your Local MCP Assistants (11 One-Click + Generic HTTP)
+### One-Click Setup for 11 Assistants + Universal HTTP Clients
 
-1. Enable **Local MCP Server** under **Settings → AI & Agent** (`http://127.0.0.1:45129/mcp`, desktop & Android Termux; per-client `read-only` / `read-propose` / `trusted-direct` scopes; `.kxa` vaults and Keychain remain physically inaccessible);
-2. **11 One-Click Clients**: Auto-detects **Cursor, Claude Desktop, VS Code, Windsurf, Antigravity, Claude Code, Codex CLI, Gemini CLI, OpenCode, OpenClaw, and Hermes Agent**, backing up existing configs (`*.kinex.bak`) before writing;
-3. **TRAE, Cherry Studio, Zed, Cline & Custom HTTP**: Copy the standard **Streamable HTTP** JSON snippet and per-client Bearer Token from **Advanced & Manual Setup**.
+1. Enable **Local MCP Server** under **Settings › AI & Agent** (binds strictly to loopback `http://127.0.0.1:45129/mcp` with per-client `read-only` / `read-propose` / `trusted-direct` scopes);
+2. **11 Native One-Click Clients**: Auto-detects **Cursor, Claude Desktop, VS Code, Windsurf, Antigravity, Claude Code, Codex CLI, Gemini CLI, OpenCode, OpenClaw**, and **Hermes Agent**, backing up existing configs before writing;
+3. **TRAE, Cherry Studio, Zed, Cline & Custom HTTP**: Paste the standard **Streamable HTTP** JSON snippet and per-client Bearer Token from **Advanced & Manual Setup**.
 
 ![Push Task to Local MCP dialog showing scope selector and preset tasks](assets/en/p26b-mcp-dispatch.webp)
 
-*Switch scopes (`Chapter / Whole book / Multi-material`) and pick from 10 task presets (2 combos + 8 singles) before copying the prompt.*
+*Click **Push to MCP** in AI Study, pick a scope and task preset, and paste the prompt into your external assistant. Proposed whiteboard trees, flashcards, chapters, and curated research packs arrive in **AI Inbox** with automatic quote-anchor verification—click **Apply** to place them cleanly with full `⌘Z` / `Ctrl+Z` undo.*
 
-### AI Inbox Verification, LAN AI Relay & On-Device Mobile AI
-
-- **AI Inbox**: Filter `Pending / All` across 6 category tabs (≤200 items/proposal, 30-day pending expiry), inspect anchor verification badges (`verified` vs. `unverified`), and click **Apply** (`Ctrl+Z` undoable).
-- **LAN AI Relay**: Share desktop API or Plugin channels with mobile devices on the same Wi-Fi (configurable max concurrency `1–4`, per-device daily cap `5–1000`, per-channel toggles, and zero-traffic local `contentHash` material reuse—API keys never leave desktop).
-- **Mobile On-Device AI**: Android supports Termux local MCP/Ollama/llama.cpp and **Gemini Nano** on supported devices; iOS supports **Apple Foundation Models** and **Apple Shortcuts `x-callback-url`** bidirectional callbacks.
+- **LAN AI Relay & On-Device Mobile AI**: Share desktop local models or API channels with phones and tablets over the same Wi-Fi (API keys never leave your computer, and matching files reuse content hashes with zero upload traffic); mobile builds also support Android Termux / Gemini Nano and iOS Apple Foundation Models / Apple Shortcuts.
 
 <div class="gd-signpost">
   <div>
     <small>LOCAL MCP & PLUGINS · DEVELOPERS</small>
-    <strong>Connect 11 one-click assistants or TRAE / HTTP MCP clients</strong>
-    <p>See the full 11-client one-click matrix, TRAE/Cherry Studio HTTP snippets, all 23 MCP tools, and Plugin API v1.2 docs.</p>
+    <strong>Explore the 11-client setup matrix, HTTP snippets, and all 23 MCP tools</strong>
+    <p>Visit the Developers Hub for Streamable HTTP configurations, complete 23-tool schemas, and Plugin API v1.3 documentation.</p>
   </div>
   <a class="gd-btn" href="../../developers/mcp/">Open Local MCP & API Docs →</a>
 </div>
@@ -104,10 +106,8 @@ Embed AI directly into reading and active recall: source-grounded citations, `.k
 
 ![Settings -> AI & Agent showing routing slots, providers, pricing sync, and daily usage ledger](assets/en/p25-ai-settings.webp)
 
-*Control default model routing, context budgets, privacy boundaries, quota monitoring, and cost tracking under **Settings → AI & Agent**:*
+*Manage model routing, privacy guardrails, and cost transparency under **Settings › AI & Agent**:*
 
-- **Default Model Routing Slots**: Schema separates **AI Study Primary**, **Chapter & Term Scan**, and **AI Translation** (`AI Translation` UI slot is temporarily hidden in `0.1.0-beta.8`; panel headers also let you pick any model & reasoning effort ad hoc).
-- **Endpoints, Presets & Extension Rate Guard**: 7 quick presets, 3 protocols (`OpenAI-compatible / Anthropic / Gemini`), and 7 context-window presets (measured in *Harry Potter 1* volumes). External inference plugins unlock **3 Rate-Guard presets** (`Conservative / Balanced / Relaxed`) with countdown/override controls.
-- **Context Budget & Grounding**: Choose **Dynamic (60–70% sweet spot) / Model Max / Fixed Cap** (`128K/256K/512K` or custom) and **Strict Evidence (default)** vs. **Evidence + Background Synthesis**, plus concise short titles.
-- **Keychain, Privacy Lock & Sync**: Keys live in your OS Keychain; **Local/LAN Privacy Lock** blocks all public APIs, remote pricing/FX, remote web search, and remote MCP; optional **E2EE API Key Sync** (off by default) and zero-secret JSON profile export/import.
-- **Quota Monitor & Billing Dashboard**: Check live balances for **OpenRouter, DeepSeek, SiliconFlow, Moonshot (Kimi)**, generic **One-API/New-API** relays, rate-limit headers, and plugin quotas (with a 5-stage top-bar ring). Sync pricing from **OpenRouter / models.dev / LiteLLM** or custom URLs with 24h FX calibration (`USD`/`CNY`), and inspect a 6×7 calendar, **Knowledge Yield** badge, module/14-day insights, full-year heatmap, 180-day receipt ledger, and 5 scoped clear actions.
+- **Provider Templates & Context Budgets**: Built-in presets for DeepSeek, OpenAI, Anthropic, Gemini, OpenRouter, Ollama, and custom endpoints; automatically sizes context windows to each model's sweet spot and switches between **Strict Source Evidence (default)** and **Evidence + Background Knowledge**.
+- **Secure Local Storage & Offline Privacy Lock**: Credentials live in encrypted device storage (with optional `KX2` E2EE sync or zero-secret JSON profile export); enabling **Offline / LAN Privacy Lock** blocks every public internet request so only local and LAN models can run.
+- **Live Balance Monitor & 180-Day Usage Ledger**: Check live balances across OpenRouter, DeepSeek, SiliconFlow, Moonshot (Kimi), and One-API/New-API relays, auto-sync model pricing and FX rates, and review token/cost analytics across a monthly calendar, module breakdown, and full-year heatmap.

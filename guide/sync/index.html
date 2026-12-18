@@ -3,12 +3,12 @@
      `npm run guide`. -->
 <html lang="zh-CN" class="legal guide" data-lang="zh" data-theme="dark"
   data-title-zh="工作空间、同步与备份恢复 — KineX 使用手册" data-title-en="Workspace, Sync & Backup — KineX Guide"
-  data-desc-zh="本地工作空间文件夹与 JSON/AI-Study 镜像、KineX 实时同步/S3/WebDAV、零配置局域网直连、压缩包备份与数据历史。" data-desc-en="Desktop workspace folders & JSON mirrors, KineX Sync/S3/WebDAV, zero-config LAN sync, archive backups, and Data History.">
+  data-desc-zh="桌面本地工作空间文件夹、端到端加密云同步（S3 / 腾讯云 COS / 阿里云 OSS / WebDAV）、零配置局域网直连、压缩包备份与 7 级数据历史。" data-desc-en="Desktop workspace folders, E2EE cloud sync (S3 / Tencent COS / Alibaba OSS / WebDAV), zero-config LAN sync, archive backups, and 7-tier Data History.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>工作空间、同步与备份恢复 — KineX 使用手册</title>
-<meta name="description" content="本地工作空间文件夹与 JSON/AI-Study 镜像、KineX 实时同步/S3/WebDAV、零配置局域网直连、压缩包备份与数据历史。">
+<meta name="description" content="桌面本地工作空间文件夹、端到端加密云同步（S3 / 腾讯云 COS / 阿里云 OSS / WebDAV）、零配置局域网直连、压缩包备份与 7 级数据历史。">
 <meta name="theme-color" content="#262626" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#EFEFEF" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://kinexnote.com/guide/sync/">
@@ -75,13 +75,13 @@
         <li data-nav-item><a href="./" aria-current="page"><i>07</i><span>工作空间、同步与备份恢复</span></a></li>
         <li data-nav-item><a href="../settings/"><i>08</i><span>账号、设置、快捷键与 FAQ</span></a></li>
       </ol>
-      <a class="gd-side-link" href="../../developers/"><strong>插件与开放接口</strong><span>扩展 KineX 能力：Plugin API v1.2 与本机 MCP →</span></a>
+      <a class="gd-side-link" href="../../developers/"><strong>插件与开放接口</strong><span>扩展 KineX 能力：Plugin API v1.3 与本机 MCP →</span></a>
     </div>
   </aside>
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · 使用手册 · 07</span></p>
     <h1>工作空间、同步与备份恢复</h1>
-    <p class="lg-lead gd-tag">本地桌面工作空间文件夹与可读 JSON 镜像、端到端加密云同步（S3 / WebDAV / 实时同步服务）、零配置局域网直连、<code>.kinex</code> 主题包与 <code>.zip</code> 整库备份，以及 7 级增量分层数据历史。</p>
+    <p class="lg-lead gd-tag">本地桌面工作空间文件夹与可读 JSON 镜像、端到端加密云同步（KineX 实时同步 / S3 对象存储 / WebDAV）、零配置局域网直连、<code>.kinex</code> 主题包与 <code>.zip</code> 整库备份，以及 7 级分层数据历史。</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -96,201 +96,199 @@
       <li><a href="./" aria-current="page"><i>07</i><span>工作空间、同步与备份恢复</span></a></li>
       <li><a href="../settings/"><i>08</i><span>账号、设置、快捷键与 FAQ</span></a></li>
     </ol>
-    <a class="gd-mob-cross" href="../../developers/">扩展 KineX 能力：Plugin API v1.2 与本机 MCP →</a>
+    <a class="gd-mob-cross" href="../../developers/">扩展 KineX 能力：Plugin API v1.3 与本机 MCP →</a>
   </details>
   <nav class="toc gd-ontoc" aria-label="本页目录">
     <h2>本页目录</h2>
     <ol>
         <li><a href="#workspace-sync"><i>01</i><span>本地工作空间文件夹与多工作空间管理</span></a></li>
-        <li><a href="#sync"><i>02</i><span>端到端加密云同步、WebDAV 与零配置局域网互传</span></a></li>
-        <li><a href="#self-hosted-sync"><i>03</i><span>自建 Docker 同步服务（暂不开放）</span></a></li>
-        <li><a href="#backup"><i>04</i><span>导出、备份与数据历史（7 级增量快照）</span></a></li>
+        <li><a href="#sync"><i>02</i><span>端到端加密云同步、S3 / WebDAV 与局域网直连</span></a></li>
+        <li><a href="#self-hosted-sync"><i>03</i><span>自建 Docker 同步服务（暂未开放）</span></a></li>
+        <li><a href="#backup"><i>04</i><span>备份归档与七级增量数据历史</span></a></li>
     </ol>
   </nav>
   <div class="lg-body">
 
     <section id="workspace-sync">
       <h2><span class="no">01</span><span class="h2-txt">本地工作空间文件夹与多工作空间管理</span></h2>
-<p>一个 <strong>工作空间</strong>（即早期版本中的「资料库」）保存一整套阅读主题、素材、白板、闪卡与学习记录。桌面端支持将工作空间挂载到电脑上的任意本机文件夹；<strong>手机与平板目前为单工作空间</strong>，通过同步与桌面端打通。</p>
+<p>一个 <strong>工作空间</strong> 保存一整套阅读主题、素材、白板、闪卡与学习记录。桌面端可将工作空间挂载到本机磁盘上的任意目录并自由创建、切换多个工作空间；<strong>手机与平板端采用单工作空间设计</strong>，通过加密同步或局域网直连与电脑无缝协同。</p>
 <ul>
-<li><strong>文件夹目录结构与可读 JSON 镜像</strong>：
+<li><strong>目录结构与可读 JSON 镜像</strong>：
 <ul>
-<li><code>Themes/&lt;主题名&gt;/</code>：按主题归档的原素材、<code>Notes.json</code>（笔记文字版）与 <code>AI-Study.json</code>（AI 研学归档，超 1 MB 自动分拆）；</li>
-<li><code>Flashcards/&lt;主题名&gt;.json</code>：闪卡可读文字版；</li>
-<li><code>.kinex/</code>：内部索引、检查点历史（<code>history/</code>）、本地历史与 <strong><code>.kinex/trash</code> 30 天回收站</strong>（误删材料可在 <strong>设置 → 数据 → 回收站</strong> 放回并恢复高亮与白板关联）。</li>
-<li><em>提示</em>：可读 JSON 文件仅供外部查看或 Git 追踪，<strong>外部修改不会写回 KineX</strong>，且仅复制这些可读文件不能代替完整备份。</li>
+<li><code>Themes/&lt;主题名&gt;/</code>：按主题存放原始素材、<code>Notes.json</code>（可读笔记镜像）与 <code>AI-Study.json</code>（AI 研学归档）；</li>
+<li><code>Flashcards/&lt;主题名&gt;.json</code>：闪卡可读文字镜像；</li>
+<li><code>.kinex/</code>：内部索引、快照历史（<code>history/</code>）与 <strong><code>.kinex/trash</code> 30 天回收站</strong>（误删素材可在 <strong>设置 › 数据 › 回收站</strong> 一键放回并完整恢复高亮与白板关联）。</li>
+<li><em>注意</em>：可读 JSON 文件仅供外部查阅或版本对比，<strong>外部直接修改 JSON 不会反向写回 KineX</strong>，仅拷贝 JSON 也不能替代整库备份。</li>
 </ul>
 </li>
-<li><strong>严禁放入第三方网盘同步目录</strong>：OneDrive、Dropbox、iCloud 云盘、Google 云端硬盘、百度网盘、坚果云、阿里云盘、夸克网盘、Syncthing、Resilio Sync 等 <strong>20+ 实时网盘同步工具</strong> 会在 KineX 读写时替换文件导致损坏，系统检测到此类目录会主动拦截并停用保护；请使用本机磁盘目录，跨设备请用 KineX 自带同步（只读增量备份工具如 Kopia / restic 不受限制）。</li>
-<li><strong>新建、打开、切换、钉住与移除</strong>：在 <strong>设置 → 数据 → 工作空间</strong> 管理——首次建库会把当前内容存入文件夹，之后新建均从空白开始；不同工作空间在本机独立存储，切换只需一两秒；常用工作空间可「钉住」置顶；桌面安装版在「移除记录」时可选是否 <strong>同时删除这台电脑上的本机缓存数据（原文件夹与材料不动）</strong>。</li>
-<li><strong>自动保存时机与启动恢复弹窗</strong>：停手约 <code>2 分钟</code> 自动保存进文件夹（两次至少隔 <code>15 分钟</code>），关闭 KineX 时再存一次（最多等 <code>3 秒</code>）。若打开时文件夹缺失或变动，启动会弹出 <strong>数据库恢复弹窗</strong>（可选「重试原数据库 / 重新绑定数据库 / 仅本次使用本机镜像」）。</li>
+<li><strong>切勿放入第三方实时同步网盘目录</strong>：OneDrive、Dropbox、iCloud 云盘、Google Drive、百度网盘、坚果云、阿里云盘、夸克网盘、Syncthing、Resilio Sync 等实时网盘会在 KineX 读写期间锁死或替换底层文件导致数据损坏；系统检测到此类路径会自动拦截保护。请始终将工作空间放在本机普通磁盘目录，跨设备传输请使用 KineX 内置同步（只读增量备份工具如 Kopia / restic 不受影响）。</li>
+<li><strong>自动落盘与版本选择</strong>：停手约 <code>2 分钟</code> 自动保存入磁盘，关闭软件时自动补存。若启动时检测到文件夹内存在更新版本，系统会直观列出两种安全选择：</li>
 </ul>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">「文件夹里有更新的版本」怎么选</th>
-<th style="text-align:left">操作结果</th>
+<th style="text-align:left">启动检测到「文件夹里有更新版本」</th>
+<th style="text-align:left">执行效果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>保留本机的</strong></td>
-<td style="text-align:left">这台电脑的内容存进文件夹；文件夹里原本那份进入版本历史</td>
+<td style="text-align:left">将当前电脑本机状态写入文件夹；文件夹内原版本自动转入数据历史保护</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>用文件夹的</strong></td>
-<td style="text-align:left">切换为文件夹里的内容；本机原数据自动存为「恢复前自动保护」版本历史</td>
+<td style="text-align:left">切换加载文件夹内版本；当前本机原有数据自动存为「恢复前自动保护」快照</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>稍后再说</strong></td>
-<td style="text-align:left">暂不处理，下次启动再问（决定前本机新改动暂不写入文件夹）</td>
+<td style="text-align:left">暂时维持现状并在下次启动时再询问（作出决定前暂停覆写该文件夹）</td>
 </tr>
 </tbody>
 </table></div>
     </section>
 
     <section id="sync">
-      <h2><span class="no">02</span><span class="h2-txt">端到端加密云同步、WebDAV 与零配置局域网互传</span></h2>
+      <h2><span class="no">02</span><span class="h2-txt">端到端加密云同步、S3 / WebDAV 与局域网直连</span></h2>
 <video controls preload="none" playsinline poster="../assets/v06-realtime-sync.webp">
   <source src="../assets/v06-realtime-sync-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
   <source src="../assets/v06-realtime-sync-h264.mp4" type="video/mp4">
 </video>
-<p class="gd-cap">在电脑、平板和手机之间加密同步主题、白板、素材、闪卡、阅读位置、AI 对话、研学产物（含 <code>.kxa</code>）、标签与读音词典。</p>
+<p class="gd-cap">在电脑、平板与手机之间端到端加密同步阅读主题、白板、入库素材、闪卡、阅读进度、AI 对话与研学成果（含 <code>.kxa</code>）、标签树与读音词典。</p>
 <p><img loading="lazy" decoding="async" src="../assets/p16-sync-settings.webp" alt="设置 → 同步：选择 KineX 云同步、S3 兼容存储或 WebDAV 并配置端到端加密主密码"></p>
-<p class="gd-cap">KineX 不提供官方公共云盘，资料由你存放在自有存储或局域网内；所有云端同步内容均在本地用 <code>KX2-</code> 密钥加密后再上传。</p>
-<h3>4 种同步与传输方式</h3>
+<p class="gd-cap">KineX 不托管公共明文云盘：所有数据均在本机通过你的 <code>KX2-</code> 同步密钥加密后再上传至你指定的存储服务，本机密钥安全保存在应用私有加密存储中（macOS 启动与配置同步均不会弹出系统钥匙串授权打扰）。</p>
+<h3>四种同步与跨端传输方式</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">方式</th>
-<th style="text-align:left">适用场景与细节</th>
+<th style="text-align:left">同步方式</th>
+<th style="text-align:left">兼容服务与配置要点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>KineX 同步服务（实时）</strong></td>
-<td style="text-align:left">基于 SSE 推送毫秒级改动（含实时在线设备状态与已用空间配额），支持实时与手动两种节奏。</td>
+<td style="text-align:left">毫秒级增量推送，直观显示在线设备状态与空间配额，支持实时与手动两种节奏。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>S3 兼容存储</strong></td>
-<td style="text-align:left">支持 MinIO、Cloudflare R2（自动识别 <code>auto</code>）、阿里云 OSS、七牛云、AWS S3 等，可自动推断 Region 并支持自动/启动与关闭/完全手动 3 种节奏。</td>
+<td style="text-align:left"><strong>S3 兼容对象存储</strong></td>
+<td style="text-align:left">原生适配 <strong>腾讯云 COS、阿里云 OSS、AWS S3、Cloudflare R2、七牛云 Kodo、华为云 OBS、火山引擎 TOS、百度云 BOS</strong> 及自建 <strong>MinIO / RustFS / Ceph</strong>。<br/>• <strong>智能域名识别</strong>：直接粘贴控制台访问域名即可自动拆分服务地址、区域与桶名，自动剔除粘贴密钥的首尾空白；自建 S3 提供「寻址方式」切换。<br/>• <strong>腾讯云 COS 配置建议</strong>：支持原生原子条件写入校验，请使用<strong>未开启「多 AZ」且未开启「版本控制」的标准存储桶</strong>（桌面与移动端安装版免配跨域；仅浏览器网页版直连需在 COS 跨域设置中公开 <code>ETag, x-cos-object-type, x-cos-next-append-position, Content-Range</code> 响应头）。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>WebDAV</strong></td>
-<td style="text-align:left">支持 <strong>InfiniCLOUD</strong>、NAS WebDAV 等（自动建 <code>kinex</code> 子目录；<strong>明确屏蔽坚果云</strong>，因频率限制无法稳定同步；公网地址请务必使用 <code>https://</code>）。</td>
+<td style="text-align:left"><strong>WebDAV 存储</strong></td>
+<td style="text-align:left">支持 <strong>InfiniCLOUD</strong> 与个人 NAS WebDAV（自动建立 <code>kinex</code> 子目录；因第三方高频限流机制无法满足增量同步，<strong>不支持坚果云</strong>；公网连接请使用 <code>https://</code>）。</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>局域网直连同步（零配置）</strong></td>
-<td style="text-align:left">同一 Wi-Fi 自动发现（默认端口 <code>9471</code>），可开关「作为局域网主机开放」，支持弹窗审批或 <strong>6 位 3 分钟配对码</strong>、记住设备自动重连，以及 <code>合并同步 / 主机替换本机 / 本机替换主机</code> 三种模式。此外，S3/WebDAV 下默认开启的 <strong>局域网同步加速</strong> 会优先从内网同伴设备拉取密文块并校验哈希，也可支撑跨端音视频流式播放与 AI 中继；高级区还提供仅读快照的 <strong>「局域网只读快照（Saved Cut）」</strong>。</td>
+<td style="text-align:left"><strong>零配置局域网直连</strong></td>
+<td style="text-align:left">同一 Wi-Fi 下自动发现设备，支持弹窗确认或 <strong>6 位临时配对码</strong>，提供 <code>合并同步 / 主机替换本机 / 本机替换主机</code> 三种模式。S3 / WebDAV 用户还可按需开启 <strong>局域网同步加速</strong>（macOS 默认关闭以避免非必要系统网络权限弹窗），优先从内网同伴设备高速拉取密文块并支撑跨端视频流播与 AI 中继。</td>
 </tr>
 </tbody>
 </table></div>
-<h3>分清 4 种「账号 / 密钥」与多设备加入流程</h3>
+<h3>理清四种「密钥 / 凭据」与多设备加入步骤</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
 <th style="text-align:left">名称</th>
-<th style="text-align:left">是什么</th>
+<th style="text-align:left">作用说明</th>
 <th style="text-align:left">填写位置</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>同步密钥（<code>KX2-...</code>）</strong></td>
-<td style="text-align:left">本地端到端加解密密钥（约 100 字符带校验位）</td>
-<td style="text-align:left">每台设备在 <strong>设置 → 同步</strong> 粘贴同一行密钥（丢失将无法解开旧云端资料）</td>
+<td style="text-align:left">端到端加解密主密钥（约 100 位字符，带校验）</td>
+<td style="text-align:left">每台设备在 <strong>设置 › 同步</strong> 粘贴同一串密钥（请妥善备份，遗失将无法解密旧云端密文）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>存储凭据</strong></td>
-<td style="text-align:left">S3 的 Access/Secret Key 或 WebDAV 用户名密码</td>
-<td style="text-align:left">设置 → 同步（S3 / WebDAV）</td>
+<td style="text-align:left">对象存储的 AccessKey / SecretKey 或 WebDAV 账号密码</td>
+<td style="text-align:left"><strong>设置 › 同步</strong>（S3 或 WebDAV 配置栏）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>同步服务账号</strong></td>
-<td style="text-align:left">KineX 实时同步服务的登录名与密码</td>
-<td style="text-align:left">设置 → 同步（KineX 同步服务）</td>
+<td style="text-align:left">KineX 实时同步服务的登录用户名与密码</td>
+<td style="text-align:left"><strong>设置 › 同步</strong>（KineX 同步服务）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>KineX 账号</strong></td>
-<td style="text-align:left">邮箱验证码登录，用于测试激活、反馈与排行榜</td>
-<td style="text-align:left">设置 → 账号（不保存任何学习笔记）</td>
+<td style="text-align:left">邮箱验证码登录，仅用于权益核验、设备名额与反馈</td>
+<td style="text-align:left"><strong>设置 › 账号</strong>（绝不存储任何笔记与资料）</td>
 </tr>
 </tbody>
 </table></div>
 <figure class="dg"><svg data-dg="flowchart-v2" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 794 501.6000061035156" style="max-width:794px" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="100%" id="zh-dgb28c4fca2bc883e6"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgb28c4fca2bc883e6_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgb28c4fca2bc883e6_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgb28c4fca2bc883e6_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgb28c4fca2bc883e6_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="zh-dgb28c4fca2bc883e6_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="zh-dgb28c4fca2bc883e6_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#zh-dgb28c4fca2bc883e6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_S1_S2_6" d="M368,250.8L378.333,250.8C388.667,250.8,409.333,250.8,429.333,250.8C449.333,250.8,468.667,250.8,478.333,250.8L488,250.8"></path></g><g class="edgeLabels"><g transform="translate(430, 250.8000030517578)" class="edgeLabel"><g transform="translate(-42, -12)" class="label"><g><rect height="24" width="84" y="-2" x="-2" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">上传完成后</tspan></tspan></text></g></g></g></g><g class="nodes"><g transform="translate(484, 0)" class="root"><g class="clusters"><g data-look="classic" id="S2" class="cluster"><rect height="485.5999984741211" width="294" y="8" x="8" style=""></rect><g transform="translate(122, 8)" class="cluster-label"><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">其他设备</tspan></tspan></text></g></g></g></g><g class="edgePaths"><path marker-end="url(#zh-dgb28c4fca2bc883e6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B1_B2_3" d="M155,110.1L155,115.517C155,120.933,155,131.767,155,141.933C155,152.1,155,161.6,155,166.35L155,171.1"></path><path marker-end="url(#zh-dgb28c4fca2bc883e6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B2_B3_4" d="M155,227.1L155,232.517C155,237.933,155,248.767,155,258.933C155,269.1,155,278.6,155,283.35L155,288.1"></path><path marker-end="url(#zh-dgb28c4fca2bc883e6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B3_B4_5" d="M155,344.1L155,349.517C155,354.933,155,365.767,155,375.933C155,386.1,155,395.6,155,400.35L155,405.1"></path></g><g class="edgeLabels"><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g></g><g class="nodes"><g transform="translate(155, 75.29999923706055)" id="flowchart-B1-142" class="node default"><rect height="69.5999984741211" width="178" y="-34.79999923706055" x="-89" style="" class="basic label-container"></rect><g transform="translate(0, -18.799999237060547)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">空工作空间</tspan></tspan><tspan dy="1.1em" y="1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">填同一同步目标</tspan></tspan></text></g></g></g><g transform="translate(155, 201.0999984741211)" id="flowchart-B2-143" class="node default"><rect height="52" width="240" y="-26" x="-120" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">已有密钥：加入工作空间</tspan></tspan></text></g></g></g><g transform="translate(155, 318.0999984741211)" id="flowchart-B3-145" class="node default"><rect height="52" width="217.109375" y="-26" x="-108.5546875" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">粘贴同一行</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> KX2</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> 密钥</tspan></tspan></text></g></g></g><g transform="translate(155, 435.0999984741211)" id="flowchart-B4-147" class="node default"><rect height="52" width="146" y="-26" x="-73" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">加入并下载</tspan></tspan></text></g></g></g></g></g><g transform="translate(0, 0)" class="root"><g class="clusters"><g data-look="classic" id="S1" class="cluster"><rect height="485.5999984741211" width="360" y="8" x="8" style=""></rect><g transform="translate(147, 8)" class="cluster-label"><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">第一台设备</tspan></tspan></text></g></g></g></g><g class="edgePaths"><path marker-end="url(#zh-dgb28c4fca2bc883e6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A1_A2_0" d="M188,110.1L188,115.517C188,120.933,188,131.767,188,141.933C188,152.1,188,161.6,188,166.35L188,171.1"></path><path marker-end="url(#zh-dgb28c4fca2bc883e6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A2_A3_1" d="M188,227.1L188,232.517C188,237.933,188,248.767,188,258.933C188,269.1,188,278.6,188,283.35L188,288.1"></path><path marker-end="url(#zh-dgb28c4fca2bc883e6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A3_A4_2" d="M188,344.1L188,349.517C188,354.933,188,365.767,188,375.933C188,386.1,188,395.6,188,400.35L188,405.1"></path></g><g class="edgeLabels"><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g></g><g class="nodes"><g transform="translate(188, 75.29999923706055)" id="flowchart-A1-136" class="node default"><rect height="69.5999984741211" width="193" y="-34.79999923706055" x="-96.5" style="" class="basic label-container"></rect><g transform="translate(0, -18.799999237060547)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">设置</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> →</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> 同步</tspan></tspan><tspan dy="1.1em" y="1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">选类型并测试连接</tspan></tspan></text></g></g></g><g transform="translate(188, 201.0999984741211)" id="flowchart-A2-137" class="node default"><rect height="52" width="265.109375" y="-26" x="-132.5546875" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">第一台设备：生成</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> KX2</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> 密钥</tspan></tspan></text></g></g></g><g transform="translate(188, 318.0999984741211)" id="flowchart-A3-139" class="node default"><rect height="52" width="306" y="-26" x="-153" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">把密钥存到密码管理器等安全位置</tspan></tspan></text></g></g></g><g transform="translate(188, 435.0999984741211)" id="flowchart-A4-141" class="node default"><rect height="52" width="242" y="-26" x="-121" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">开始同步并完成首次上传</tspan></tspan></text></g></g></g></g></g></g></g></g></svg></figure>
 <ul>
-<li><strong>会同步 vs 留在本机</strong>：主题、白板、入库素材、批注、闪卡、学习记录、阅读位置、标签、读音词典、OpenList 连接（不含登录令牌）与 AI 配置账单会同步；窗口分屏布局、复习工具栏偏好、文件访问授权、朗读声音选择/缓存、以及「引用原文件」的大体积视频原件仅留在本机。</li>
+<li><strong>同步范围划分</strong>：主题、白板、入库素材、高亮批注、闪卡、学习统计、阅读位置、标签树、读音词典与 AI 账单随工作空间同步；窗口分屏比例、复习工具栏排布、本机磁盘引用视频原件及朗读本地语音缓存仅保留在当前设备。</li>
 </ul>
-<h3>同步中心、冲突处理与高级核查</h3>
+<h3>同步中心与冲突安全合并</h3>
 <p><img loading="lazy" decoding="async" src="../assets/p11-sync-center.webp" alt="资料库同步中心：分域名细粒度对比与状态核查"></p>
-<p class="gd-cap">在 <strong>更多 → 资料库同步</strong> 打开同步中心：可直观看到本机与云端状态对比、单主题校验以及手动拉取/推送。</p>
+<p class="gd-cap">在顶栏 <code>…</code> › <strong>同步</strong> 打开同步中心，可按主题核查本机与云端差异，或手动触发拉取与推送。</p>
 <figure class="dg"><svg data-dg="flowchart-v2" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 435.5 724" style="max-width:436px" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="100%" id="zh-dgb77a42998fb5f8ff"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgb77a42998fb5f8ff_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgb77a42998fb5f8ff_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgb77a42998fb5f8ff_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="zh-dgb77a42998fb5f8ff_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="zh-dgb77a42998fb5f8ff_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="zh-dgb77a42998fb5f8ff_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#zh-dgb77a42998fb5f8ff_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M177.25,60L177.25,63.333C177.25,66.667,177.25,73.333,177.317,79.417C177.384,85.5,177.518,91.001,177.585,93.751L177.652,96.501"></path><path marker-end="url(#zh-dgb77a42998fb5f8ff_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M133.075,235.825L120.396,248.521C107.717,261.217,82.358,286.608,69.679,318.304C57,350,57,388,57,426C57,464,57,502,58.212,525.688C59.425,549.376,61.85,558.752,63.062,563.44L64.274,568.127"></path><path marker-end="url(#zh-dgb77a42998fb5f8ff_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_D_2" d="M213.661,244.589L221.093,255.824C228.524,267.059,243.387,289.53,250.892,305.515C258.396,321.5,258.542,331,258.615,335.75L258.688,340.5"></path><path marker-end="url(#zh-dgb77a42998fb5f8ff_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_C_3" d="M219.386,469.136L208.322,480.947C197.258,492.758,175.129,516.379,157.158,533.135C139.188,549.89,125.375,559.781,118.469,564.726L111.563,569.671"></path><path marker-end="url(#zh-dgb77a42998fb5f8ff_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_4" d="M273.133,494.117L274.694,501.764C276.256,509.411,279.378,524.706,280.939,537.019C282.5,549.333,282.5,558.667,282.5,563.333L282.5,568"></path><path marker-end="url(#zh-dgb77a42998fb5f8ff_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_5" d="M282.5,624L282.5,627.333C282.5,630.667,282.5,637.333,282.5,643.333C282.5,649.333,282.5,654.667,282.5,657.333L282.5,660"></path></g><g class="edgeLabels"><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g transform="translate(57, 426)" class="edgeLabel"><g transform="translate(-19, -12)" class="label"><g><rect height="24" width="38" y="-2" x="-3" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">不是</tspan></tspan></text></g></g></g><g transform="translate(258.25, 312)" class="edgeLabel"><g transform="translate(-11, -12)" class="label"><g><rect height="24" width="22" y="-2" x="-3" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">是</tspan></tspan></text></g></g></g><g transform="translate(153, 540)" class="edgeLabel"><g transform="translate(-10, -12)" class="label"><g><rect height="24" width="20" y="-2" x="-2" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">能</tspan></tspan></text></g></g></g><g transform="translate(282.5, 540)" class="edgeLabel"><g transform="translate(-18.5, -12)" class="label"><g><rect height="24" width="37" y="-2" x="-3" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">不能</tspan></tspan></text></g></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g></g><g class="nodes"><g transform="translate(177.25, 34)" id="flowchart-A-150" class="node default"><rect height="52" width="208" y="-26" x="-104" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">两台设备都改了内容</tspan></tspan></text></g></g></g><g transform="translate(177.25, 190)" id="flowchart-B-151" class="node default"><polygon transform="translate(-90,90)" class="label-container" points="90,0 180,-90 90,-180 0,-90"></polygon><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">改的是同一处吗？</tspan></tspan></text></g></g></g><g transform="translate(72, 598)" id="flowchart-C-153" class="node default"><rect height="52" width="128" y="-26" x="-64" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">自动合并</tspan></tspan></text></g></g></g><g transform="translate(258.25, 426)" id="flowchart-D-155" class="node default"><polygon transform="translate(-82,82)" class="label-container" points="82,0 164,-82 82,-164 0,-82"></polygon><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">能自动合并吗？</tspan></tspan></text></g></g></g><g transform="translate(282.5, 598)" id="flowchart-E-159" class="node default"><rect height="52" width="225" y="-26" x="-112.5" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">同步中心：需要你决定</tspan></tspan></text></g></g></g><g transform="translate(282.5, 690)" id="flowchart-F-161" class="node default"><rect height="52" width="290" y="-26" x="-145" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">对比两版内容，保留或恢复其一</tspan></tspan></text></g></g></g></g></g></g></svg></figure>
 <ul>
-<li>同步中心支持处理 <strong>9 类冲突</strong>（含主题/文件夹删改重名、文件变更、白板编辑及闪卡正文与评分冲突），并在设备时钟偏差超过 2 分钟时主动提醒；日常建议优先用「合并同步」，仅在明确需要时才使用「用云端覆盖本机 / 用本机覆盖云端」（前者会先在数据历史自动创建恢复点，后者会将被覆盖的云端快照暂存于本机 <strong>「可恢复候选」</strong> 中）。</li>
-<li><strong>设置 → 同步 → 高级操作</strong> 还提供：<strong>核对同步内容</strong>（分页查看待上传/待下载/待核对/失败明细与去重流量估算）、<code>仅下载</code>、<code>可恢复候选</code>、<code>闪卡冲突副本清理</code>、<code>云端待传内容</code>、<code>停用当前加密空间</code> 与 <code>云端可回收空间清理</code>。</li>
+<li>不同段落、不同卡片的并发修改会自动无感合并；仅当两台设备离线改了同一处且无法自动裁决时，才会在同步中心列出对比供你拍板（闪卡正文支持逐段对比合并）；即使执行整库覆盖，被替换的一方也会自动留存本地保护点或 <strong>可恢复候选</strong>，杜绝误覆盖丢数据。</li>
 </ul>
     </section>
 
     <section id="self-hosted-sync">
-      <h2><span class="no">03</span><span class="h2-txt">自建 Docker 同步服务（暂不开放）</span></h2>
-<p>自建 Docker 同步服务端（<code>kinex-sync</code>）目前<strong>暂不对外开放</strong>。如需将学习数据存放在个人网盘、NAS 或对象存储上，建议直接使用上方的 <strong>S3 兼容对象存储</strong>、<strong>WebDAV</strong> 或 <strong>零配置局域网直连（LAN Sync）</strong> 完成多端同步。</p>
+      <h2><span class="no">03</span><span class="h2-txt">自建 Docker 同步服务（暂未开放）</span></h2>
+<p>自建 Docker 同步服务端（<code>kinex-sync</code>）目前<strong>暂不对外开放</strong>。若希望将加密数据完全保存在自有服务器、NAS 或个人云存储中，直接使用上方的 <strong>S3 兼容对象存储</strong>、<strong>WebDAV</strong> 或 <strong>零配置局域网直连</strong> 即可获得完整的多端同步体验。</p>
     </section>
 
     <section id="backup">
-      <h2><span class="no">04</span><span class="h2-txt">导出、备份与数据历史（7 级增量快照）</span></h2>
-<h3>先选对备份与导出用途</h3>
+      <h2><span class="no">04</span><span class="h2-txt">备份归档与七级增量数据历史</span></h2>
+<h3>快速选对导出、备份与历史回退工具</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">目的</th>
-<th style="text-align:left">应选择什么</th>
+<th style="text-align:left">你的目标</th>
+<th style="text-align:left">推荐工具</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left">分享笔记或迁移到 Obsidian / 思源</td>
-<td style="text-align:left">白板导出（Markdown / Obsidian / 思源兼容包）</td>
+<td style="text-align:left">将整理好的笔记发给他人或迁入 Obsidian / 思源</td>
+<td style="text-align:left"><strong>白板导出</strong>（Markdown / Obsidian / 思源兼容包，带双向跳转链接）</td>
 </tr>
 <tr>
-<td style="text-align:left">保留排版打印或传阅</td>
-<td style="text-align:left">白板导出（可搜索 PDF 或分页/长图）</td>
+<td style="text-align:left">排版打印讲义或跨设备归档排版稿</td>
+<td style="text-align:left"><strong>白板导出</strong>（可搜索文字 PDF 或高清分页/长图）</td>
 </tr>
 <tr>
-<td style="text-align:left">备份单个完整阅读主题</td>
-<td style="text-align:left"><code>.kinex</code> 主题包（上限 512 MiB / 单文件 256 MiB）</td>
+<td style="text-align:left">单独打包分享或备份某一个阅读主题</td>
+<td style="text-align:left"><strong><code>.kinex</code> 主题数据包</strong>（支持新建导入、替换或合并到既有主题）</td>
 </tr>
 <tr>
-<td style="text-align:left">整库离线归档与整机迁移</td>
-<td style="text-align:left"><code>.zip</code> 工作空间压缩包（保留同步配置与学习记录）</td>
+<td style="text-align:left">整机搬家或离线冷备份全部资料与学习记录</td>
+<td style="text-align:left"><strong><code>.zip</code> 工作空间完整压缩包</strong>（<strong>设置 › 数据</strong> 导入导出）</td>
 </tr>
 <tr>
-<td style="text-align:left">找回最近误操作前的内容</td>
-<td style="text-align:left">数据历史（本地 7 级增量分层快照）</td>
+<td style="text-align:left">撤回或对比刚刚在白板/文档上的某几步编辑</td>
+<td style="text-align:left"><strong>操作历史面板</strong>（macOS <code>⌥H</code> / Windows <code>Alt+H</code>，每块白板与文档独立时间线）</td>
+</tr>
+<tr>
+<td style="text-align:left">找回几小时、几天或几周前误删误改的数据</td>
+<td style="text-align:left"><strong>数据历史</strong>（本机 7 级分层增量快照，支持细粒度恢复）</td>
 </tr>
 </tbody>
 </table></div>
-<ul>
-<li><strong><code>.kinex</code> 主题包导入与安全保护</strong>：在 <strong>设置 → 数据</strong> 导入 <code>.kinex</code> 会直接建为新主题；在首页主题菜单或「详细信息」里可对已有主题执行 <strong>用数据包替换</strong> 或 <strong>合并数据包</strong>（操作前自动检查冲突并在本机保留最近 <strong>3 份「恢复前备份」</strong>）。</li>
-<li><strong><code>设置 → 数据 → 高级</code> 自定义复制格式</strong>：支持自定义复制内容时的模板（默认 <code>{content} [@](&lt;{link}&gt;)</code>，支持 <code>{content}/{link}/{title}/{type}</code> 与 <code>kinex://</code> 链接）、批量分隔符、标题与序号。</li>
-</ul>
-<h3>数据历史（7 级增量保留与细粒度恢复）</h3>
+<h3>数据历史：七级增量快照与升级前自动保护</h3>
 <p><img loading="lazy" decoding="async" src="../assets/p12-data-history.webp" alt="数据历史面板：自动分层保留版本、日期与备注搜索、立即手动备份与存储维护"></p>
-<p class="gd-cap">从右上角 <strong>数据历史</strong> 打开版本时间轴，默认预算上限 <code>2 GiB</code>，按 7 个时间梯度自动合并久远快照：<strong>12×5 分钟 / 12×30 分钟 / 24×1 小时 / 30×1 天 / 12×1 周 / 24×1 月 / 10×1 年</strong>。</p>
+<p class="gd-cap">从顶栏 <code>…</code> › <strong>数据历史</strong> 打开版本时间轴。系统在默认 <code>2 GiB</code> 空间预算内按 7 个时间跨度自动精简合并历史快照：<strong>5 分钟 → 30 分钟 → 1 小时 → 1 天 → 1 周 → 1 月 → 1 年</strong>。</p>
 <ul>
-<li><strong>永久保护点、升级前自动保护 &amp; 恢复选项</strong>：
+<li><strong>保护点与按需局部恢复</strong>：
 <ul>
-<li>手动备份（按 <code>Ctrl+Enter</code> 快速保存备注，进行中的手动备份可随时取消）、加「星标」点与恢复前自动保护点（保留 30 天）不会随常规快照淘汰；支持 <code>&amp;</code> / <code>|</code> / <code>-</code> 布尔搜索，支持在恢复前 <strong>校验此版本</strong>、<strong>查看净变化</strong>、单独选择 <strong>闪卡「保留新版」还是「回退」</strong>、<strong>「仅补回缺失批注」</strong>，或把历史保存为独立副本；恢复后顶部会显示 <strong>「上次数据恢复待核对」</strong> 横幅以便回跳保护点或核对关闭；</li>
-<li>进入 <strong>「选择版本」</strong> 可批量清理快照（点 <strong>「选自动版本」</strong> 一键只选未加星的自动快照，绝不误选保护点），点 <strong>「存储与维护」</strong> 可调整预算上限或管理历史回收站与独立副本；</li>
-<li><strong>升级前自动保护</strong>：在应用内更新、手动覆盖安装或触发数据结构迁移前，KineX 会自动留存一份带版本号的去重 <strong>「升级前备份」</strong> 保护点（不重复占用大体积素材），默认 <strong>14 天后自动清理</strong>，可在 <strong>设置 → 数据 → 高级 → 版本历史</strong> 调整为 <code>7 / 14 / 30 天</code> 或开关，也可在 <strong>数据历史 → 保护点</strong> 加星永久保留。</li>
+<li>手动创建的备份点（备注框按 <code>⌘↩</code> / <code>Ctrl+Enter</code> 快速保存）、加星快照与恢复前自动保护点（保留 30 天）永不被自动淘汰；</li>
+<li>恢复前支持先 <strong>查看净变化</strong>，可单独勾选 <strong>「闪卡保留新版」</strong>（回退白板笔记但不回退最近的复习排期）、<strong>「仅补回缺失批注」</strong>，或将历史快照另存为独立主题副本。</li>
 </ul>
 </li>
+<li><strong>升级前自动保护</strong>：每次应用内更新、覆盖安装新版本或升级数据结构前，KineX 都会自动生成一份去重的 <strong>「升级前备份」</strong>（不重复拷贝大体积媒体文件，默认保留 14 天，加星可永久保留）。</li>
 </ul>
 <div class="gd-callout info">
-  <strong>升级或尝鲜最稳妥的方式</strong>
-  <span>① <strong>常规升级请直接覆盖安装或应用内更新，切勿先卸载旧版</strong>（系统会自动创建 14 天升级前保护点，并阻止旧版误覆写新版数据结构）；② <strong>电脑端</strong>建议绑定本机工作空间文件夹（避开实时网盘）或开启同步，让数据独立于软件之外；③ <strong>手机 / 平板端</strong>卸载会清空私有目录，卸载重装或降级前请务必先在「设置 → 数据」导出 <code>.zip</code> 压缩包或完成同步；④ 安卓调试版与正式版数据相互隔离。</span>
+  <strong>版本升级最稳妥的做法</strong>
+  <span>① <strong>日常更新请直接应用内升级或覆盖安装，切勿先卸载旧版</strong>；② <strong>电脑端</strong>建议绑定本机工作空间文件夹（避开第三方实时网盘）或开启同步；③ <strong>手机与平板端</strong>卸载应用会清空系统私有目录，卸载重装前请务必先导出 <code>.zip</code> 整库压缩包或完成云同步。</span>
 </div>
 <p><img loading="lazy" decoding="async" src="../assets/p12-settings-data.webp" alt="设置 → 数据：本机数据管理、文件夹权限检查、整库导入导出与重置控制"></p>
-<p class="gd-cap">在 <strong>设置 → 数据</strong> 执行 <code>.zip</code> 工作空间压缩包导入/导出、工作空间 7 项容量统计排查，以及清理未引用数据。</p>
+<p class="gd-cap">在 <strong>设置 › 数据</strong> 中查看 7 类空间占用明细、管理 30 天材料回收站、清理未引用冗余资产，或一键导入导出 <code>.zip</code> 工作空间归档。</p>
     </section>
     <nav class="gd-pager" aria-label="Pagination">
       <a class="gd-pager-card prev" href="../media/"><small>上一节</small><span><i>06</i> 音视频、朗读、录音与统计</span></a>
@@ -317,13 +315,13 @@
         <li data-nav-item><a href="./" aria-current="page"><i>07</i><span>Workspace, Sync & Backup</span></a></li>
         <li data-nav-item><a href="../settings/"><i>08</i><span>Account, Settings, Shortcuts & FAQ</span></a></li>
       </ol>
-      <a class="gd-side-link" href="../../developers/"><strong>Plugins & Open API</strong><span>Extend KineX: Plugin API v1.2 & Local MCP →</span></a>
+      <a class="gd-side-link" href="../../developers/"><strong>Plugins & Open API</strong><span>Extend KineX: Plugin API v1.3 & Local MCP →</span></a>
     </div>
   </aside>
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · User Guide · 07</span></p>
     <h1>Workspace, Sync &amp; Backup Recovery</h1>
-    <p class="lg-lead gd-tag">Desktop workspace folders with readable JSON mirrors, E2EE cloud sync (S3, WebDAV, KineX Realtime), zero-config LAN direct sync, <code>.kinex</code> theme &amp; <code>.zip</code> full-library archives, and 7-tier incremental Data History.</p>
+    <p class="lg-lead gd-tag">Mount desktop workspace folders with readable JSON mirrors, synchronize across devices via end-to-end encrypted Cloud Sync (KineX Realtime, S3-compatible object storage, WebDAV) or zero-config LAN Direct Sync, archive <code>.kinex</code> themes and <code>.zip</code> workspaces, and roll back safely with 7-tier incremental Data History.</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -338,201 +336,199 @@
       <li><a href="./" aria-current="page"><i>07</i><span>Workspace, Sync & Backup</span></a></li>
       <li><a href="../settings/"><i>08</i><span>Account, Settings, Shortcuts & FAQ</span></a></li>
     </ol>
-    <a class="gd-mob-cross" href="../../developers/">Extend KineX: Plugin API v1.2 & Local MCP →</a>
+    <a class="gd-mob-cross" href="../../developers/">Extend KineX: Plugin API v1.3 & Local MCP →</a>
   </details>
   <nav class="toc gd-ontoc" aria-label="On this page">
     <h2>On this page</h2>
     <ol>
-        <li><a href="#en-workspace-sync"><i>01</i><span>Desktop Workspace Folders &amp; Multi-Workspace Management</span></a></li>
-        <li><a href="#en-sync"><i>02</i><span>E2EE Cloud Sync, S3/WebDAV &amp; Zero-Config LAN Sync</span></a></li>
-        <li><a href="#en-self-hosted-sync"><i>03</i><span>Self-Hosted Docker Sync Server (Not Yet Available)</span></a></li>
-        <li><a href="#en-backup"><i>04</i><span>Incremental Data History &amp; Archive Backups</span></a></li>
+        <li><a href="#en-workspace-sync"><i>01</i><span>Desktop Workspace Folders &amp; Multi-Workspace Switching</span></a></li>
+        <li><a href="#en-sync"><i>02</i><span>E2EE Cloud Sync, S3 / WebDAV &amp; Zero-Config LAN Sync</span></a></li>
+        <li><a href="#en-self-hosted-sync"><i>03</i><span>Self-Hosted Docker Sync Server (Not Publicly Available)</span></a></li>
+        <li><a href="#en-backup"><i>04</i><span>Archive Backups &amp; 7-Tier Incremental Data History</span></a></li>
     </ol>
   </nav>
   <div class="lg-body">
 
     <section id="en-workspace-sync">
-      <h2><span class="no">01</span><span class="h2-txt">Desktop Workspace Folders &amp; Multi-Workspace Management</span></h2>
-<p>A <strong>Workspace</strong> (previously called <em>Library</em>) holds a complete set of themes, materials, whiteboards, flashcards, and study records. Desktop apps let you mount any local folder; <strong>phones and tablets use a single workspace</strong> synced across devices.</p>
+      <h2><span class="no">01</span><span class="h2-txt">Desktop Workspace Folders &amp; Multi-Workspace Switching</span></h2>
+<p>A <strong>Workspace</strong> holds an entire library of reading themes, materials, whiteboards, flashcards, and study logs. Desktop builds let you bind a workspace to any local folder and switch across multiple independent workspaces in a second or two; <strong>phones and tablets run a single workspace</strong> connected via encrypted sync or LAN sync.</p>
 <ul>
-<li><strong>Folder Layout &amp; Readable JSON Mirrors</strong>:
+<li><strong>Directory Structure &amp; Readable JSON Mirrors</strong>:
 <ul>
-<li><code>Themes/&lt;Theme&gt;/</code>: Original materials plus <code>Notes.json</code> and <code>AI-Study.json</code> (auto-splits above 1 MB);</li>
-<li><code>Flashcards/&lt;Theme&gt;.json</code>: Readable flashcard exports;</li>
-<li><code>.kinex/</code>: Internal metadata, checkpoints (<code>history/</code>), local history, and the <strong><code>.kinex/trash</code> 30-day recycle bin</strong> (restore deleted materials along with highlights and board links via <strong>Settings → Data → Trash</strong>).</li>
-<li><em>Note</em>: Readable JSON files are read-only mirrors for inspection or Git diffing—<strong>external edits do not sync back into KineX</strong>, and copying only JSON files cannot replace a full backup.</li>
+<li><code>Themes/&lt;Theme&gt;/</code>: Original material files alongside <code>Notes.json</code> and <code>AI-Study.json</code> readable mirrors;</li>
+<li><code>Flashcards/&lt;Theme&gt;.json</code>: Human-readable flashcard mirror;</li>
+<li><code>.kinex/</code>: Internal database metadata, snapshot history (<code>history/</code>), and the <strong><code>.kinex/trash</code> 30-day recycle bin</strong> (restore deleted materials along with all highlights and board links under <strong>Settings › Data › Trash</strong>).</li>
+<li><em>Note</em>: Readable JSON files are one-way mirrors for external browsing or Git diffs—<strong>editing JSON files externally does not write back into KineX</strong>, and copying only JSON mirrors does not replace a full backup.</li>
 </ul>
 </li>
-<li><strong>Never Place Inside Third-Party Sync Folders</strong>: Real-time cloud drives (OneDrive, Dropbox, iCloud Drive, Google Drive, Baidu Netdisk, Nutstore, Aliyun, Syncthing, Resilio Sync—20+ tools) modify files mid-write and risk corruption; KineX detects and locks these directories automatically. Use KineX Sync across devices (read-only backup tools like Kopia or restic are safe).</li>
-<li><strong>Create, Open, Switch, Pin &amp; Remove</strong>: Manage workspaces under <strong>Settings → Data</strong>. Switching workspaces takes 1–2 seconds via isolated local storage; pin frequent workspaces to the top; installed desktop apps let you optionally wipe local cached data on removal without touching the folder itself.</li>
-<li><strong>Auto-Save Cadence &amp; Recovery Dialog</strong>: Saves to disk after <code>2 min</code> idle (at least <code>15 min</code> apart) and on close (up to <code>3s</code>). If a bound folder is missing on startup, the <strong>Repository Recovery Dialog</strong> lets you <strong>Retry</strong>, <strong>Rebind Folder</strong>, or <strong>Use Local Cache This Session Only</strong>.</li>
+<li><strong>Keep Outside Real-Time Third-Party Cloud Drives</strong>: Sync folders managed by OneDrive, Dropbox, iCloud Drive, Google Drive, Baidu Netdisk, Nutstore, Syncthing, or Resilio Sync lock and overwrite active files mid-transaction; KineX detects and blocks these paths automatically to prevent corruption. Store workspaces on a regular local disk and sync devices through KineX Sync (read-only backup tools like Kopia or restic work fine).</li>
+<li><strong>Auto-Save &amp; Startup Version Choice</strong>: KineX writes changes to your bound folder after <code>2 min</code> idle and on app exit. Whenever the folder contains a newer state on launch, KineX asks clearly how to proceed:</li>
 </ul>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">Folder Has a Newer Version — Choice</th>
-<th style="text-align:left">Result</th>
+<th style="text-align:left">&quot;Folder Has a Newer Version&quot; Option</th>
+<th style="text-align:left">What Happens</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Keep This Device's Version</strong></td>
-<td style="text-align:left">Writes local state into the folder; moves the older folder version into Data History</td>
+<td style="text-align:left">Writes your current device state to the folder while archiving the folder's previous state in Data History</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Use Folder's Version</strong></td>
-<td style="text-align:left">Loads folder state; preserves this device's prior state in Data History</td>
+<td style="text-align:left">Loads the folder's newer state while preserving this device's prior state as a protected Data History point</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Decide Later</strong></td>
-<td style="text-align:left">Leaves both untouched and asks again next launch (pauses folder saves meanwhile)</td>
+<td style="text-align:left">Leaves both copies untouched and asks again next launch (pausing folder writes until decided)</td>
 </tr>
 </tbody>
 </table></div>
     </section>
 
     <section id="en-sync">
-      <h2><span class="no">02</span><span class="h2-txt">E2EE Cloud Sync, S3/WebDAV &amp; Zero-Config LAN Sync</span></h2>
+      <h2><span class="no">02</span><span class="h2-txt">E2EE Cloud Sync, S3 / WebDAV &amp; Zero-Config LAN Sync</span></h2>
 <video controls preload="none" playsinline poster="../assets/en/v06-realtime-sync.webp">
   <source src="../assets/en/v06-realtime-sync-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
   <source src="../assets/en/v06-realtime-sync-h264.mp4" type="video/mp4">
 </video>
-<p class="gd-cap">Synchronize themes, boards, materials, flashcards, reading positions, AI Chat/Study artifacts (incl. <code>.kxa</code>), tags, and pronunciation dictionaries across desktop, tablet, and phone.</p>
+<p class="gd-cap">Synchronize reading themes, whiteboards, imported materials, flashcards, reading positions, AI Chat &amp; Study vaults (<code>.kxa</code>), tags, and pronunciation dictionaries across desktop, tablet, and phone.</p>
 <p><img loading="lazy" decoding="async" src="../assets/en/p16-sync-settings.webp" alt="Sync settings pane showing KineX Cloud Sync, S3, and WebDAV options"></p>
-<p class="gd-cap">KineX does not operate a public cloud drive—store your encrypted data on your own server, S3/WebDAV storage, or local network, encrypted locally with your <code>KX2-</code> key before upload.</p>
+<p class="gd-cap">KineX never runs a plaintext public cloud drive—every byte is encrypted on device with your <code>KX2-</code> Sync Key before upload, and local master keys reside in app-private secure storage (eliminating repeated OS Keychain prompts on macOS).</p>
 <h3>Four Sync &amp; Transfer Modes</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">Mode</th>
-<th style="text-align:left">Details &amp; Best Use</th>
+<th style="text-align:left">Sync Mode</th>
+<th style="text-align:left">Supported Providers &amp; Setup Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>KineX Real-Time Sync</strong></td>
-<td style="text-align:left">Instant SSE push + Yjs delta sync with live online-device status, quota readout, and Realtime / Manual schedules.</td>
+<td style="text-align:left">Sub-second SSE delta push with live online-device indicators, quota display, and Realtime or Manual schedules.</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>S3-Compatible Storage</strong></td>
-<td style="text-align:left">MinIO, Cloudflare R2 (auto <code>auto</code> region), Aliyun OSS, Qiniu, AWS S3, etc., with Auto, Start/Close (<code>Bookends</code>), or Fully Manual schedules.</td>
+<td style="text-align:left">Native support for <strong>AWS S3, Cloudflare R2, Tencent Cloud COS, Alibaba Cloud OSS, Qiniu Kodo, Huawei OBS, Volcengine TOS, Baidu BOS</strong>, and self-hosted <strong>MinIO / RustFS / Ceph</strong>.<br/>• <strong>Smart Endpoint Normalization</strong>: Paste a bucket or service URL and KineX automatically splits regions and bucket names, trims accidental credential whitespace, and offers an <strong>Addressing Style</strong> toggle for self-hosted S3.<br/>• <strong>Tencent Cloud COS Tip</strong>: Uses native COS XML signing and atomic conditional writes—choose a <strong>Standard single-AZ bucket without Bucket Versioning</strong> (native desktop/mobile apps need zero CORS configuration; browser direct connections require exposing <code>ETag, x-cos-object-type, x-cos-next-append-position, Content-Range</code> in CORS headers).</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>WebDAV</strong></td>
-<td style="text-align:left"><strong>InfiniCLOUD</strong> and personal NAS WebDAV servers (auto-creates <code>/kinex</code>; <strong>Nutstore is blocked</strong> due to rate-limiting incompatibility; use <code>https://</code> over public internet).</td>
+<td style="text-align:left"><strong>WebDAV Storage</strong></td>
+<td style="text-align:left">Works with <strong>InfiniCLOUD</strong> and personal NAS WebDAV servers (auto-creates <code>/kinex</code>; <strong>Nutstore is unsupported</strong> due to strict request-rate throttling; always use <code>https://</code> over public networks).</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Zero-Config LAN Direct Sync</strong></td>
-<td style="text-align:left">Auto-discovery on Wi-Fi (port <code>9471</code>) with Host toggle, approval prompts or <strong>6-digit 3-minute pairing PINs</strong>, remembered auto-reconnect, and <code>Merge / Host Replaces Local / Local Replaces Host</code> modes. Under S3/WebDAV, <strong>LAN Sync Acceleration</strong> fetches verified encrypted chunks directly from LAN peers and powers LAN media streaming &amp; AI Relay. Advanced LAN settings also include read-only <strong>LAN Saved Cuts</strong>.</td>
+<td style="text-align:left">Auto-discovers devices on the same Wi-Fi via approval prompts or <strong>6-digit pairing PINs</strong> (<code>Merge / Host Replaces Local / Local Replaces Host</code>). Under S3/WebDAV, optional <strong>LAN Sync Acceleration</strong> (opt-in on macOS to avoid unsolicited OS network prompts) pulls verified encrypted chunks directly from nearby peers and powers LAN media streaming &amp; AI Relay.</td>
 </tr>
 </tbody>
 </table></div>
-<h3>Four Keys / Accounts &amp; Joining New Devices</h3>
+<h3>Four Keys / Accounts &amp; Connecting Additional Devices</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">Name</th>
-<th style="text-align:left">What It Is</th>
-<th style="text-align:left">Where Used</th>
+<th style="text-align:left">Credential</th>
+<th style="text-align:left">What It Does</th>
+<th style="text-align:left">Where Entered</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Sync Key (<code>KX2-...</code>)</strong></td>
-<td style="text-align:left">Local E2EE key (~100 chars with checksum)</td>
-<td style="text-align:left">Paste the identical key in <strong>Settings → Sync</strong> on every device (lost keys cannot decrypt cloud data)</td>
+<td style="text-align:left">~100-character end-to-end encryption key with checksum</td>
+<td style="text-align:left">Paste the exact same key in <strong>Settings › Sync</strong> on each device (keep a safe backup; lost keys cannot decrypt cloud data)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Storage Credentials</strong></td>
-<td style="text-align:left">S3 Access/Secret Key or WebDAV username/password</td>
-<td style="text-align:left">Settings → Sync (S3 / WebDAV)</td>
+<td style="text-align:left">S3 Access/Secret Key or WebDAV username &amp; password</td>
+<td style="text-align:left"><strong>Settings › Sync</strong> (S3 or WebDAV panel)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Sync Service Account</strong></td>
-<td style="text-align:left">Username &amp; password on KineX Sync Service</td>
-<td style="text-align:left">Settings → Sync (KineX Sync Service)</td>
+<td style="text-align:left"><strong>Sync Service Login</strong></td>
+<td style="text-align:left">Username &amp; password for KineX Real-Time Sync</td>
+<td style="text-align:left"><strong>Settings › Sync</strong> (KineX Sync Service)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>KineX Account</strong></td>
-<td style="text-align:left">Email OTP login for beta activation, feedback &amp; leaderboard</td>
-<td style="text-align:left">Settings → Account (never stores your notes)</td>
+<td style="text-align:left">Email OTP sign-in for entitlements, device seats &amp; feedback</td>
+<td style="text-align:left"><strong>Settings › Account</strong> (never stores notes or files)</td>
 </tr>
 </tbody>
 </table></div>
 <figure class="dg"><svg data-dg="flowchart-v2" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 831.20654296875 501.6000061035156" style="max-width:831px" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="100%" id="en-dg4a46995e8b6aefb6"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dg4a46995e8b6aefb6_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dg4a46995e8b6aefb6_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dg4a46995e8b6aefb6_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dg4a46995e8b6aefb6_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="en-dg4a46995e8b6aefb6_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="en-dg4a46995e8b6aefb6_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#en-dg4a46995e8b6aefb6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_S1_S2_6" d="M350.308,250.8L365.248,250.8C380.188,250.8,410.069,250.8,439.282,250.8C468.496,250.8,497.043,250.8,511.316,250.8L525.589,250.8"></path></g><g class="edgeLabels"><g transform="translate(439.9487609863281, 250.8000030517578)" class="edgeLabel"><g transform="translate(-69.640625, -12)" class="label"><g><rect height="24" width="139.28125" y="-2" x="-2" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">After</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> initial</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> upload</tspan></tspan></text></g></g></g></g><g class="nodes"><g transform="translate(521.5893859863281, 0)" class="root"><g class="clusters"><g data-look="classic" id="S2" class="cluster"><rect height="485.5999984741211" width="293.6171875" y="8" x="8" style=""></rect><g transform="translate(85.28515625, 8)" class="cluster-label"><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Additional</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Devices</tspan></tspan></text></g></g></g></g><g class="edgePaths"><path marker-end="url(#en-dg4a46995e8b6aefb6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B1_B2_3" d="M154.809,110.1L154.809,115.517C154.809,120.933,154.809,131.767,154.809,141.933C154.809,152.1,154.809,161.6,154.809,166.35L154.809,171.1"></path><path marker-end="url(#en-dg4a46995e8b6aefb6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B2_B3_4" d="M154.809,227.1L154.809,232.517C154.809,237.933,154.809,248.767,154.809,258.933C154.809,269.1,154.809,278.6,154.809,283.35L154.809,288.1"></path><path marker-end="url(#en-dg4a46995e8b6aefb6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B3_B4_5" d="M154.809,344.1L154.809,349.517C154.809,354.933,154.809,365.767,154.809,375.933C154.809,386.1,154.809,395.6,154.809,400.35L154.809,405.1"></path></g><g class="edgeLabels"><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g></g><g class="nodes"><g transform="translate(154.80859375, 75.29999923706055)" id="flowchart-B1-168" class="node default"><rect height="69.5999984741211" width="198.59375" y="-34.79999923706055" x="-99.296875" style="" class="basic label-container"></rect><g transform="translate(0, -18.799999237060547)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Empty</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> workspace</tspan></tspan><tspan dy="1.1em" y="1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Same</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> sync</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> target</tspan></tspan></text></g></g></g><g transform="translate(154.80859375, 201.0999984741211)" id="flowchart-B2-169" class="node default"><rect height="52" width="227.03125" y="-26" x="-113.515625" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Join</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> with</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Existing</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Key</tspan></tspan></text></g></g></g><g transform="translate(154.80859375, 318.0999984741211)" id="flowchart-B3-171" class="node default"><rect height="52" width="239.6171875" y="-26" x="-119.80859375" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Paste</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> identical</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> KX2</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> key</tspan></tspan></text></g></g></g><g transform="translate(154.80859375, 435.0999984741211)" id="flowchart-B4-173" class="node default"><rect height="52" width="227.296875" y="-26" x="-113.6484375" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Join</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> &amp;amp;</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Download</tspan></tspan></text></g></g></g></g></g><g transform="translate(0, 0)" class="root"><g class="clusters"><g data-look="classic" id="S1" class="cluster"><rect height="485.5999984741211" width="342.3081359863281" y="8" x="8" style=""></rect><g transform="translate(134.85719299316406, 8)" class="cluster-label"><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">First</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Device</tspan></tspan></text></g></g></g></g><g class="edgePaths"><path marker-end="url(#en-dg4a46995e8b6aefb6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A1_A2_0" d="M179.154,110.1L179.154,115.517C179.154,120.933,179.154,131.767,179.154,141.933C179.154,152.1,179.154,161.6,179.154,166.35L179.154,171.1"></path><path marker-end="url(#en-dg4a46995e8b6aefb6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A2_A3_1" d="M179.154,227.1L179.154,232.517C179.154,237.933,179.154,248.767,179.154,258.933C179.154,269.1,179.154,278.6,179.154,283.35L179.154,288.1"></path><path marker-end="url(#en-dg4a46995e8b6aefb6_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A3_A4_2" d="M179.154,344.1L179.154,349.517C179.154,354.933,179.154,365.767,179.154,375.933C179.154,386.1,179.154,395.6,179.154,400.35L179.154,405.1"></path></g><g class="edgeLabels"><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g></g><g class="nodes"><g transform="translate(179.15406799316406, 75.29999923706055)" id="flowchart-A1-162" class="node default"><rect height="69.5999984741211" width="255.21267700195312" y="-34.79999923706055" x="-127.60633850097656" style="" class="basic label-container"></rect><g transform="translate(0, -18.799999237060547)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Settings</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> →</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Sync</tspan></tspan><tspan dy="1.1em" y="1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Choose</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> target</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> &amp;amp;</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> test</tspan></tspan></text></g></g></g><g transform="translate(179.15406799316406, 201.0999984741211)" id="flowchart-A2-163" class="node default"><rect height="52" width="242.953125" y="-26" x="-121.4765625" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Generate</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> KX2</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Sync</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Key</tspan></tspan></text></g></g></g><g transform="translate(179.15406799316406, 318.0999984741211)" id="flowchart-A3-165" class="node default"><rect height="52" width="288.3081512451172" y="-26" x="-144.1540756225586" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Save</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> key</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> safely</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> outside</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> KineX</tspan></tspan></text></g></g></g><g transform="translate(179.15406799316406, 435.0999984741211)" id="flowchart-A4-167" class="node default"><rect height="52" width="235.015625" y="-26" x="-117.5078125" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Complete</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> initial</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> upload</tspan></tspan></text></g></g></g></g></g></g></g></g></svg></figure>
 <ul>
-<li><strong>What Syncs vs. Stays Local</strong>: Themes, boards, imported materials, highlights, flashcards, study logs, reading anchors, tags, pronunciation dictionaries, OpenList connections (without login tokens), and AI settings/billing sync. Split layouts, review toolbar preferences, file handles, TTS engine choice/cache, and referenced large media originals stay local.</li>
+<li><strong>Synced vs. Device-Local State</strong>: Themes, boards, imported materials, highlights, flashcards, study logs, reading positions, tags, pronunciation dictionaries, and AI billing sync across devices; split-pane ratios, review toolbar order, local-path video references, and local TTS audio caches stay per device.</li>
 </ul>
-<h3>Sync Center, Conflict Resolution &amp; Advanced Tools</h3>
+<h3>Sync Center &amp; Conflict Merging</h3>
 <p><img loading="lazy" decoding="async" src="../assets/en/p11-sync-center.webp" alt="Library Sync Center comparing local and remote theme domains"></p>
-<p class="gd-cap">Open <strong>Library Sync</strong> from the header tray to inspect per-theme diffs and resolve conflicts.</p>
+<p class="gd-cap">Open <code>…</code> › <strong>Sync</strong> to inspect per-theme status and trigger manual pulls or pushes.</p>
 <figure class="dg"><svg data-dg="flowchart-v2" aria-roledescription="flowchart-v2" role="graphics-document document" viewBox="0 0 511.4921875 769.9749755859375" style="max-width:511px" class="flowchart" xmlns="http://www.w3.org/2000/svg" width="100%" id="en-dge425d2b6f6eb85a2"><g><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="5" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dge425d2b6f6eb85a2_flowchart-v2-pointEnd"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z"></path></marker><marker orient="auto" markerHeight="8" markerWidth="8" markerUnits="userSpaceOnUse" refY="5" refX="4.5" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dge425d2b6f6eb85a2_flowchart-v2-pointStart"><path style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="11" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dge425d2b6f6eb85a2_flowchart-v2-circleEnd"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5" refX="-1" viewBox="0 0 10 10" class="marker flowchart-v2" id="en-dge425d2b6f6eb85a2_flowchart-v2-circleStart"><circle style="stroke-width: 1; stroke-dasharray: 1, 0;" class="arrowMarkerPath" r="5" cy="5" cx="5"></circle></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="12" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="en-dge425d2b6f6eb85a2_flowchart-v2-crossEnd"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><marker orient="auto" markerHeight="11" markerWidth="11" markerUnits="userSpaceOnUse" refY="5.2" refX="-1" viewBox="0 0 11 11" class="marker cross flowchart-v2" id="en-dge425d2b6f6eb85a2_flowchart-v2-crossStart"><path style="stroke-width: 2; stroke-dasharray: 1, 0;" class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path marker-end="url(#en-dge425d2b6f6eb85a2_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_A_B_0" d="M218.59,60L218.59,63.333C218.59,66.667,218.59,73.333,218.657,79.417C218.724,85.5,218.858,91.001,218.925,93.751L218.992,96.501"></path><path marker-end="url(#en-dge425d2b6f6eb85a2_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_C_1" d="M168.153,239.86L152.143,253.599C136.134,267.339,104.116,294.818,88.107,329.064C72.098,363.31,72.098,404.323,72.098,445.336C72.098,486.349,72.098,527.362,73.538,552.564C74.978,577.767,77.858,587.159,79.298,591.855L80.737,596.551"></path><path marker-end="url(#en-dge425d2b6f6eb85a2_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_B_D_2" d="M262.024,247.863L272.21,260.268C282.396,272.674,302.768,297.485,313.028,314.641C323.287,331.797,323.433,341.297,323.506,346.047L323.579,350.797"></path><path marker-end="url(#en-dge425d2b6f6eb85a2_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_C_3" d="M277.096,490.331L263.319,503.338C249.542,516.345,221.988,542.36,199.18,560.378C176.372,578.395,158.31,588.415,149.279,593.425L140.248,598.435"></path><path marker-end="url(#en-dge425d2b6f6eb85a2_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_D_E_4" d="M338.581,521.935L340.034,529.675C341.486,537.415,344.392,552.895,345.844,565.302C347.297,577.708,347.297,587.042,347.297,591.708L347.297,596.375"></path><path marker-end="url(#en-dge425d2b6f6eb85a2_flowchart-v2-pointEnd)" style="" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" id="L_E_F_5" d="M347.297,652.375L347.297,655.708C347.297,659.042,347.297,665.708,347.297,671.708C347.297,677.708,347.297,683.042,347.297,685.708L347.297,688.375"></path></g><g class="edgeLabels"><g><rect style="stroke: none" class="background"></rect></g><g><rect style="stroke: none" class="background"></rect></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g><g transform="translate(72.09765625, 445.3359375)" class="edgeLabel"><g transform="translate(-12.7421875, -12)" class="label"><g><rect height="24" width="25.484375" y="-2" x="-2" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">No</tspan></tspan></text></g></g></g><g transform="translate(323.140625, 322.296875)" class="edgeLabel"><g transform="translate(-15.5703125, -12)" class="label"><g><rect height="24" width="31.140625" y="-2" x="-2" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Yes</tspan></tspan></text></g></g></g><g transform="translate(194.43359375, 568.375)" class="edgeLabel"><g transform="translate(-15.5703125, -12)" class="label"><g><rect height="24" width="31.140625" y="-2" x="-2" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Yes</tspan></tspan></text></g></g></g><g transform="translate(347.296875, 568.375)" class="edgeLabel"><g transform="translate(-12.7421875, -12)" class="label"><g><rect height="24" width="25.484375" y="-2" x="-2" style="" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">No</tspan></tspan></text></g></g></g><g class="edgeLabel"><g transform="translate(0, 0)" class="label"><text y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"></tspan></text></g></g></g><g class="nodes"><g transform="translate(218.58984375, 34)" id="flowchart-A-176" class="node default"><rect height="52" width="246.34375" y="-26" x="-123.171875" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Two</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> devices</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> edited</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> data</tspan></tspan></text></g></g></g><g transform="translate(218.58984375, 195.1484375)" id="flowchart-B-177" class="node default"><polygon transform="translate(-95.1484375,95.1484375)" class="label-container" points="95.1484375,0 190.296875,-95.1484375 95.1484375,-190.296875 0,-95.1484375"></polygon><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Same</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> item</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> edited?</tspan></tspan></text></g></g></g><g transform="translate(89.8828125, 626.375)" id="flowchart-C-179" class="node default"><rect height="52" width="163.765625" y="-26" x="-81.8828125" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Auto-merged</tspan></tspan></text></g></g></g><g transform="translate(323.140625, 445.3359375)" id="flowchart-D-181" class="node default"><polygon transform="translate(-91.0390625,91.0390625)" class="label-container" points="91.0390625,0 182.078125,-91.0390625 91.0390625,-182.078125 0,-91.0390625"></polygon><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Auto-mergeable?</tspan></tspan></text></g></g></g><g transform="translate(347.296875, 626.375)" id="flowchart-E-185" class="node default"><rect height="52" width="283.0625" y="-26" x="-141.53125" style="" class="basic label-container"></rect><g transform="translate(0, -10)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Sync</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Center:</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Needs</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> Decision</tspan></tspan></text></g></g></g><g transform="translate(347.296875, 727.1749992370605)" id="flowchart-F-187" class="node default"><rect height="69.5999984741211" width="312.390625" y="-34.79999923706055" x="-156.1953125" style="" class="basic label-container"></rect><g transform="translate(0, -18.799999237060547)" style="" class="label"><rect></rect><g><rect style="stroke: none" class="background"></rect><text style="" y="-10.1"><tspan dy="1.1em" y="-0.1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">Compare</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> both</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> versions</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> and</tspan><tspan font-weight="normal" class="text-inner-tspan" font-style="normal"> keep</tspan></tspan><tspan dy="1.1em" y="1em" x="0" class="text-outer-tspan"><tspan font-weight="normal" class="text-inner-tspan" font-style="normal">one</tspan></tspan></text></g></g></g></g></g></g></svg></figure>
 <ul>
-<li>Sync Center handles <strong>9 conflict categories</strong> (theme/folder deletions &amp; renames, file edits, board edits, and flashcard body/history conflicts) and warns if device clocks differ by <code>&gt;2 min</code>. Use Merge Sync by default; <strong>Overwrite Local with Cloud</strong> auto-saves a Data History recovery point first, while <strong>Overwrite Cloud with Local</strong> preserves the replaced cloud snapshot locally under <strong>Recoverable Candidates</strong>.</li>
-<li><strong>Settings → Sync → Advanced</strong> offers <strong>Inspect Sync Diff</strong> (paginated Pending Upload / Pending Download / Conflicts / Errors + deduplicated byte estimate), <strong>Download Only</strong>, <strong>Recoverable Candidates</strong>, <strong>Clean Flashcard Conflict Copies</strong>, <strong>Cloud Pending Uploads</strong>, <strong>Deactivate Encrypted Space</strong>, and <strong>Reclaim Unused Cloud Objects</strong>.</li>
+<li>Concurrent edits across separate cards or passages merge automatically; if two offline devices modify the exact same item incompatibly, Sync Center surfaces a side-by-side comparison (including paragraph-by-paragraph diff &amp; merge on flashcards). Full overwrites always save a local Data History restore point or <strong>Recoverable Candidate</strong> first so data is never lost silently.</li>
 </ul>
     </section>
 
     <section id="en-self-hosted-sync">
-      <h2><span class="no">03</span><span class="h2-txt">Self-Hosted Docker Sync Server (Not Yet Available)</span></h2>
-<p>The self-hosted Docker sync server (<code>kinex-sync</code>) is <strong>currently not available</strong>. To keep your data under your own storage or local network, use <strong>S3-Compatible Storage</strong>, <strong>WebDAV</strong>, or <strong>Zero-Config LAN Sync</strong> described above.</p>
+      <h2><span class="no">03</span><span class="h2-txt">Self-Hosted Docker Sync Server (Not Publicly Available)</span></h2>
+<p>The self-hosted Docker sync daemon (<code>kinex-sync</code>) is <strong>not publicly available</strong>. To keep every encrypted object on your own infrastructure, NAS, or bucket, use <strong>S3-Compatible Storage</strong>, <strong>WebDAV</strong>, or <strong>Zero-Config LAN Sync</strong> above.</p>
     </section>
 
     <section id="en-backup">
-      <h2><span class="no">04</span><span class="h2-txt">Incremental Data History &amp; Archive Backups</span></h2>
-<h3>Choosing the Right Export or Backup</h3>
+      <h2><span class="no">04</span><span class="h2-txt">Archive Backups &amp; 7-Tier Incremental Data History</span></h2>
+<h3>Choosing the Right Export, Backup, or Undo Tool</h3>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">Purpose</th>
-<th style="text-align:left">Recommended Option</th>
+<th style="text-align:left">Goal</th>
+<th style="text-align:left">Recommended Tool</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left">Share notes or move to Obsidian / SiYuan</td>
-<td style="text-align:left">Whiteboard Export (<code>Markdown / Obsidian / SiYuan</code>)</td>
+<td style="text-align:left"><strong>Whiteboard Export</strong> (<code>Markdown / Obsidian / SiYuan</code>, with bidirectional jump links)</td>
 </tr>
 <tr>
-<td style="text-align:left">Preserve layout for print or reading</td>
-<td style="text-align:left">Whiteboard Export (<code>Searchable PDF</code> or <code>Images</code>)</td>
+<td style="text-align:left">Print handouts or share visual layouts</td>
+<td style="text-align:left"><strong>Whiteboard Export</strong> (<code>Searchable PDF</code> or high-DPI paged/long images)</td>
 </tr>
 <tr>
-<td style="text-align:left">Back up a single complete theme</td>
-<td style="text-align:left"><code>.kinex</code> Theme Package (<code>512 MiB</code> max / <code>256 MiB</code> per entry)</td>
+<td style="text-align:left">Back up or transfer one complete reading theme</td>
+<td style="text-align:left"><strong><code>.kinex</code> Theme Package</strong> (import as new, replace, or merge into an existing theme)</td>
 </tr>
 <tr>
-<td style="text-align:left">Full-workspace archive &amp; device migration</td>
-<td style="text-align:left"><code>.zip</code> Workspace Archive (keeps sync config &amp; study logs)</td>
+<td style="text-align:left">Full-workspace cold backup or machine migration</td>
+<td style="text-align:left"><strong><code>.zip</code> Workspace Archive</strong> (import/export under <strong>Settings › Data</strong>)</td>
 </tr>
 <tr>
-<td style="text-align:left">Recover from recent mistakes</td>
-<td style="text-align:left">Data History (local 7-tier incremental snapshots)</td>
+<td style="text-align:left">Step backward or compare recent canvas/reader edits</td>
+<td style="text-align:left"><strong>Action History Panel</strong> (macOS <code>⌥H</code> / Windows <code>Alt+H</code>, per board &amp; document)</td>
+</tr>
+<tr>
+<td style="text-align:left">Recover items deleted hours, days, or weeks ago</td>
+<td style="text-align:left"><strong>Data History</strong> (7-tier incremental local snapshots with selective restore)</td>
 </tr>
 </tbody>
 </table></div>
-<ul>
-<li><strong><code>.kinex</code> Theme Packages &amp; Safety Backups</strong>: Importing from <strong>Settings → Data</strong> creates a new theme; using <strong>Replace</strong> or <strong>Merge</strong> from a theme's context menu/Inspector runs pre-import checks and preserves your last <strong>3 local safety backups</strong>.</li>
-<li><strong>Custom Copy Templates (<code>Settings → Data → Advanced</code>)</strong>: Customize copy format (<code>{content} [@](&lt;{link}&gt;)</code> default, supporting <code>{content}/{link}/{title}/{type}</code> and <code>kinex://</code> links), batch separators, headings, and numbering.</li>
-</ul>
-<h3>Data History (7-Tier Retention &amp; Selective Restore)</h3>
+<h3>Data History: 7-Tier Snapshots &amp; Pre-Upgrade Protection</h3>
 <p><img loading="lazy" decoding="async" src="../assets/en/p12-data-history.webp" alt="Data History dialog displaying tiered snapshots, search, filters, and Storage &amp; Maintenance"></p>
-<p class="gd-cap">Open <strong>Data History</strong> from the header tray. Compacted automatically across 7 tiers within a <code>2 GiB</code> default budget: <strong><code>12×5m / 12×30m / 24×1h / 30×1d / 12×1wk / 24×1mo / 10×1yr</code></strong>.</p>
+<p class="gd-cap">Open <code>…</code> › <strong>Data History</strong> to browse automatic incremental snapshots compacted across 7 time horizons (<strong>5 min → 30 min → 1 hr → 1 day → 1 week → 1 month → 1 year</strong>) within a configurable <code>2 GiB</code> default budget.</p>
 <ul>
-<li><strong>Protected Checkpoints, Pre-Upgrade Auto-Protection &amp; Selective Restore</strong>:
+<li><strong>Protected Snapshots &amp; Selective Restore</strong>:
 <ul>
-<li>Manual backups (press <code>Ctrl+Enter</code> to save version notes; in-progress manual backups can be cancelled anytime), starred checkpoints, and 30-day pre-restore protection points stay protected from routine thinning. Search with <code>&amp;</code> / <code>|</code> / <code>-</code>, verify integrity, inspect net diffs, choose <strong>Keep Newer Flashcards vs. Rollback</strong>, <strong>Restore Missing Annotations Only</strong>, or save an independent copy; after restoring, a <strong>Pending Verification</strong> banner lets you jump back to the pre-restore point or dismiss once verified;</li>
-<li>Use <strong>Select Versions</strong> for batch deletion (click <strong>Select Auto Versions</strong> to select only unstarred auto snapshots safely), and <strong>Storage &amp; Maintenance</strong> to tune the storage budget or manage history trash and independent copies;</li>
-<li><strong>Pre-Upgrade Auto-Protection</strong>: Before in-app updates, manual overwrite upgrades, or schema migrations, KineX automatically saves a version-tagged, deduplicated <strong>Pre-upgrade backup</strong> (without duplicating large media). It auto-cleans after <strong>14 days</strong> by default—configurable under <strong>Settings → Data → Advanced → Version history</strong> (<code>7 / 14 / 30 days</code> or off)—and starring any point in <strong>Data History → Protected</strong> keeps it forever.</li>
+<li>Manual backups (<code>⌘↩</code> / <code>Ctrl+Enter</code> saves notes), starred snapshots, and 30-day pre-restore checkpoints are never thinned automatically;</li>
+<li>Inspect net changes before restoring, choose <strong>Keep Newer Flashcards</strong> (rolling back notes without losing recent review progress) or <strong>Restore Missing Annotations Only</strong>, or extract a snapshot as a separate theme copy.</li>
 </ul>
 </li>
+<li><strong>Automatic Pre-Upgrade Backups</strong>: Before in-app updates, manual overwrite installs, or database migrations, KineX automatically records a deduplicated <strong>Pre-upgrade backup</strong> (retained for 14 days by default without duplicating heavy media; star any entry to keep forever).</li>
 </ul>
 <div class="gd-callout info">
-  <strong>Safest Way to Upgrade</strong>
-  <span>① <strong>For regular updates, install directly over the app or use in-app updates—never uninstall first</strong> (KineX auto-creates a 14-day pre-upgrade restore point and prevents older builds from overwriting newer formats); ② <strong>On desktop</strong>, bind a local Workspace Folder (outside real-time cloud drives) or enable sync so your library stays independent of the app binary; ③ <strong>On phones & tablets</strong>, uninstalling clears private storage—always export a <code>.zip</code> archive or sync before uninstalling or downgrading; ④ Android debug builds stay isolated from release data.</span>
+  <strong>Safest Upgrade Practice</strong>
+  <span>① <strong>Always install updates directly over your existing app or use in-app updates—never uninstall first</strong>; ② <strong>On desktop</strong>, bind a local Workspace Folder (outside real-time cloud drives) or enable sync; ③ <strong>On phones and tablets</strong>, uninstalling wipes app-private storage—export a <code>.zip</code> archive or finish syncing before uninstalling or downgrading.</span>
 </div>
 <p><img loading="lazy" decoding="async" src="../assets/en/p12-settings-data.webp" alt="Settings -&gt; Data tab for full-library archive export and maintenance"></p>
-<p class="gd-cap">Use <strong>Settings → Data</strong> to export/import <code>.zip</code> full-workspace archives, inspect the 7-bucket storage breakdown, or clean unreferenced data.</p>
+<p class="gd-cap">Open <strong>Settings › Data</strong> to inspect your 7-category storage breakdown, restore items from the 30-day Trash, clean unreferenced blobs, or export/import <code>.zip</code> full-workspace archives.</p>
     </section>
     <nav class="gd-pager" aria-label="Pagination">
       <a class="gd-pager-card prev" href="../media/"><small>Previous</small><span><i>06</i> Media, Read-Aloud, Recording & Stats</span></a>

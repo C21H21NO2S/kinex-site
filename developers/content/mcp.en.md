@@ -2,7 +2,7 @@
 
 Connect desktop IDEs and CLI AI agents via Streamable HTTP (`http://127.0.0.1:45129/mcp`) to query source passages, export structured theme digests in one call, and push curated Markdown/HTML research packs straight into KineX through the AI Inbox.
 
-> Built for **KineX 0.1.0-beta.8+** (Opt-in · Loopback `127.0.0.1` · Per-client Bearer auth · **23 built-in tools**)
+> Built for **KineX 0.1.3+** (Opt-in · Loopback `127.0.0.1` · Per-client Bearer auth · **23 built-in tools**)
 
 <a id="setup"></a>
 ## 1. One-Click Setup for 11 Clients + Universal HTTP Clients (TRAE, Zed, etc.)

@@ -1,14 +1,14 @@
 # Plugins & Open Ecosystem
 
-Extend KineX themes, Read-Aloud TTS voices, selection lookup dictionaries, scholarly search, note/flashcard exporters, structured importers, private media libraries, and MCP assistant workflows using **Plugin API v1.2** and the **Local MCP Server** under strict least-privilege sandboxing.
+Extend KineX themes, Read-Aloud TTS voices, selection lookup dictionaries, scholarly search, open/private media playback and external subtitles, note/flashcard exporters, structured importers, and MCP assistant workflows using **Plugin API v1.3** and the **Local MCP Server** under strict least-privilege sandboxing.
 
-> Built for **KineX 0.1.0-beta.8+** (Plugin API `1.2` · Streamable HTTP MCP · `23` built-in tools)
+> Built for **KineX 0.1.3+** (Plugin API `1.3` · Streamable HTTP MCP · `23` built-in tools)
 
 <div class="gd-cards">
   <a class="gd-card" href="plugin-api/">
     <small>API · 02</small>
-    <strong>Plugin API v1.2 Specification</strong>
-    <span>Complete <code>manifest.json</code> contract, 8 active contribution domains, 25 permission keys, exact JSON schemas, and runnable templates.</span>
+    <strong>Plugin API v1.3 Specification</strong>
+    <span>Complete <code>manifest.json</code> contract, 8 active contribution domains (including Open Media Plugin v1.3), 25 permission keys, exact JSON schemas, and runnable templates.</span>
   </a>
   <a class="gd-card" href="mcp/">
     <small>MCP · 03</small>
@@ -29,7 +29,7 @@ KineX provides two complementary extension layers designed around explicit permi
 
 | Layer | Best For | Trust & Execution Boundary | Supported Platforms |
 | :--- | :--- | :--- | :--- |
-| **Plugin System<br/>Plugin API v1.2** | Light/dark themes, Read-Aloud TTS bridges, selection dictionaries, scholarly search, private media & external subtitles, note/flashcard exporters, and structured importers | `declarative` JSON, loopback/LAN `local-http`, or shell-free `stdio` child processes scoped by `permissions`, `allowedHosts`, response sanitizers, and circuit breakers | **Desktop**: full `stdio`, `local-http`, and declarative<br/>**Mobile / Web**: declarative themes & compliant HTTP specs |
+| **Plugin System<br/>Plugin API v1.3** | Light/dark themes, Read-Aloud TTS bridges, selection dictionaries, scholarly search, open/private media playback & external subtitles, note/flashcard exporters, and structured importers | `declarative` JSON, loopback/LAN `local-http`, or shell-free `stdio` child processes scoped by `permissions`, `allowedHosts`, response sanitizers, and circuit breakers | **Desktop**: full `stdio`, `local-http`, and declarative<br/>**Mobile / Web**: declarative themes & compliant HTTP specs |
 | **Local MCP Server<br/>Streamable HTTP** | Connecting **Cursor, Claude Code, Codex, TRAE**, etc. to read passages, export structured theme digests, draft flashcards/whiteboards/roadmaps, or propose curated study packs | Loopback-only (`127.0.0.1:45129/mcp`) with OS keychain Bearer Tokens and Host/Origin guards; proposals review inside **AI Inbox** with `Ctrl+Z` undo | Windows / macOS (mobile clients connect via LAN AI Relay) |
 
 ### Where Installed Plugins Appear & Self-Test Verification
@@ -44,7 +44,7 @@ Every active contribution domain is wired directly into KineX's UI and supports 
 | **Structured Importers** *(v1.2)* | `contributes.contentImporters` | Material sidebar **`+` Import** menu (adds one item per enabled importer) | **Self-Test** runs a sample parse check; podcast Show Notes, RSS feeds, structured notes |
 | **Selection Lookup** *(v1.2)* | `contributes.lookupProviders` | Reader text-selection toolbar **Look Up** icon (shows inline card with switcher + **Web Dictionary** fallback) | **Self-Test** queries `"spaced repetition"`; built-in glossaries or local MDX/GoldenDict HTTP services |
 | **AI Chat Web Search** | `contributes.searchProviders` | **AI Chat** multi-track search (respects Privacy Lock LAN-only filtering) | Enable switch then click **Self-Test**; SearXNG, arXiv, Semantic Scholar |
-| **Media & Subtitles** | `mediaSources` / `mediaSubtitles` | Course URL import & Media Player subtitle panel | **Self-Test** checks metadata/cue resolution; Jellyfin/Emby libraries, local Whisper.cpp |
+| **Open Media & Subtitles** *(v1.3)* | `mediaSources` / `mediaSubtitles` | Media URL cover & playback resolver, isolated auth/quality/entitlement negotiation, and Companion Sidebar (**Subtitles**) | **Self-Test** checks metadata/cue resolution; open media connectors, Jellyfin/Emby libraries, local Whisper.cpp |
 | **OAuth & Reserved Fields** | `oauth` / other fields | `oauth` handles `kinex://plugin-auth/<pluginId>` PKCE callbacks | `pricingSources`, `relayEndpoints`, and `studyPresets` are currently reserved manifest fields (see API spec) |
 
 > Note: Encrypted `.kxa` answer vaults, host credentials, and core sync pipelines remain strictly isolated inside KineX.
@@ -76,7 +76,7 @@ flowchart TB
 ### Local Hot-Loading & Packaging Your Own
 
 1. Expand **Advanced · Developer Local Debugging** at the bottom of **Settings → Plugins & Extensions** and point it to your source folder containing `manifest.json`;
-2. Point your AI coding assistant to [`/developers/llms.txt`](llms.txt) for exact v1.2 schemas;
+2. Point your AI coding assistant to [`/developers/llms.txt`](llms.txt) for exact v1.3 schemas;
 3. Zip the root folder containing `manifest.json` as a `.kxplugin` archive:
 
 ```bash

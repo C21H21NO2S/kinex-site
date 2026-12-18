@@ -3,12 +3,12 @@
      `npm run guide`. -->
 <html lang="zh-CN" class="legal guide" data-lang="zh" data-theme="dark"
   data-title-zh="主题、素材与阅读 — KineX 使用手册" data-title-en="Themes, Materials & Reading — KineX Guide"
-  data-desc-zh="管理主题与多格式素材、自定义封面、阅读排版与标注、自动摘录分组、内置网页阅读窗与 14 平台在线视频封面卡。" data-desc-en="Manage themes, materials, custom covers, typography, highlights & auto-excerpts, built-in Web Reader, and 14-platform online video cards.">
+  data-desc-zh="管理阅读主题与多格式素材、大型 PDF 极速阅读与手写批注、固定摘录目标、内置网页阅读窗与 14 平台在线视频封面卡。" data-desc-en="Manage themes, multi-format materials, fast large-PDF reading & ink, pinned excerpt targets, built-in Web Reader, and 14-platform online video cards.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>主题、素材与阅读 — KineX 使用手册</title>
-<meta name="description" content="管理主题与多格式素材、自定义封面、阅读排版与标注、自动摘录分组、内置网页阅读窗与 14 平台在线视频封面卡。">
+<meta name="description" content="管理阅读主题与多格式素材、大型 PDF 极速阅读与手写批注、固定摘录目标、内置网页阅读窗与 14 平台在线视频封面卡。">
 <meta name="theme-color" content="#262626" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#EFEFEF" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://kinexnote.com/guide/reading/">
@@ -72,13 +72,13 @@
         <li data-nav-item><a href="../sync/"><i>07</i><span>工作空间、同步与备份恢复</span></a></li>
         <li data-nav-item><a href="../settings/"><i>08</i><span>账号、设置、快捷键与 FAQ</span></a></li>
       </ol>
-      <a class="gd-side-link" href="../../developers/"><strong>插件与开放接口</strong><span>扩展 KineX 能力：Plugin API v1.2 与本机 MCP →</span></a>
+      <a class="gd-side-link" href="../../developers/"><strong>插件与开放接口</strong><span>扩展 KineX 能力：Plugin API v1.3 与本机 MCP →</span></a>
     </div>
   </aside>
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · 使用手册 · 02</span></p>
     <h1>主题、素材与阅读</h1>
-    <p class="lg-lead gd-tag">管理全格式文档与图片、共享素材库、网页抓取与站点规则、14 平台在线视频封面卡、多栏阅读排版与纸张纹理，以及高亮评论、拖拽进白板树与跨区连线。</p>
+    <p class="lg-lead gd-tag">管理全格式书籍与多媒体、跨主题共享素材库、网页批量抓取、14 平台在线视频封面卡，搭配百兆级大型 PDF 极速无闪烁阅读、流式电子书纸张排版、固定摘录目标与跨区双向连线。</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -93,73 +93,72 @@
       <li><a href="../sync/"><i>07</i><span>工作空间、同步与备份恢复</span></a></li>
       <li><a href="../settings/"><i>08</i><span>账号、设置、快捷键与 FAQ</span></a></li>
     </ol>
-    <a class="gd-mob-cross" href="../../developers/">扩展 KineX 能力：Plugin API v1.2 与本机 MCP →</a>
+    <a class="gd-mob-cross" href="../../developers/">扩展 KineX 能力：Plugin API v1.3 与本机 MCP →</a>
   </details>
   <nav class="toc gd-ontoc" aria-label="本页目录">
     <h2>本页目录</h2>
     <ol>
-        <li><a href="#materials"><i>01</i><span>导入材料、格式支持、文件夹与共享素材库</span></a></li>
+        <li><a href="#materials"><i>01</i><span>导入材料、支持格式与共享素材库</span></a></li>
         <li><a href="#pasted-video-cards"><i>02</i><span>内置网页阅读窗与 14 平台在线视频封面卡</span></a></li>
-        <li><a href="#reading"><i>03</i><span>多格式阅读器、高亮评论、拖拽进白板与跨区连线</span></a></li>
+        <li><a href="#reading"><i>03</i><span>大型 PDF 极速阅读、流式排版与手写批注</span></a></li>
+        <li><a href="#固定摘录目标-图文混排拖入白板与笔记汇总"><i>04</i><span>固定摘录目标、图文混排拖入白板与笔记汇总</span></a></li>
     </ol>
   </nav>
   <div class="lg-body">
 
     <section id="materials">
-      <h2><span class="no">01</span><span class="h2-txt">导入材料、格式支持、文件夹与共享素材库</span></h2>
+      <h2><span class="no">01</span><span class="h2-txt">导入材料、支持格式与共享素材库</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/p03-add-menu.webp" alt="导入材料菜单与素材管理面板：导入文件、整个文件夹、添加音视频与网页导入"></p>
-<p class="gd-cap">在左侧 <strong>素材管理</strong> 点击顶部 <strong>+</strong> 号或直接把文件、文件夹拖进工作区即可导入。</p>
+<p class="gd-cap">点击左侧 <strong>素材管理</strong> 顶部的 <strong>+</strong> 号，或直接将文件、文件夹拖入窗口即可完成导入。</p>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">导入入口</th>
-<th style="text-align:left">支持格式与适合场景</th>
+<th style="text-align:left">导入方式</th>
+<th style="text-align:left">支持格式与适用场景</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>导入材料</strong></td>
-<td style="text-align:left"><strong>文档与电子书</strong>：<code>PDF</code>、<code>EPUB</code>、<code>MOBI</code>、<code>AZW3</code>、<code>FB2</code>、<code>TXT</code>、<code>HTML/HTM</code>、<code>Markdown</code><br/><strong>独立图片</strong>：<code>PNG</code>、<code>JPG/JPEG</code>、<code>WebP</code>、<code>GIF</code>、<code>SVG</code>、<code>BMP</code>、<code>AVIF</code><br/><strong>本地音视频</strong>：<code>MP4</code>、<code>M4V</code>、<code>WebM</code>、<code>MKV</code>、<code>MOV</code>、<code>AVI</code>、<code>OGV</code> / <code>MP3</code>、<code>M4A</code>、<code>AAC</code>、<code>WAV</code>、<code>FLAC</code>、<code>OGG</code>、<code>OPUS</code><br/><em>(注：受 DRM 保护的电子书不保证可读；<code>.cbz</code> 暂未启用)</em></td>
+<td style="text-align:left"><strong>文档与电子书</strong>：<code>PDF</code>、<code>EPUB</code>、<code>MOBI</code>、<code>AZW3</code>、<code>FB2</code>、<code>TXT</code>、<code>HTML/HTM</code>、<code>Markdown</code><br/><strong>独立图片</strong>：<code>PNG</code>、<code>JPG/JPEG</code>、<code>WebP</code>、<code>GIF</code>、<code>SVG</code>、<code>BMP</code>、<code>AVIF</code><br/><strong>本地音视频</strong>：<code>MP4</code>、<code>M4V</code>、<code>WebM</code>、<code>MKV</code>、<code>MOV</code>、<code>AVI</code>、<code>OGV</code> / <code>MP3</code>、<code>M4A</code>、<code>AAC</code>、<code>WAV</code>、<code>FLAC</code>、<code>OGG</code>、<code>OPUS</code><br/><em>(注：受 DRM 加密保护的电子书不支持直接解析；<code>.cbz</code> 暂未开放)</em></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>导入 Markdown 文件夹</strong></td>
-<td style="text-align:left">完整保留嵌套目录结构与本地图片附件</td>
+<td style="text-align:left">完整保留多级目录结构与本地相对路径图片附件</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>添加网页</strong></td>
-<td style="text-align:left">批量提取公开文章正文，生成带来源信息的离线阅读副本</td>
+<td style="text-align:left">批量提取公开文章正文，生成带来源元信息的离线阅读副本</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>添加音视频来源</strong></td>
-<td style="text-align:left">本机原文件（单选或整目录最多 2,000 个）、公开媒体直链 / 在线视频页，或 <strong>OpenList</strong> 网盘</td>
+<td style="text-align:left">本机原文件（单选或整目录最多 2,000 个）、公开媒体直链 / 在线视频页，或 <strong>OpenList</strong> 私有网盘</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>内容导入插件</strong></td>
-<td style="text-align:left">启用扩展插件（如播客 RSS）后，<code>+</code> 菜单底部会自动出现对应导入项</td>
+<td style="text-align:left">启用扩展插件（如播客 RSS 导入器）后，<code>+</code> 菜单底部会自动挂载对应入口</td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>重复文件自动查重</strong>：导入与当前主题内容哈希一致的普通文件时，系统会直接打开已有素材并提示，如有需要也可选择「仍要再导入一份」。</li>
-<li><strong>本地 <code>.html</code> 导入二选一</strong>：导入本地网页文件时可选择 <strong>「按原网页导入」</strong> 或 <strong>「转成 Markdown 文章」</strong>（可连同 <code>_files</code> 图片目录一起拖入，转换能力需会员权益）。</li>
-<li><strong>共享素材库（跨主题复用）</strong>：点击素材栏工具按钮打开 <strong>共享素材库</strong> 浮窗，支持全库搜索、列表/封面/网格视图及缩放滑块，按主题、阅读状态、处理状态或标签过滤；可把大部头教材挂载到当前或其它主题（不重复占空间），也可查看/卸载跨主题挂载、导出 Markdown 附件包或全局清除。</li>
-<li><strong>丢失文件批量重连</strong>：以「引用原文件」方式添加的文件移动位置后，素材栏顶部会出现断链计数提醒，选择新文件夹即可按文件名批量重新关联。</li>
+<li><strong>内容哈希自动查重</strong>：导入当前主题已存在的同内容文件时，系统直接打开既有素材并温和提示，按需也可选择「仍要再导入一份」。</li>
+<li><strong>本地 <code>.html</code> 双模式导入</strong>：可选 <strong>「按原网页导入」</strong> 或 <strong>「转成 Markdown 文章」</strong>（支持连同 <code>_files</code> 资源目录一并拖入，转换能力需订阅权益）。</li>
+<li><strong>共享素材库（跨主题零冗余复用）</strong>：打开素材栏顶部的 <strong>共享素材库</strong> 浮窗，可将大部头教材或工具书同时挂载到多个阅读主题而不重复占用磁盘；支持全库搜索、列表/封面/网格缩放、按阅读状态与标签筛选，以及导出 Markdown 附件包。</li>
+<li><strong>断链文件批量重连</strong>：以「引用原文件」接入的本地文件移动目录后，素材栏顶部会提示缺失数量，指定新目录即可按文件名一次性重新关联。</li>
 </ul>
 <details class="gd-fold">
-<summary>展开：视图缩放、右键菜单、4 种自定义封面、全库层级标签与批量网页导入</summary>
+<summary>展开：素材视图、4 种自定义封面、目录分页、全库标签树与批量网页抓取</summary>
 <div class="gd-fold-body">
 <ul>
-<li><strong>视图模式、尺寸滑块与快捷菜单</strong>：顶部可在 <strong>列表 / 封面 / 网格</strong> 间切换，再次点选已激活的「封面/网格」按钮可拉出尺寸滑块（双击复位）。行内实时显示阅读/渐进阅读进度、AI 研学角标与丢失/跨设备状态；把素材行直接拖向阅读窗格即可在目标位置打开或分屏。焦点位于「素材 / 目录 / 笔记」页签栏时可用 <code>←</code> / <code>→</code> 方向键切换分页；<strong>右键素材栏顶部的主题标题栏</strong>，可快捷重命名主题、导出、新建子文件夹、导入材料、添加网页或管理标签。</li>
-<li><strong>素材右键完整动作</strong>：支持在阅读区打开、AI 伴读/总结/路线（文件夹也可直接做 AI 总结）、放到白板、设置封面、加入渐进阅读、添加/编辑标签、HTML 转 Markdown、重命名、重新链接、定位磁盘路径与删除（桌面工作空间文件夹会把文件移入 30 天回收站）。</li>
-<li><strong>4 种自定义材料封面</strong>：在右键菜单点 <strong>设置封面…</strong> 支持 ① 上传图片；② <strong>从内容截取</strong>（直接在阅读区拉框裁切画面或文字）；③ <strong>用当前页</strong>（PDF 专属）；④ <strong>视频画面右键「设为视频封面（当前画面）」</strong>；也随时可「恢复默认」。</li>
-<li><strong>目录分页（<code>Alt+O</code>）</strong>：支持一键展开/折叠全部、定位当前章、基于目录生成阅读路线，以及区分原生内嵌（<code>内</code>）与 AI 外挂章节（<code>外</code>/<code>AI</code>）；<strong>右键任意目录章节</strong>可直接发起该章 <strong>AI 伴读</strong> 或 <strong>AI 总结</strong>，文档无内嵌目录时可一键「AI 研学 · 生成外挂章节」。</li>
-<li><strong>全库统一标签树</strong>：在素材菜单或顶栏标签按钮打开 <strong>标签管理</strong>，支持无限级子标签（如 <code>计算机/系统/编译</code>）、拖拽重排改父级、全局重命名或删支；全工作空间所有主题、素材与收藏共用同一棵标签树。</li>
-<li><strong>网页批量导入与任务中心</strong>：
+<li><strong>三种视图与拖拽分屏</strong>：顶部可切换 <strong>列表 / 封面 / 网格</strong>（再次点击当前激活的封面/网格按钮可拉出尺寸滑块，双击滑块复位）；行内直观显示阅读进度、渐进阅读与 AI 研学徽标；将任意素材直接拖向阅读窗即可替换或拆分新窗格。<strong>右键侧栏顶部的主题标题</strong>，可就地重命名主题、新建子目录、导入资料或管理标签。</li>
+<li><strong>4 种自定义材料封面</strong>：右键素材选 <strong>设置封面…</strong>，支持 ① 上传本地图片；② <strong>从内容截取</strong>（直接在阅读区拉框裁切）；③ <strong>用当前页</strong>（PDF 专属）；④ 视频画面右键 <strong>「设为视频封面（当前画面）」</strong>。</li>
+<li><strong>目录分页（macOS <code>⌥O</code> / Windows <code>Alt+O</code>）</strong>：支持一键全展/全折、定位当前阅读章节、按目录生成学习路线，并清晰区分原书内嵌目录（<code>内</code>）与 AI 生成的外挂章节（<code>外</code>/<code>AI</code>）；右键任意章节可直接对该章发起 <strong>AI 伴读</strong> 或 <strong>AI 总结</strong>。</li>
+<li><strong>全库统一层级标签树</strong>：支持无限层级子标签（如 <code>计算机/系统/存储</code>）、拖拽改父级与全局重命名；所有阅读主题、素材与全局收藏共享同一棵标签树。</li>
+<li><strong>网页批量抓取与站点规则</strong>：
 <ul>
-<li>支持一次粘贴最多 <strong>50 条 URL</strong>、勾选「自动加入渐进阅读」、指定目标主题与嵌套文件夹（可就地建子目录）；</li>
-<li>可自定义文件命名规则（<code>*</code> 原标题 / <code>{n}</code> 序号 / <code>{host}</code> 域名）与 <strong>来源信息头 Markdown 模板</strong>（<code>{title}/{url}/{added}/{author}/{site}/{published}</code>）；</li>
-<li><strong>移动端可切换处理设备</strong>：<code>自动 / 本机立即处理 / 交给桌面端处理</code>（通过同步交由电脑端抓取后回传）；</li>
-<li><strong>按站点提取规则</strong>：在 <strong>设置 → 阅读 → 高级</strong> 按 <code>域名 | 正文选择器 | 去除选择器</code> 自定义抓取规则，内置微信公众号、知乎专栏、掘金、博客园、CSDN、简书、GitHub、Medium 共 8 个一键预设。</li>
+<li>一次最多粘贴 <strong>50 条 URL</strong>，支持自动加入渐进阅读、自定义命名模板（<code>*</code> 原标题 / <code>{n}</code> 序号 / <code>{host}</code> 域名）与来源信息头（<code>{title}/{url}/{added}/{author}/{site}/{published}</code>）；</li>
+<li><strong>手机端跨端代抓</strong>：可选 <code>自动 / 本机立即处理 / 交给桌面端处理</code>，通过同步让电脑抓取复杂页面后自动回传；</li>
+<li><strong>自定义提取选择器</strong>：在 <strong>设置 › 阅读 › 高级</strong> 按 <code>域名 | 正文选择器 | 去除选择器</code> 配置规则，内置微信公众号、知乎专栏、掘金、博客园、CSDN、简书、GitHub、Medium 共 8 套一键预设。</li>
 </ul>
 </li>
 </ul>
@@ -169,110 +168,182 @@
     <section id="pasted-video-cards">
       <h2><span class="no">02</span><span class="h2-txt">内置网页阅读窗与 14 平台在线视频封面卡</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/p07b-online-video-card.webp" alt="添加音视频来源：本机原文件、公开媒体直链（14+ 在线视频平台）与 OpenList"></p>
-<p class="gd-cap">KineX 对主流视频站点提供免登录直链与封面卡解析：粘贴链接即可作为素材卡放进白板、打开内嵌播放并关联时间轴笔记。</p>
+<p class="gd-cap">粘贴主流视频网页链接或公开流地址，即可在白板上生成带封面的视频素材卡，并在阅读区并排打开内嵌播放与时间轴笔记。</p>
 <ul>
-<li><strong>原生支持 14 类平台链接（所有用户免费使用）</strong>：
+<li><strong>原生支持 14 类在线视频平台（免费核心功能）</strong>：
 <ul>
-<li><strong>直接内嵌播放器</strong>：<code>YouTube</code>、<code>B站（Bilibili）</code>、<code>Vimeo</code>、<code>抖音</code>、<code>TikTok</code>、<code>AcFun</code>、<code>新片场</code>、<code>TED</code>、<code>Loom</code>、<code>优酷</code>、<code>腾讯视频</code>；</li>
-<li><strong>内置网页窗解析播放</strong>：<code>Dailymotion</code>、<code>爱奇艺</code>、<code>西瓜视频</code>（以及桌面端 <code>TikTok</code>、通用网页 <code>VideoObject</code> 探针与扩展插件源如 <strong>Jellyfin / Emby</strong>、<strong>播客 RSS</strong>）。</li>
+<li><strong>直接内嵌播放</strong>：<code>YouTube</code>、<code>B站（Bilibili）</code>、<code>Vimeo</code>、<code>抖音</code>、<code>TikTok</code>、<code>AcFun</code>、<code>新片场</code>、<code>TED</code>、<code>Loom</code>、<code>优酷</code>、<code>腾讯视频</code>；</li>
+<li><strong>内置网页窗播放</strong>：<code>Dailymotion</code>、<code>爱奇艺</code>、<code>西瓜视频</code>（同时支持桌面端通用网页视频识别，以及开放媒体插件扩展的 <strong>Jellyfin / Emby</strong>、<strong>播客 RSS</strong> 等来源）。</li>
 </ul>
 </li>
-<li><strong>在线视频播放器专属操作</strong>：顶栏支持 <strong><code>定位</code></strong>（定位白板视频卡）、<strong><code>时间戳摘录</code></strong>（支持自动同步当前播放时间或手动输入 <code>mm:ss</code> / <code>±5s</code> 微调，可选放置到「跟随白板 / 视频结构树 / 进入编组」，按 <code>Ctrl+Enter</code> 发送）、<strong><code>16:9 ⇄ 9:16</code></strong> 竖屏比例切换、导入本地 <code>.srt/.vtt</code> 伴读字幕（点击字幕跳时间），以及一键切到内置网页窗或外部浏览器。</li>
+<li><strong>清爽伴读操作坞</strong>：不堆砌冗余顶栏标题，底部伴读坞集中提供 <strong>定位白板卡片</strong>、<strong>时间戳摘录</strong>（自动同步播放进度或手动微调 <code>±5s</code>，可选落入「跟随白板 / 视频结构树 / 指定编组」，按 <code>⌘↩</code> / <code>Ctrl+Enter</code> 发送）、<strong>伴读侧栏（本地 <code>.srt/.vtt</code> 与外挂字幕 / AI 研学）</strong>，以及 <code>⋯</code> 菜单中的 <strong><code>16:9 ⇄ 9:16</code> 横竖屏切换</strong>、内置网页浏览与开放媒体插件管理。</li>
 <li><strong>内置网页阅读窗（Web Reader）</strong>：
 <ul>
-<li>打开网页或参考卡片时直接在 KineX 工作区内部并排浏览，支持后退/前进/刷新、页内查找（<code>Ctrl+F</code>）与默认开启的 <strong>防追踪及弹窗拦截</strong>；</li>
-<li>点击 <strong>下载到本地</strong> 可将网页转为干净的离线 Markdown 素材，并<strong>自动把 AI 对话和白板卡片里指向该 URL 的引用重绑到本地副本</strong>；</li>
-<li>桌面安装版支持点击 <strong>独立窗</strong> 把网页弹出到独立窗口，弹出状态可一键重新嵌入或外开（外开自动携带原文高亮定位锚点 Text Fragment）。</li>
+<li>在工作区内并排查阅参考网页，内置后退/前进/刷新、页内查找（<code>⌘F</code> / <code>Ctrl+F</code>）以及默认开启的 <strong>防追踪与弹窗拦截</strong>；</li>
+<li>点击 <strong>下载到本地</strong> 可将网页转为干净的离线 Markdown 素材，并<strong>自动将 AI 对话与白板卡片里指向该 URL 的引用重绑到本地副本</strong>；桌面端还支持弹出为独立窗口。</li>
 </ul>
 </li>
 </ul>
     </section>
 
     <section id="reading">
-      <h2><span class="no">03</span><span class="h2-txt">多格式阅读器、高亮评论、拖拽进白板与跨区连线</span></h2>
-<h3>PDF 与流式电子书（EPUB / MOBI / AZW3 / FB2 / TXT / Markdown / 图片）</h3>
-<ul>
-<li>
-<p><strong>PDF 阅读与手写批注</strong>：</p>
-<ul>
-<li>右下角页码可点击直接输入跳转（<code>Ctrl+G</code>），双击空白适配页宽，支持 <code>25%–400%</code> 缩放（<code>Ctrl+滚轮</code> 经过页宽自动吸附；在<strong>任意阅读工具模式下均支持 <code>Ctrl+手写笔拖动</code> 围绕落点连续缩放</strong>）、<code>空格+拖动</code>/<code>中键</code>/<code>右键</code> 平移，以及 <strong>1–4 页多栏并排</strong>；</li>
-<li><strong>暗黑模式原图保护</strong>：深色模式下自动柔和反色纸面文字，同时在照片、图表上覆盖原色图层，插图不发灰变负片；</li>
-<li><strong>PDF 手写、停顿成型与批量批注</strong>：支持 <strong>中性笔（免费）/ 钢笔 / 铅笔-HB</strong> 跨页连续书写不被页缝切断（处于「文本选择 <code>T</code>」时，硬件手写笔落笔也可直接书写）；支持 <strong>手绘停顿自动成型</strong>（默认开启，可在手写笔二级栏开关「成型」），停顿即可自动转为矢量直线或几何图形，未抬笔前可横向缩放、纵向旋转（<code>15°</code> 磁吸，按 <code>Ctrl</code>/<code>Alt</code> 自由角度，按 <code>Esc</code> 取消），松手后可一键「恢复手绘」，也可按住 <strong><code>Shift</code></strong> 画 45° 吸附直线；支持 <strong><code>Ctrl + 左键拖动</code></strong> 临时高亮、<strong><code>Alt + 左键拖动</code></strong> 临时擦除；选区工具（<code>M</code>）与 <strong><code>Shift + 点击</code></strong> 可多选高亮或矩形框（<code>R</code>）统一改色或按 <code>Delete</code> 批量删除（<code>Esc</code> 取消选择），右键高亮色块圆点可自定义颜色；</li>
-<li><strong>智能段落合并与脚注</strong>：复制或摘录 PDF 时自动合并断行连字符并过滤页边图号；鼠标悬停脚注数字自动识别并弹出气泡；若 PDF 原有高亮意外丢失，可根据白板摘录卡自动重建恢复。</li>
-</ul>
-</li>
-<li>
-<p><strong>EPUB / TXT / Markdown / HTML / 图片流式阅读器</strong>：</p>
-<ul>
-<li><strong>逐书排版记忆与纸张纹理</strong>：字号、字距、行距、段距按每本书独立记忆（最多 400 本，双击滑块或点复位恢复原书 CSS）；支持全局边距、对齐、中英智能首行缩进，以及 <strong>1 栏滚动 vs 2–4 栏横向翻页</strong>（2–4 栏分页模式下<strong>滚轮直接翻页</strong>，按住 <code>Ctrl/Cmd</code> 滚轮缩放字号）；<strong>双击空白处同样可适配页宽</strong>（若触控设置将双击设为「选中整句」，在自动摘录 <code>A</code> 工具下双击可直接整句摘录）；可选 <strong>9 种护眼纸色 + 4 种纸张纹理</strong>（右键自定义纸张色点可修改或删除，双击纹理强度滑块可复位）；</li>
-<li><strong>TXT 智能编码与 12 条正则分章</strong>：自动辨识 UTF-16/UTF-8/GB18030/Big5，无章长文本每 900 行自动分段；在 <strong>设置 → 阅读 → 高级</strong> 可设最多 12 条正则规则（内置 7 条中文/6 条英文一键预设）；</li>
-<li><strong>免切工具修饰键 &amp; 拖动工具栏</strong>：按住 <strong><code>Ctrl + 左键拖动</code></strong> 临时高亮，按住 <strong><code>Alt + 左键拖动</code></strong> 临时擦除（PDF 与流式/EPUB 均支持；处于 <code>T</code> 文本选择模式下也可直接点选已有高亮进行编辑、改色或拖入白板）；拖动阅读工具栏的「文本选择」按钮可自由停靠横/竖排，折叠为侧边小箭头后长按可上下或跨侧拖动；</li>
-<li><strong>交互式代码块与长图切片</strong>：代码块支持切换语言重新高亮、单块开关自动换行、吸顶「复制代码」按钮，且 <strong>代码块与图片均可直接摘录或拖到白板</strong>；超长图片自动分片流畅渲染；</li>
-<li><strong>原文修改自动重锚定 &amp; 跨主题标注叠加</strong>：外部更新文档后，原有高亮会自动按前后文重锚定，未匹配的条目安全保留在章末「待核对」区；共享材料如在其他主题做过笔记，顶部会出现提示条支持一键叠加只读标注。
-<a id="pdf-touch"></a></li>
-</ul>
-</li>
-<li>
-<p><strong>触控设备智能适配（配笔平板 / 纯触控设备）与零误触缩放</strong>：</p>
-<ul>
-<li><strong>配笔平板（有硬件手写笔，含无需蓝牙/电池的 EMR 电磁笔）</strong>：设备首次检测到手写笔（悬停或落笔）后，会自动在本机记住「已配笔」状态（仅本机生效，不影响无笔手机）。在未开启「鼠标/触控出墨」时，<strong>手写笔直连全部标注工具</strong>，而<strong>手指在全部 7 个工具下始终支持单指上下滚页、单指/双指横向展开折叠目录与 AI 面板、长按选词及双指捏合缩放</strong>，即使刚打开新文档、手写笔尚未靠近屏幕，手指误触画框或擦除的风险也彻底消除；若临时未带笔，只需在工具栏打开「鼠标/触控出墨」，即可按下方表 2 规则用手指操作。</li>
-<li><strong>纯触控设备（无手写笔）或开启「鼠标/触控出墨」时</strong>：文本类工具（<code>T / A / H</code>）下手势以单指滚页、横向滑动切换抽屉与长按选词为主；<strong>矩形框（<code>R</code>）与选区（<code>M</code>）改用单指长按约 0.26 秒起框/起选后拖动</strong>，从而让立即发起的单指滚页和单指左右滑开关侧栏、AI 面板同样顺畅不冲突；仅**橡皮（<code>E</code>）<strong>与开启「触控出墨」后的</strong>手写笔（<code>B</code>）**将单指即时拖动留给擦除或书写。同时，<strong>双指在全部 7 个工具下随时直接捏合缩放或同向滚页</strong>——即使起笔瞬间落下第二指，系统也会自动撤回未落定草稿并平滑切入缩放。</li>
-<li><strong>移动端阅读区单指 / 双指展开与折叠抽屉（全面兼容）</strong>：左侧边栏（目录 / 素材 / 笔记，自动记忆上次分页）通过<strong>右滑展开、左滑折叠</strong>；右侧一体化 AI 面板（AI 研学 / AI 对话，自动记忆上次分页）通过<strong>左滑展开、右滑折叠</strong>（点空白蒙层或按返回键亦可关闭）。<strong>配笔平板单指 / 双指全 7 工具均可直接滑动</strong>；<strong>纯触控设备下 <code>T / A / H / R / M</code> 单指即滑即开/关，全部 7 个工具及页面放大状态下均可用双指同向左右滑触发</strong>（面板内单指滚动列表或代码块绝不误关抽屉；若已在 <strong>设置 → 触控手势</strong> 自定义阅读区「双指左/右滑」，则优先执行自定义动作）。</li>
-</ul>
-<p><strong>表 1：配笔平板操作对照（已配笔且未开启「鼠标/触控出墨」）</strong></p>
-</li>
-</ul>
+      <h2><span class="no">03</span><span class="h2-txt">大型 PDF 极速阅读、流式排版与手写批注</span></h2>
+<h3>阅读区核心工具与双系统快捷键</h3>
+<p>在阅读区内，再次按下当前已激活的工具键即可切回上一个工具；点击已有高亮可直接改色、加评论或拖上白板，无需先切换工具。</p>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">PDF 工具</th>
+<th style="text-align:left">功能动作</th>
+<th style="text-align:left">macOS</th>
+<th style="text-align:left">Windows</th>
+<th style="text-align:left">触控 / 手写笔操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>文本选择 / 自动摘录</strong></td>
+<td style="text-align:left"><code>T</code> / <code>A</code></td>
+<td style="text-align:left"><code>T</code> / <code>A</code></td>
+<td style="text-align:left">触控长按 <code>0.3 秒</code> 按词划选；配笔平板在 <code>T</code> 下落笔直接手写</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>手写笔 / 荧光笔 / 橡皮</strong></td>
+<td style="text-align:left"><code>B</code> / <code>H</code> / <code>E</code></td>
+<td style="text-align:left"><code>B</code> / <code>H</code> / <code>E</code></td>
+<td style="text-align:left">支持手写笔侧键短按撤销、长按临时擦除及笔尾橡皮</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>矩形框截图 / 标注选区</strong></td>
+<td style="text-align:left"><code>R</code> / <code>M</code></td>
+<td style="text-align:left"><code>R</code> / <code>M</code></td>
+<td style="text-align:left">配笔平板用笔直接拉框；纯触控长按约 <code>0.26 秒</code> 震动后拖动起框</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>临时高亮（免切工具）</strong></td>
+<td style="text-align:left"><code>⌘ + 左键拖动</code></td>
+<td style="text-align:left"><code>Ctrl + 左键拖动</code></td>
+<td style="text-align:left">手写笔第二侧键长按书写（可在 <strong>设置 › 手写笔</strong> 配置）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>临时橡皮（免切工具）</strong></td>
+<td style="text-align:left"><code>⌥ + 左键拖动</code></td>
+<td style="text-align:left"><code>Alt + 左键拖动</code></td>
+<td style="text-align:left">手写笔第一侧键长按或笔尾直接擦除</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>围绕落点连续无级缩放</strong></td>
+<td style="text-align:left"><code>⌘ + 手写笔拖动</code> / <code>⌘ + 滚轮</code></td>
+<td style="text-align:left"><code>Ctrl + 手写笔拖动</code> / <code>Ctrl + 滚轮</code></td>
+<td style="text-align:left">双指捏合缩放（经过适配页宽处自动柔和吸附）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>放大 / 缩小 / 适配页宽</strong></td>
+<td style="text-align:left"><code>⌘=</code> / <code>⌘-</code> / <code>⌘0</code> 或 <code>Z</code></td>
+<td style="text-align:left"><code>Ctrl+=</code> / <code>Ctrl+-</code> / <code>Ctrl+0</code> 或 <code>Z</code></td>
+<td style="text-align:left">双击页面空白处一键适配页宽</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>跳到指定页码（PDF）</strong></td>
+<td style="text-align:left"><code>⌘G</code></td>
+<td style="text-align:left"><code>Ctrl+G</code></td>
+<td style="text-align:left">点击右下角页码胶囊输入页码；移动端拖动底部进度条</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>平移画布（PDF）</strong></td>
+<td style="text-align:left"><code>Space + 拖动</code> / 中键 / 右键拖动</td>
+<td style="text-align:left"><code>Space + 拖动</code> / 中键 / 右键拖动</td>
+<td style="text-align:left">放大超出页宽后<strong>单指左右拖动平移</strong>；标注工具下<strong>双指同向滚页</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>多选标注 / 删除标注</strong></td>
+<td style="text-align:left"><code>⇧ + 单击</code> / <code>Delete</code></td>
+<td style="text-align:left"><code>Shift + 单击</code> / <code>Delete</code></td>
+<td style="text-align:left">选区工具（<code>M</code>）框选多处高亮或矩形框后统一改色或删除</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>从选区制作 Topic / Item</strong></td>
+<td style="text-align:left"><code>⌥X</code> / <code>⌥Z</code></td>
+<td style="text-align:left"><code>Alt+X</code> / <code>Alt+Z</code></td>
+<td style="text-align:left">划词或选中插图后点击浮动菜单「制卡」</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>撤销 / 重做批注</strong></td>
+<td style="text-align:left"><code>⌘Z</code> / <code>⌘⇧Z</code>（或 <code>⌘Y</code>）</td>
+<td style="text-align:left"><code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code>（或 <code>Ctrl+Y</code>）</td>
+<td style="text-align:left"><strong>双指单击</strong> 撤销 · <strong>三指单击</strong> 重做</td>
+</tr>
+</tbody>
+</table></div>
+<h3>超大 PDF 极速秒开、无闪烁缩放与手写成型</h3>
+<ul>
+<li><strong>百兆至 600 MB 级 PDF 极速响应</strong>：采用按需稀疏分块加载与多核并行扫描图解码，大型教材与高清扫描书冷启动、重开与快速翻页流畅不卡顿；高倍缩放松手零回弹，退回常览倍率后自动回收高倍缓存。</li>
+<li><strong>跨区常驻与缩放零闪烁</strong>：往返切换阅读区、白板与闪卡时大型 PDF 保持常驻不发虚；双指缩放或拖动分屏分割线期间，高亮、矩形框、页边导航条、闪卡覆盖标记与深色模式扫描页全程稳定不闪动。</li>
+<li><strong>纯净版面与深色原图保护</strong>：紧凑页间留白，点击页面无刺眼蓝色外框；深色模式下柔和反色纸面文字，同时为照片与彩色图表智能保留原色；支持 <code>1–4</code> 页多栏并排、断行连字符自动合并及脚注悬停预览。</li>
+<li><strong>跨页手写与停顿自动成型</strong>：支持 <strong>中性笔（免费）/ 钢笔 / 铅笔-HB</strong> 跨页连续书写；笔画末尾稍作停顿即可自动转为矢量直线或几何图形（未抬笔前横向拖改大小、纵向拖改角度，按住 <code>⇧</code> / <code>Shift</code> 按 <code>15°</code> 磁吸，按住 <code>⌘</code>/<code>Ctrl</code> 或 <code>⌥</code>/<code>Alt</code> 自由旋转，松手可一键「恢复手绘」）。</li>
+</ul>
+<h3>流式电子书（EPUB / MOBI / AZW3 / FB2 / TXT / Markdown / 图片）</h3>
+<ul>
+<li><strong>逐书排版记忆与护眼纸纹</strong>：字号、字距、行距、段距按每本书独立记忆（双击滑块或点复位恢复原书样式）；支持中英智能首行缩进、<strong>1 栏滚动 vs 2–4 栏横向翻页</strong>（多栏模式下滚轮直接翻页，<code>⌘/Ctrl + 滚轮</code> 缩放字号），以及 <strong>9 种纸色 + 4 种真实纸纹</strong>。</li>
+<li><strong>TXT 智能编码与正则分章</strong>：自动识别 UTF-16 / UTF-8 / GB18030 / Big5，支持在 <strong>设置 › 阅读 › 高级</strong> 配置最多 12 条正则分章规则（内置中英文一键预设）。</li>
+<li><strong>代码块、长图切片与原文重锚定</strong>：代码块支持切换语法高亮语言、单块自动换行、吸顶复制与直接拖上白板；超长图片自动分片流畅渲染；外部修改原文档后，既有高亮按上下文自动重新锚定，无法匹配的条目安全归入章末「待核对」区。</li>
+</ul>
+<h3 id="pdf-touch">配笔平板与纯触控设备防误触分工</h3>
+<ul>
+<li><strong>配笔平板（含免蓝牙 EMR 电磁笔）</strong>：设备首次检测到硬件手写笔（悬停或落笔）后即在本机记住配笔状态。未开启「鼠标/触控出墨」时，<strong>手写笔直连全部 7 个标注工具</strong>，而<strong>手指在任何工具下始终负责单指滚页、横向滑开左右抽屉、长按选词与双指缩放</strong>，彻底杜绝手指误画框或误擦除；若临时未带笔，打开工具栏「鼠标/触控出墨」即可切换为手指绘制。</li>
+<li><strong>纯触控设备（或开启触控出墨时）</strong>：<code>T / A / H</code> 下单指负责滚页、开关抽屉与长按选词；<strong>矩形框（<code>R</code>）与选区（<code>M</code>）采用长按约 <code>0.26 秒</code> 震动提示后拖动起框</strong>，让日常快速单指翻页与拉出侧栏毫不冲突；当 PDF 放大超过页宽、或处于橡皮擦（<code>E</code>）/ 触控出墨（<code>B</code>）时，单指横滑专用于平移页面或擦写，<strong>双指左右滑</strong>则在全部 7 个工具下随时开关目录与 AI 抽屉。</li>
+</ul>
+<p><strong>表 1：配笔平板操作对照（已配笔且未开启「鼠标/触控出墨」）</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:left">阅读工具</th>
 <th style="text-align:left">手写笔操作</th>
-<th style="text-align:left">单指操作</th>
-<th style="text-align:left">双指操作</th>
+<th style="text-align:left">单指触控</th>
+<th style="text-align:left">双指触控</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>文本选择（<code>T</code>）</strong></td>
-<td style="text-align:left">落笔直接手写（免切工具）</td>
-<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点高亮、长按选词</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（自定义设置优先）</td>
+<td style="text-align:left">落笔直接手写批注（免切工具）</td>
+<td style="text-align:left">滚页、左右滑开关侧栏与 AI、轻点高亮、长按选词</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关侧栏与 AI</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>自动摘录（<code>A</code>）</strong></td>
-<td style="text-align:left">拖选文字即高亮并自动摘录至白板</td>
-<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点高亮、长按选词</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
+<td style="text-align:left">拖选文字即高亮并自动落入白板</td>
+<td style="text-align:left">滚页、左右滑开关侧栏与 AI、轻点高亮、长按选词</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关侧栏与 AI</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>高亮（<code>H</code>）</strong></td>
-<td style="text-align:left">拖选文字高亮（松手即着色）</td>
-<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点高亮、长按选中</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
+<td style="text-align:left"><strong>荧光笔（<code>H</code>）</strong></td>
+<td style="text-align:left">拖选文字直接着色高亮</td>
+<td style="text-align:left">滚页、左右滑开关侧栏与 AI、轻点高亮、长按选中</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关侧栏与 AI</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>手写（<code>B</code>）</strong></td>
-<td style="text-align:left">书写与停顿自动成型（笔尾橡皮支持擦除）</td>
-<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong></td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
+<td style="text-align:left"><strong>手写笔（<code>B</code>）</strong></td>
+<td style="text-align:left">压感书写与停顿成型（支持笔尾擦除）</td>
+<td style="text-align:left">滚页、左右滑开关侧栏与 AI（防手掌与手指误墨）</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关侧栏与 AI</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>橡皮（<code>E</code>）</strong></td>
 <td style="text-align:left">擦除笔迹、高亮或矩形框</td>
-<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>（防手指误擦）</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
+<td style="text-align:left">滚页、左右滑开关侧栏与 AI（防手指误擦）</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关侧栏与 AI</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>矩形框（<code>R</code>）</strong></td>
-<td style="text-align:left">拖拽框选区域或截图摘录</td>
-<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>（防手指误截框）</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
+<td style="text-align:left">拖拽框选区域或截图摘录上白板</td>
+<td style="text-align:left">滚页、左右滑开关侧栏与 AI（防手指误拉框）</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关侧栏与 AI</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>选区（<code>M</code>）</strong></td>
-<td style="text-align:left">框选与移动、缩放、改色或删除标注</td>
-<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点已有标注微调</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
+<td style="text-align:left">框选标注以移动、缩放、改色或删除</td>
+<td style="text-align:left">滚页、左右滑开关侧栏与 AI、轻点已有标注微调</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关侧栏与 AI</td>
 </tr>
 </tbody>
 </table></div>
@@ -280,67 +351,80 @@
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">PDF 工具</th>
-<th style="text-align:left">单指操作</th>
-<th style="text-align:left">双指操作</th>
+<th style="text-align:left">阅读工具</th>
+<th style="text-align:left">单指触控</th>
+<th style="text-align:left">双指触控</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>文本选择（<code>T</code>）</strong></td>
-<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点高亮、长按 <code>0.3 秒</code> 按词选中</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（自定义设置优先）</td>
+<td style="text-align:left">滚页、左右滑开关侧栏与 AI（放大后单指平移）、轻点高亮、长按 <code>0.3 秒</code> 选词</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关侧栏与 AI</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>自动摘录（<code>A</code>）</strong></td>
-<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、长按按词选中或拖选文字后自动摘录</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
+<td style="text-align:left">滚页、左右滑开关侧栏与 AI、长按选词拖动松手即自动摘录</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关侧栏与 AI</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>高亮（<code>H</code>）</strong></td>
-<td style="text-align:left">滑动滚页、<strong>右滑/左滑开关侧栏与 AI</strong>、轻点已有高亮调样式、长按或拖选高亮</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong></td>
+<td style="text-align:left"><strong>荧光笔（<code>H</code>）</strong></td>
+<td style="text-align:left">滚页、左右滑开关侧栏与 AI、轻点高亮改样式、长按拖动高亮</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关侧栏与 AI</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>手写（<code>B</code>）</strong></td>
-<td style="text-align:left">开启「鼠标/触控出墨」后单指直接书写；未开启时可滚页及左右滑开关侧栏与 AI</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（刚落首指即落双指自动撤回误笔迹）</td>
+<td style="text-align:left"><strong>手写笔（<code>B</code>）</strong></td>
+<td style="text-align:left">开启「触控出墨」后单指书写；关闭时滚页与开关抽屉</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关抽屉（落第二指自动撤回误笔迹）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>橡皮（<code>E</code>）</strong></td>
-<td style="text-align:left">滑动擦除笔迹、高亮或矩形框（单指直接擦除；双指可滚页、缩放或左右滑开关侧栏与 AI）</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（双指触发时自动取消临时擦除，防误删）</td>
+<td style="text-align:left">单指直接滑动擦除笔迹、高亮或矩形框</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关抽屉（落第二指自动取消临时擦除）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>矩形框（<code>R</code>）</strong></td>
-<td style="text-align:left"><strong>长按约 <code>0.26 秒</code> 震动就绪后拖动框选</strong>或截图摘录（点选已有矩形框及拖拽手柄仍即时响应）；立即横滑/竖滑仍顺畅翻开抽屉或滚页</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（落第二指自动撤回草稿框）</td>
+<td style="text-align:left"><strong>长按约 <code>0.26 秒</code> 震动后拖动框选</strong>（点选已有框即时响应）；直接滑动照常滚页</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关抽屉（落第二指自动撤回草稿框）</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>选区（<code>M</code>）</strong></td>
-<td style="text-align:left"><strong>长按约 <code>0.26 秒</code> 震动就绪后拖动框选</strong>（点选已有标注与拖拽调整仍即时响应）；立即滑屏照常滚页或开关抽屉</td>
-<td style="text-align:left">捏合缩放 / 同向滚页；<strong>右滑展开・左滑折叠目录/素材，左滑展开・右滑折叠 AI</strong>（落第二指自动撤回临时选框）</td>
+<td style="text-align:left"><strong>长按约 <code>0.26 秒</code> 震动后拖动框选</strong>（点选已有标注即时响应）；直接滑动照常滚页</td>
+<td style="text-align:left">捏合缩放 / 同向滚页 / 左右滑开关抽屉（落第二指自动撤回临时选框）</td>
 </tr>
 </tbody>
 </table></div>
-<h3>划词查词、高亮评论、拖拽插进白板树与跨区手绘连线</h3>
+    </section>
+
+    <section id="固定摘录目标-图文混排拖入白板与笔记汇总">
+      <h2><span class="no">04</span><span class="h2-txt">固定摘录目标、图文混排拖入白板与笔记汇总</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/p04-highlight-menu.webp" alt="阅读器选中高亮菜单：多色高亮、摘录到白板、添加评论与朗读入口"></p>
-<p class="gd-cap">选中文字后浮动菜单提供制卡、问 AI、复制与查词；点选已有高亮可调 4 种样式、改色、加评论或摘到白板。</p>
+<p class="gd-cap">从划词查词、高亮评论到把图文与矩形截图挂进白板结构树，所有阅读痕迹都与白板实时联动。</p>
 <ul>
-<li><strong>0.3 秒按住划词与微调手柄</strong>：触屏或手写笔在正文中按住 <code>0.3 秒</code> 智能按词选中并拖动扩展，松手出现圆点手柄微调边界；点选已有的流式高亮也可直接拖动起止手柄改范围。</li>
-<li><strong>内置查词与划词词典插件</strong>：点划词菜单 <strong>查词</strong> 时，优先弹出已启用的 <strong>划词词典插件</strong>（如本地术语库/MDX）卡片，未启用或点「网页词典」则打开必应词典、有道词典或自定义 <code>https://...{q}</code> 查词地址（在 <strong>设置 → 阅读</strong> 配置）。</li>
-<li><strong>高亮 4 种样式、自动记忆与页边彩条</strong>：支持 <strong>背景填充 / 半高填充 / 直线 / 波浪线</strong> 4 种高亮样式与 8 色+自定义色板，<strong>自动摘录与高亮标注的样式选择会自动记忆</strong>；添加的评论会自动与白板评论卡保持同步（评论框内按 <code>Ctrl+Enter</code> 提交、<code>Esc</code> 关闭），页边彩条与评论气泡支持一键跳回对应白板卡片（同一段落关联多张卡时会弹出卡片选择器供点选，右键评论气泡可直接编辑/删除）。</li>
-<li><strong>自动摘录目标（「摘到」芯片）与离线排队</strong>：在阅读栏 <strong>摘到</strong> 中可按每块白板单独指定新摘录自动接入 <strong>目录树</strong> 还是收进指定的 <strong>摘录组</strong>（支持就地 <code>+ 新建分组</code>）；在 100% 阅读模式下摘录会在本地安全排队（最多 500 条），切回白板立刻按序落盘。</li>
-<li><strong>拖拽高亮/图片/代码块精准插入白板结构树</strong>：点选高亮出现的 <strong>拖到白板</strong> 手柄（或直接拖动图片/代码块/长按高亮）拖到白板某张结构卡片上时，按垂直落点分为 3 个热区——<strong>上 26% 排在其前</strong>、<strong>中 48% 成为子节点</strong>、<strong>下 26% 排在其后</strong>，也可拖进摘录组自动按列顺延插入。</li>
-<li><strong>阅读器 ⇄ 白板跨区手绘双向链接</strong>：分屏模式下，直接用手写笔从阅读区画跨越分界线到白板卡片（或反向），即可建立一条带传送门的双向跳转知识连线。</li>
-<li><strong>阅读屏幕常亮</strong>：默认在阅读时保持屏幕常亮，无操作超过 10 分钟后自动释放休眠锁省电（可在 <strong>设置 → 阅读</strong> 关闭）。</li>
+<li><strong>「摘到 ▾」目标胶囊与固定父节点联动</strong>：
+<ul>
+<li>阅读栏顶部的 <strong>「摘到 ▾」</strong> 胶囊实时同步当前白板的摘录去向——既可选择自动接入 <strong>目录树</strong> 或指定的 <strong>摘录编组</strong>（支持就地新建分组），也可直接切换最近使用的 <strong>6 个固定摘录父节点</strong>，并提供一键定位与取消固定；</li>
+<li>即使处于 100% 阅读全屏模式，所有自动摘录也会在本地安全排队（最多 500 条），切回白板时自动按顺序整齐落位。</li>
 </ul>
-<h3>左侧「笔记」分页集中整理</h3>
+</li>
+<li><strong>4 种高亮样式、同步评论与划词查词</strong>：
+<ul>
+<li>支持 <strong>背景填充 / 半高填充 / 直线 / 波浪线</strong> 4 种样式与自定义色板（自动记忆上次样式）；添加的评论与白板评论卡双向同步（<code>⌘↩</code> / <code>Ctrl+Enter</code> 提交，<code>Esc</code> 关闭），点击页边彩条即可跳回对应白板卡片；</li>
+<li>点击划词菜单 <strong>查词</strong> 时优先调用已启用的 <strong>词典扩展插件</strong>，未安装或点击「网页词典」则打开必应、有道或自定义 <code>{q}</code> 查词地址。</li>
+</ul>
+</li>
+<li><strong>拖拽高亮、图文混排与截图进入白板结构树</strong>：
+<ul>
+<li><strong>智能落点接入结构树</strong>：按住高亮菜单旁的 <strong>拖到白板</strong> 手柄（或拖动选区矩形、正文插图、代码块）悬停到白板卡片上时，拖至卡片<strong>上/下边缘</strong>直接生成前后同级节点（普通单卡也会自动配对成树），拖至卡片<strong>中部或右侧</strong>则挂为子节点；PDF 矩形截图卡严格锁定原页面物理比例，不会随阅读分屏调窄而缩水；</li>
+<li><strong>图文混排一体摘录</strong>：跨段落与插图一并划选时，会按阅读顺序合并为同一张图文摘录卡，在阅读器页边共用同一条合并导航条，并可直接按 <code>⌥X</code> / <code>⌥Z</code>（macOS）或 <code>Alt+X</code> / <code>Alt+Z</code>（Windows）制作图文闪卡；</li>
+<li><strong>Markdown 外链图片离线转存</strong>：从剪藏 <code>.md</code> 文档拖拽外链图片上白板时可选择一键转存为本地 WebP 资产，也可随时在素材列表右键该文档执行 <strong>转存网络图片</strong>。</li>
+</ul>
+</li>
+<li><strong>跨区手绘双向连线</strong>：并排分屏下，直接用手写笔从阅读区跨过分割线画向白板卡片（或反向），即可建立双向点击跳转的跨区传送连线。</li>
+</ul>
+<h3>左侧「笔记」分页与清晰截图卡片</h3>
 <p><img loading="lazy" decoding="async" src="../assets/p14-notes.webp" alt="左侧栏「笔记」分页：集中展示当前材料的全部高亮摘要与评论"></p>
-<p class="gd-cap">切到左侧边栏的 <strong>笔记（<code>Alt+N</code>）</strong> 分页，可切换 <strong>未摘录（默认）/ 已摘录 / 全部</strong> 过滤全书划线与批注，点击立即跳回原文，一键补摘到白板或通过导出插件导出。</p>
-<ul>
-<li><strong>转存网络图片</strong>：导入含外部图床或剪藏链接的 <code>.md</code> 文档后，除了直接无防盗链显示插图外，也可在左侧「素材管理」右键该 Markdown 文档并点击 <strong>转存网络图片</strong>，将外链图片批量下载并自动转码为本地 WebP 离线保存。</li>
-</ul>
+<p class="gd-cap">切到左侧 <strong>笔记（macOS <code>⌥N</code> / Windows <code>Alt+N</code>）</strong> 分页，可按 <strong>未摘录（默认）/ 已摘录 / 全部</strong> 集中检视全书划线、评论与 PDF 矩形框（包含纯图矩形框在内的每条截图均直接展示清晰裁剪原图），支持一键跳回原页、补摘上白板、删除或通过插件导出。</p>
     </section>
     <nav class="gd-pager" aria-label="Pagination">
       <a class="gd-pager-card prev" href="../"><small>上一节</small><span><i>01</i> 快速入门与总览</span></a>
@@ -367,13 +451,13 @@
         <li data-nav-item><a href="../sync/"><i>07</i><span>Workspace, Sync & Backup</span></a></li>
         <li data-nav-item><a href="../settings/"><i>08</i><span>Account, Settings, Shortcuts & FAQ</span></a></li>
       </ol>
-      <a class="gd-side-link" href="../../developers/"><strong>Plugins & Open API</strong><span>Extend KineX: Plugin API v1.2 & Local MCP →</span></a>
+      <a class="gd-side-link" href="../../developers/"><strong>Plugins & Open API</strong><span>Extend KineX: Plugin API v1.3 & Local MCP →</span></a>
     </div>
   </aside>
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · User Guide · 02</span></p>
     <h1>Themes, Materials &amp; Reading</h1>
-    <p class="lg-lead gd-tag">Manage all document and image formats, Shared Material Library, batch web extraction with site rules, 14-platform online video cards, multi-column typography &amp; paper textures, plus highlights, comments, drag-to-board trees, and cross-surface links.</p>
+    <p class="lg-lead gd-tag">Organize books, papers, and media across themes, share heavy textbooks from a single Shared Library, batch-clip web articles, and study 14-platform online video cards—paired with flicker-free 600 MB PDF rendering, customizable e-book typography, pinned excerpt targets, and cross-pane links.</p>
     
   </header>
   <details class="gd-mobile-nav">
@@ -388,72 +472,72 @@
       <li><a href="../sync/"><i>07</i><span>Workspace, Sync & Backup</span></a></li>
       <li><a href="../settings/"><i>08</i><span>Account, Settings, Shortcuts & FAQ</span></a></li>
     </ol>
-    <a class="gd-mob-cross" href="../../developers/">Extend KineX: Plugin API v1.2 & Local MCP →</a>
+    <a class="gd-mob-cross" href="../../developers/">Extend KineX: Plugin API v1.3 & Local MCP →</a>
   </details>
   <nav class="toc gd-ontoc" aria-label="On this page">
     <h2>On this page</h2>
     <ol>
-        <li><a href="#en-materials"><i>01</i><span>Importing Materials, Formats, Folders &amp; Shared Library</span></a></li>
+        <li><a href="#en-materials"><i>01</i><span>Importing Materials, Supported Formats &amp; Shared Library</span></a></li>
         <li><a href="#en-pasted-video-cards"><i>02</i><span>Built-In Web Reader &amp; 14-Platform Online Video Cards</span></a></li>
-        <li><a href="#en-reading"><i>03</i><span>Multi-Format Readers, Highlights, Drag-to-Board &amp; Cross-Surface Links</span></a></li>
+        <li><a href="#en-reading"><i>03</i><span>Flicker-Free Large PDFs, Reflow Typography &amp; Handwritten Ink</span></a></li>
+        <li><a href="#en-pinned-excerpt-targets-mixed-media-drag-to-tree-amp-notes-tab"><i>04</i><span>Pinned Excerpt Targets, Mixed-Media Drag-to-Tree &amp; Notes Tab</span></a></li>
     </ol>
   </nav>
   <div class="lg-body">
 
     <section id="en-materials">
-      <h2><span class="no">01</span><span class="h2-txt">Importing Materials, Formats, Folders &amp; Shared Library</span></h2>
+      <h2><span class="no">01</span><span class="h2-txt">Importing Materials, Supported Formats &amp; Shared Library</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/en/p03-add-menu.webp" alt="Import Materials menu in the left sidebar"></p>
-<p class="gd-cap">Click <strong>+</strong> in the <strong>Materials</strong> sidebar or drag files and folders straight into KineX to import them.</p>
+<p class="gd-cap">Click <strong>+</strong> in the <strong>Materials</strong> sidebar or drag files and folders anywhere into KineX to import them.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">Import Method</th>
+<th style="text-align:left">Import Entry</th>
 <th style="text-align:left">Supported Formats &amp; Best Use</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Import Materials</strong></td>
-<td style="text-align:left"><strong>Documents &amp; E-books</strong>: <code>PDF</code>, <code>EPUB</code>, <code>MOBI</code>, <code>AZW3</code>, <code>FB2</code>, <code>TXT</code>, <code>HTML/HTM</code>, <code>Markdown</code><br/><strong>Standalone Images</strong>: <code>PNG</code>, <code>JPG/JPEG</code>, <code>WebP</code>, <code>GIF</code>, <code>SVG</code>, <code>BMP</code>, <code>AVIF</code><br/><strong>Local Media</strong>: <code>MP4</code>, <code>M4V</code>, <code>WebM</code>, <code>MKV</code>, <code>MOV</code>, <code>AVI</code>, <code>OGV</code> / <code>MP3</code>, <code>M4A</code>, <code>AAC</code>, <code>WAV</code>, <code>FLAC</code>, <code>OGG</code>, <code>OPUS</code><br/><em>(Note: DRM-protected books are not supported; <code>.cbz</code> is not enabled yet.)</em></td>
+<td style="text-align:left"><strong>Documents &amp; E-books</strong>: <code>PDF</code>, <code>EPUB</code>, <code>MOBI</code>, <code>AZW3</code>, <code>FB2</code>, <code>TXT</code>, <code>HTML/HTM</code>, <code>Markdown</code><br/><strong>Standalone Images</strong>: <code>PNG</code>, <code>JPG/JPEG</code>, <code>WebP</code>, <code>GIF</code>, <code>SVG</code>, <code>BMP</code>, <code>AVIF</code><br/><strong>Local Media</strong>: <code>MP4</code>, <code>M4V</code>, <code>WebM</code>, <code>MKV</code>, <code>MOV</code>, <code>AVI</code>, <code>OGV</code> / <code>MP3</code>, <code>M4A</code>, <code>AAC</code>, <code>WAV</code>, <code>FLAC</code>, <code>OGG</code>, <code>OPUS</code><br/><em>(Note: DRM-encrypted books are unsupported; <code>.cbz</code> is not enabled yet.)</em></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Import Markdown Folder</strong></td>
-<td style="text-align:left">Preserves nested subfolder hierarchy alongside local image attachments</td>
+<td style="text-align:left">Preserves nested subfolder hierarchy alongside relative local images</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Add Web Page</strong></td>
-<td style="text-align:left">Batch-extracts clean offline articles with customizable source headers</td>
+<td style="text-align:left">Batch-extracts clean offline articles with customizable provenance headers</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Add Media Source</strong></td>
-<td style="text-align:left">Local files/folders (up to 2,000 files), public video/stream URLs, or <strong>OpenList</strong> cloud drives</td>
+<td style="text-align:left">Local files/folders (up to 2,000 files), public video/stream URLs, or <strong>OpenList</strong> drives</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Content Importer Plugins</strong></td>
-<td style="text-align:left">Installed importer plugins (e.g., Podcast RSS) appear automatically at the bottom of the <code>+</code> menu</td>
+<td style="text-align:left">Enabled importer extensions (such as Podcast RSS) appear automatically at the bottom of <code>+</code></td>
 </tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Smart Duplicate Detection</strong>: Re-importing a file with matching hash opens the existing material right away, with an option to <strong>Import Another Copy</strong> if needed.</li>
-<li><strong>Local <code>.html</code> Import Choice</strong>: Choose between <strong>Import as Web Page</strong> or <strong>Convert to Markdown Article</strong> (supports dragging companion <code>_files</code> asset folders; conversion requires membership).</li>
-<li><strong>Shared Material Library</strong>: Reuse textbooks, dictionaries, or courses across multiple themes without duplicating storage. Search, switch List/Cover/Grid views with scale sliders, filter by theme/status/tag, manage cross-theme mounts, export Markdown bundles, or globally purge.</li>
-<li><strong>Batch Relink Missing Files</strong>: When referenced files move on disk, KineX flags missing paths so you can pick the parent folder once and batch-relink by filename.</li>
+<li><strong>Automatic Duplicate Check</strong>: Importing a file whose content hash already exists in the current theme opens the existing material right away, with an option to <strong>Import Another Copy</strong> when needed.</li>
+<li><strong>Two-Mode Local <code>.html</code> Import</strong>: Choose <strong>Import as Web Page</strong> or <strong>Convert to Markdown Article</strong> (supports companion <code>_files</code> asset folders; conversion requires a subscription).</li>
+<li><strong>Shared Material Library</strong>: Mount reference textbooks, dictionaries, or lecture series across multiple themes without duplicating disk space. Search across your entire workspace, switch List/Cover/Grid views with scale sliders, filter by status or tags, and export Markdown bundles.</li>
+<li><strong>Batch Relink Missing Files</strong>: If referenced local files move on disk, KineX flags broken links at the top of the sidebar—point to the new parent folder once to relink everything by filename.</li>
 </ul>
 <details class="gd-fold">
-<summary>Expand: Views, Context Menu, 4 Custom Cover Methods, Library Tags & Batch Web Import</summary>
+<summary>Expand: Views, 4 Custom Cover Methods, Outline Tab, Tag Tree & Batch Web Import</summary>
 <div class="gd-fold-body">
 <ul>
-<li><strong>Views, Resize Sliders &amp; Sidebar Shortcuts</strong>: Switch between <strong>List</strong>, <strong>Cover</strong>, and <strong>Grid</strong> views (clicking the active Cover/Grid icon opens a size slider; double-click to reset). Rows show reading/incremental-reading progress, <code>AI</code> studied badges, and missing/remote indicators. Drag any material row onto the reader pane to open or split. Use <code>←</code> / <code>→</code> arrow keys when focused on the Materials / Outline / Notes tabs to switch quickly; <strong>right-click the theme title header</strong> at the top of the sidebar to rename, export, create subfolders, import files/web pages, or manage tags.</li>
-<li><strong>Full Material Context Menu</strong>: Open in Reader, AI Study (Companion / Summary / Roadmap—folders support AI Summary too), Place on Board, Set Cover, Add to Incremental Reading, Edit Tags, Convert HTML to Markdown, Rename, Relink, Reveal Path, and Delete (desktop workspace folders move files to the 30-day <code>.kinex/trash</code> bin).</li>
-<li><strong>4 Ways to Set Custom Covers</strong>: Choose <strong>Set Cover…</strong> to ① Upload an image, ② <strong>Capture from Content</strong> (draw a crop box directly over the reader pane), ③ <strong>Use Current Page</strong> (PDF), or ④ Right-click any video frame → <strong>Set as Video Cover</strong>.</li>
-<li><strong>Outline Tab (<code>Alt+O</code>)</strong>: Expand/collapse all headings, locate current section, generate a Reading Path from TOC, and distinguish built-in (<code>In</code>) vs. external AI-generated (<code>Ext</code>/<code>AI</code>) chapters; <strong>right-click any chapter</strong> to launch chapter-level <strong>AI Companion</strong> or <strong>AI Summary</strong>, or click <strong>AI Generate External Outline</strong> when a document has no embedded TOC.</li>
-<li><strong>Library-Wide Hierarchical Tags</strong>: Organize nested tags (<code>CS/Systems/Compilers</code>), drag-reorder or reparent tags, rename/delete across every theme, and share the same tag tree across materials and favorites.</li>
-<li><strong>Batch Web Import &amp; Task Center</strong>:
+<li><strong>Views &amp; Drag-to-Split</strong>: Switch between <strong>List</strong>, <strong>Cover</strong>, and <strong>Grid</strong> (click the active Cover/Grid icon again for a size slider; double-click slider to reset). Drag any material row onto the Reader pane to open or split side by side. <strong>Right-click the theme title header</strong> at the top of the sidebar to rename the theme, create subfolders, import files, or manage tags.</li>
+<li><strong>4 Ways to Set Custom Covers</strong>: Right-click a material → <strong>Set Cover…</strong> to ① Upload an image, ② <strong>Capture from Content</strong> (crop directly over the Reader), ③ <strong>Use Current Page</strong> (PDF), or ④ Right-click a video frame → <strong>Set as Video Cover</strong>.</li>
+<li><strong>Outline Tab (macOS <code>⌥O</code> / Windows <code>Alt+O</code>)</strong>: Expand or collapse all chapters, jump to your current section, generate a Learning Path from TOC, and distinguish built-in (<code>In</code>) vs. AI-generated external (<code>Ext</code>/<code>AI</code>) chapters; right-click any chapter to run chapter-scoped <strong>AI Companion</strong> or <strong>AI Summary</strong>.</li>
+<li><strong>Workspace-Wide Hierarchical Tags</strong>: Build nested tag trees (e.g., <code>CS/Systems/Storage</code>), drag to reparent, and rename globally across themes, materials, and favorites.</li>
+<li><strong>Batch Web Import &amp; Per-Site Rules</strong>:
 <ul>
-<li>Paste up to <strong>50 URLs</strong> at once, toggle <strong>Incremental Reading</strong>, pick target theme &amp; nested folder, customize filename patterns (<code>*</code>, <code>{n}</code>, <code>{host}</code>) and <strong>Provenance Header templates</strong> (<code>{title}</code>, <code>{url}</code>, <code>{added}</code>, <code>{author}</code>, <code>{site}</code>, <code>{published}</code>);</li>
-<li><strong>Mobile Defer-to-Desktop</strong>: Choose <code>Auto / Process Here / Defer to Desktop</code> so your computer fetches heavy pages via sync;</li>
-<li><strong>Per-Site Extraction Rules</strong>: Under <strong>Settings → Reading → Advanced</strong>, enter <code>domain | content selector | remove selectors</code> rules (includes 8 built-in presets such as WeChat, Zhihu, GitHub, Medium, etc.).</li>
+<li>Paste up to <strong>50 URLs</strong> at once, optionally enqueue straight into Incremental Reading, and customize filename templates (<code>*</code>, <code>{n}</code>, <code>{host}</code>) plus provenance headers (<code>{title}</code>, <code>{url}</code>, <code>{added}</code>, <code>{author}</code>, <code>{site}</code>, <code>{published}</code>);</li>
+<li><strong>Mobile Defer-to-Desktop</strong>: Choose <code>Auto / Process Here / Defer to Desktop</code> so your desktop fetches complex pages over sync and sends back clean offline copies;</li>
+<li><strong>Per-Site CSS Selectors</strong>: Configure <code>domain | content selector | remove selectors</code> under <strong>Settings › Reading › Advanced</strong> (includes 8 one-click presets for Medium, GitHub, WeChat, Zhihu, and more).</li>
 </ul>
 </li>
 </ul>
@@ -463,110 +547,182 @@
     <section id="en-pasted-video-cards">
       <h2><span class="no">02</span><span class="h2-txt">Built-In Web Reader &amp; 14-Platform Online Video Cards</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/en/p07b-online-video-card.webp" alt="Add Media Source dialog showing Public Media URL tab for online videos"></p>
-<p class="gd-cap">Paste links from supported streaming platforms or direct MP4/WebM/MP3 streams to turn online lectures into searchable KineX materials and whiteboard cards.</p>
+<p class="gd-cap">Paste a video page link or direct media stream URL to place a cover card on your whiteboard, play inline beside your notes, and capture timestamped excerpts.</p>
 <ul>
-<li><strong>14 Built-In Video Platforms (Free for All Users)</strong>:
+<li><strong>14 Built-In Video Platforms (Free Core Feature)</strong>:
 <ul>
-<li><strong>Direct Embedded Players</strong>: <strong>YouTube, Bilibili, Vimeo, Douyin, TikTok, AcFun, Xinpianchang, TED, Loom, Youku, Tencent Video</strong>;</li>
-<li><strong>Built-In WebView Playback</strong>: <strong>Dailymotion, iQIYI, Xigua Video</strong> (plus desktop TikTok, generic <code>VideoObject</code> detection, and plugin video matchers such as <strong>Jellyfin/Emby</strong> or <strong>Podcast RSS</strong>).</li>
+<li><strong>Direct Embedded Players</strong>: <code>YouTube</code>, <code>Bilibili</code>, <code>Vimeo</code>, <code>Douyin</code>, <code>TikTok</code>, <code>AcFun</code>, <code>Xinpianchang</code>, <code>TED</code>, <code>Loom</code>, <code>Youku</code>, <code>Tencent Video</code>;</li>
+<li><strong>Built-In WebView Playback</strong>: <code>Dailymotion</code>, <code>iQIYI</code>, <code>Xigua Video</code> (plus generic desktop <code>VideoObject</code> detection and Open Media Plugin connectors such as <strong>Jellyfin / Emby</strong> and <strong>Podcast RSS</strong>).</li>
 </ul>
 </li>
-<li><strong>Online Video Toolbar</strong>: Locate card on board, <strong>Timestamp Excerpt</strong> (auto-synced clock where supported or manual <code>mm:ss</code> with <code>±5s</code> nudge, 3 placement targets: <code>Follow Board / Video Tree / Into Group</code>, <code>Ctrl+Enter</code> send), <strong><code>16:9 ⇄ 9:16</code></strong> aspect toggle, local <code>.srt/.vtt</code> companion transcript upload (click cue to seek), and switch to built-in Web Reader or external browser.</li>
+<li><strong>Streamlined Companion Dock</strong>: Maximizes video height by consolidating controls into the bottom dock—<strong>Locate Card on Board</strong>, <strong>Timestamp Excerpt</strong> (auto-synced clock or manual <code>±5s</code> nudge, routing to <code>Follow Board / Video Tree / Group</code>, <code>⌘↩</code> / <code>Ctrl+Enter</code> to send), <strong>Companion Sidebar (local <code>.srt/.vtt</code> &amp; plugin subtitles / AI Study)</strong>, plus <code>⋯</code> overflow options for <strong><code>16:9 ⇄ 9:16</code> aspect toggle</strong>, Web Reader, and Open Media Plugins.</li>
 <li><strong>Built-In Web Reader</strong>:
 <ul>
-<li>Browse web pages side-by-side inside KineX with Back/Forward/Refresh, in-page Find (<code>Ctrl+F</code>), and <strong>Anti-Tracking &amp; Popup Blocking</strong> enabled by default;</li>
-<li>Click <strong>Download Locally</strong> to save a clean offline Markdown copy and <strong>automatically rebind AI Chat and whiteboard citations</strong> to the local file;</li>
-<li>Desktop users can <strong>Pop Out</strong> the WebView into a companion OS window (external links carry <code># :~:text=</code> quote highlights).</li>
+<li>Browse reference pages side by side inside KineX with Back/Forward/Refresh, in-page Find (<code>⌘F</code> / <code>Ctrl+F</code>), and default <strong>Anti-Tracking &amp; Popup Blocking</strong>;</li>
+<li>Click <strong>Download Locally</strong> to convert a live web page into an offline Markdown material and <strong>automatically rebind every AI Chat and Whiteboard citation</strong> pointing to that URL; desktop builds can also pop the WebView out into a standalone window.</li>
 </ul>
 </li>
 </ul>
     </section>
 
     <section id="en-reading">
-      <h2><span class="no">03</span><span class="h2-txt">Multi-Format Readers, Highlights, Drag-to-Board &amp; Cross-Surface Links</span></h2>
-<h3>PDF &amp; Reflowable Document Engines (EPUB / MOBI / AZW3 / FB2 / TXT / Markdown / Images)</h3>
-<ul>
-<li>
-<p><strong>PDF Reader &amp; Ink</strong>:</p>
-<ul>
-<li>Click the bottom-right page pill (<code>Ctrl+G</code>) to jump to a page, double-click blank margin to fit width, zoom <code>25%–400%</code> (<code>Ctrl+Wheel</code> snaps cleanly at fit-width, and <strong><code>Ctrl+Stylus Drag</code> continuously zooms around the contact point in any reader tool mode</strong>), pan with <code>Space+Drag</code> / middle-drag / right-drag, and arrange <strong>1–4 pages/columns</strong>;</li>
-<li><strong>Dark-Mode Original Image Protection</strong>: Inverts page text gently while overlaying true-color canvases over embedded photographs and figures;</li>
-<li><strong>PDF Ink, Hold-to-Shape &amp; Batch Marks</strong>: Write continuously across page seams with <strong>Gel Pen (Free) / Fountain Pen / Pencil HB</strong> (even in <strong>Text Select (<code>T</code>)</strong>, a hardware stylus writes directly without switching tools); pause at the end of a stroke to auto-form crisp vector lines and shapes via <strong>Hold-to-Shape</strong> (ON by default, toggleable in the pen bar; drag horizontally to scale or vertically to rotate before lifting with <code>15°</code> snapping, <code>Ctrl</code>/<code>Alt</code> for free angle, <code>Esc</code> to cancel, and one-tap <strong>Revert to freehand</strong>), or hold <strong><code>Shift</code></strong> to draw 45°-snapped straight lines; <strong><code>Ctrl + Left-Drag</code></strong> temporarily highlights and <strong><code>Alt + Left-Drag</code></strong> temporarily erases; use <strong>Selection (<code>M</code>)</strong> or <strong><code>Shift + Click</code></strong> to multi-select highlights or <code>2×</code> HiDPI <strong>Rectangle (<code>R</code>)</strong> crops for batch recoloring or <code>Delete</code> (<code>Esc</code> clears selection), and right-click highlight color swatches in the popup menu to customize colors;</li>
-<li><strong>Smart Paragraph Copy &amp; Footnotes</strong>: Strips PDF line-wrap breaks and stray figure labels automatically; hover footnotes for inline popovers; auto-reconstructs missing PDF highlights from surviving board excerpt cards.</li>
-</ul>
-</li>
-<li>
-<p><strong>EPUB / TXT / Markdown / HTML / Image Readers</strong>:</p>
-<ul>
-<li><strong>Per-Book Typography &amp; Paper Textures</strong>: Size, tracking, line height, and paragraph spacing remember per book (up to 400 books; double-click sliders or click Reset to restore publisher CSS). Configure global margins, alignment, smart CJK/Latin indent, and <strong>1-column scroll vs. 2–4 column paginated spreads</strong> (<strong>mouse wheel turns pages</strong> in paginated mode while <code>Ctrl/Cmd+Wheel</code> or pinch scales font size anchored to your reading spot); <strong>double-clicking blank space fits width</strong> here too (if double-tap is set to <strong>Select Whole Sentence</strong>, double-clicking in Auto-Excerpt <code>A</code> excerpts the sentence immediately); choose from <strong>9 paper tints + 4 paper textures</strong> (right-click custom paper swatches to edit/remove; double-click texture intensity slider to reset);</li>
-<li><strong>TXT Encoding &amp; 12 Regex Chapter Rules</strong>: Auto-detects UTF-16/UTF-8/GB18030/Big5 with 900-line fallback splits; define up to 12 regex rules in <strong>Settings → Reading → Advanced</strong> (7 ZH / 6 EN one-click presets);</li>
-<li><strong>Temporary Modifier Keys &amp; Draggable Toolbar</strong>: <strong><code>Ctrl + Left-Drag</code></strong> temporarily highlights and <strong><code>Alt + Left-Drag</code></strong> temporarily erases in both PDF and EPUB/reflow readers (in Text Select <code>T</code> mode, click any existing highlight directly to edit, recolor, or drag it onto the whiteboard); drag the reader toolbar's <strong>Text Select</strong> button to dock horizontally/vertically, or long-press the collapsed edge arrow to reposition it;</li>
-<li><strong>Interactive Code Blocks &amp; Long-Image Slicing</strong>: Switch syntax languages, toggle per-block word wrap, use sticky Copy buttons, and <strong>drag code blocks or images directly to the whiteboard</strong>; ultra-tall images auto-tile for smooth memory usage;</li>
-<li><strong>External-Edit Re-Anchoring &amp; Cross-Theme Overlays</strong>: Edits to underlying EPUB/MD/TXT files re-anchor existing highlights by context (preserving unmatched ones in an <code>Unplaced</code> appendix); shared materials can toggle read-only annotations from other themes.
-<a id="pdf-touch"></a></li>
-</ul>
-</li>
-<li>
-<p><strong>Smart Stylus / Finger-Only Adaptation &amp; Misfire-Free Pinch</strong>:</p>
-<ul>
-<li><strong>Stylus-Equipped Tablets (including battery-free, non-Bluetooth EMR pens)</strong>: Once KineX sees a hardware stylus for the first time on a device (hover or contact), it remembers this device-local stylus profile across documents and restarts (never synced to pen-free phones). As long as <strong>Mouse/Touch Ink</strong> is off, the <strong>stylus directly drives every annotation tool</strong>, while <strong>your fingers keep 1-finger scroll, 1-finger/2-finger horizontal drawer swiping, long-press word selection, and 2-finger pinch-zoom across all 7 tools</strong>—eliminating accidental finger crops or erasures even before the pen hovers near a newly opened PDF. If you travel without your pen, toggle <strong>Mouse/Touch Ink</strong> on to operate tools by finger using Table 2 below.</li>
-<li><strong>Finger-Only Devices (no stylus) or with Touch Ink Enabled</strong>: Text tools (<code>T / A / H</code>) keep smooth 1-finger scrolling, 1-finger horizontal drawer swiping, and long-press word selection. <strong>Rectangle (<code>R</code>) and Selection (<code>M</code>) start finger boxes/marquees via a ~0.26s long press + drag</strong>, leaving immediate 1-finger vertical scrolling and horizontal drawer swiping completely smooth and conflict-free; only <strong>Eraser (<code>E</code>)</strong> and <strong>Pen (<code>B</code> with Touch Ink ON)</strong> reserve immediate 1-finger drags directly for erasing/inking. Across <strong>all 7 tools</strong>, <strong>2 fingers can pinch-zoom, parallel-scroll, or swipe drawers anytime</strong>—even if a brief draft stroke starts before the second finger lands, KineX cancels the draft cleanly. Custom <strong>2-Finger Left/Right Swipe</strong> bindings under <strong>Settings → Touch Gestures</strong> still take priority.</li>
-<li><strong>Mobile Reader Single- &amp; Two-Finger Drawer Swipes</strong>: Open the left sidebar (Materials / Outline / Notes, remembering the last tab) with a <strong>Swipe Right</strong> and collapse it with a <strong>Swipe Left</strong>; open the right AI Hub (AI Study / AI Chat, remembering the last tab) with a <strong>Swipe Left</strong> and collapse it with a <strong>Swipe Right</strong> (tapping the scrim or pressing Back also closes). On stylus tablets, both <strong>1-finger and 2-finger</strong> swipes work across <strong>all 7 PDF tools</strong>; on finger-only devices, <strong>1-finger</strong> swipes work across <strong><code>T / A / H / R / M</code></strong> (<code>B</code> when Touch Ink is OFF), while <strong>2-finger</strong> swipes work across <strong>all 7 PDF tools</strong> and even when zoomed in (custom <strong>Settings → Touch Gestures</strong> bindings for <code>2-Finger Left/Right Swipe</code> take priority; scrolling inside drawer lists never dismisses the drawer).</li>
-</ul>
-<p><strong>Table 1: Stylus-Equipped Tablets (Stylus Profile Active, Mouse/Touch Ink OFF)</strong></p>
-</li>
-</ul>
+      <h2><span class="no">03</span><span class="h2-txt">Flicker-Free Large PDFs, Reflow Typography &amp; Handwritten Ink</span></h2>
+<h3>Reader Tools &amp; Cross-Platform Shortcuts</h3>
+<p>Pressing an already active Reader tool shortcut toggles back to your previous tool. In <strong>Text Select (<code>T</code>)</strong>, you can click existing highlights directly to recolor, comment, or drag them to the whiteboard without switching tools.</p>
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">PDF Tool</th>
+<th style="text-align:left">Reader Action</th>
+<th style="text-align:left">macOS</th>
+<th style="text-align:left">Windows</th>
+<th style="text-align:left">Touch &amp; Stylus Gesture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Text Select / Auto-Excerpt</strong></td>
+<td style="text-align:left"><code>T</code> / <code>A</code></td>
+<td style="text-align:left"><code>T</code> / <code>A</code></td>
+<td style="text-align:left">Hold <code>0.3 s</code> on touch to select words; hardware stylus writes directly in <code>T</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pen / Highlighter / Eraser</strong></td>
+<td style="text-align:left"><code>B</code> / <code>H</code> / <code>E</code></td>
+<td style="text-align:left"><code>B</code> / <code>H</code> / <code>E</code></td>
+<td style="text-align:left">Stylus side-button click undoes, hold-write erases, pen tail erases</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Rectangle Crop / Mark Select</strong></td>
+<td style="text-align:left"><code>R</code> / <code>M</code></td>
+<td style="text-align:left"><code>R</code> / <code>M</code></td>
+<td style="text-align:left">Stylus drags immediately; finger-only holds ~<code>0.26 s</code> (haptic tick) then drags</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Temporary Highlight</strong></td>
+<td style="text-align:left"><code>⌘ + Left-Drag</code></td>
+<td style="text-align:left"><code>Ctrl + Left-Drag</code></td>
+<td style="text-align:left">Stylus Side Button 2 hold-write (configurable in <strong>Settings › Stylus</strong>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Temporary Eraser</strong></td>
+<td style="text-align:left"><code>⌥ + Left-Drag</code></td>
+<td style="text-align:left"><code>Alt + Left-Drag</code></td>
+<td style="text-align:left">Stylus Side Button 1 hold-write or pen-tail eraser</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Continuous Zoom at Point</strong></td>
+<td style="text-align:left"><code>⌘ + Stylus Drag</code> / <code>⌘ + Wheel</code></td>
+<td style="text-align:left"><code>Ctrl + Stylus Drag</code> / <code>Ctrl + Wheel</code></td>
+<td style="text-align:left">2-finger pinch-zoom (snaps gently as you pass fit-width)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Zoom In / Out / Fit Width</strong></td>
+<td style="text-align:left"><code>⌘=</code> / <code>⌘-</code> / <code>⌘0</code> or <code>Z</code></td>
+<td style="text-align:left"><code>Ctrl+=</code> / <code>Ctrl+-</code> / <code>Ctrl+0</code> or <code>Z</code></td>
+<td style="text-align:left">Double-tap blank margin to fit page width</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Jump to Page (PDF)</strong></td>
+<td style="text-align:left"><code>⌘G</code></td>
+<td style="text-align:left"><code>Ctrl+G</code></td>
+<td style="text-align:left">Click bottom-right page badge; scrub bottom bar on mobile</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Pan Page (PDF)</strong></td>
+<td style="text-align:left"><code>Space + Drag</code> / Middle / Right-Drag</td>
+<td style="text-align:left"><code>Space + Drag</code> / Middle / Right-Drag</td>
+<td style="text-align:left"><strong>1-finger horizontal pan</strong> when zoomed past width; <strong>2-finger parallel drag</strong> scrolls</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Multi-Select / Delete Marks</strong></td>
+<td style="text-align:left"><code>⇧ + Click</code> / <code>Delete</code></td>
+<td style="text-align:left"><code>Shift + Click</code> / <code>Delete</code></td>
+<td style="text-align:left">Drag marquee with <strong>Selection (<code>M</code>)</strong> to batch-recolor or delete</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Make Topic / Item</strong></td>
+<td style="text-align:left"><code>⌥X</code> / <code>⌥Z</code></td>
+<td style="text-align:left"><code>Alt+X</code> / <code>Alt+Z</code></td>
+<td style="text-align:left">Tap <strong>Make Card</strong> in the selection or image popover</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Undo / Redo Annotation</strong></td>
+<td style="text-align:left"><code>⌘Z</code> / <code>⌘⇧Z</code> (or <code>⌘Y</code>)</td>
+<td style="text-align:left"><code>Ctrl+Z</code> / <code>Ctrl+Shift+Z</code> (or <code>Ctrl+Y</code>)</td>
+<td style="text-align:left"><strong>2-Finger Tap</strong> Undo · <strong>3-Finger Tap</strong> Redo</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Instant Large-PDF Rendering, Zero-Flicker Zoom &amp; Hold-to-Shape Ink</h3>
+<ul>
+<li><strong>100 MB–600 MB Large-PDF Performance</strong>: Sparse chunk loading and multi-core scan decoding make heavy textbooks and scanned monographs open, reopen, and page rapidly; high-zoom buffers release automatically once you zoom back to reading scale.</li>
+<li><strong>Resident Tabs &amp; Flicker-Free Zoom</strong>: Large PDFs stay sharp and resident when switching between Reader, Whiteboard, and Flashcards; highlights, rectangle crops, margin rails, flashcard coverage bars, and dark-mode scans remain rock-steady throughout pinch-zoom and split-divider resizing.</li>
+<li><strong>Clean Spreads &amp; Dark-Mode Image Protection</strong>: Tight inter-page spacing with zero blue page-click outlines; Dark Mode gently inverts page text while keeping photos and figures in true original color; supports <code>1–4</code> page spreads, automatic line-wrap hyphen cleanup, and inline footnote hover cards.</li>
+<li><strong>Cross-Page Ink &amp; Hold-to-Shape</strong>: Write across page boundaries with <strong>Gel Pen (Free) / Fountain Pen / Pencil HB</strong>; pause briefly at the end of a stroke to snap into clean vector lines or shapes (drag horizontally to scale or vertically to rotate before lifting; hold <code>⇧</code> / <code>Shift</code> for <code>15°</code> snap, <code>⌘</code>/<code>Ctrl</code> or <code>⌥</code>/<code>Alt</code> for free angle, or tap <strong>Revert to freehand</strong>).</li>
+</ul>
+<h3>Reflowable E-Books (EPUB / MOBI / AZW3 / FB2 / TXT / Markdown / Images)</h3>
+<ul>
+<li><strong>Per-Book Typography &amp; Paper Textures</strong>: Font size, tracking, line height, and paragraph spacing remember per book (double-click sliders or click Reset to restore publisher defaults). Switch between <strong>1-column vertical scroll and 2–4 column paginated spreads</strong> (wheel turns pages in paginated mode while <code>⌘/Ctrl + Wheel</code> scales text), paired with <strong>9 paper tints + 4 paper textures</strong>.</li>
+<li><strong>TXT Encoding &amp; Chapter Rules</strong>: Auto-detects UTF-16 / UTF-8 / GB18030 / Big5 and supports up to 12 custom regex chapter rules under <strong>Settings › Reading › Advanced</strong>.</li>
+<li><strong>Code Blocks, Tall-Image Tiling &amp; Auto Re-Anchoring</strong>: Code blocks offer language switching, per-block word wrap, sticky Copy buttons, and direct drag-to-board; tall infographics auto-tile smoothly; if an underlying file is edited externally, existing highlights re-anchor by surrounding context automatically.</li>
+</ul>
+<h3 id="en-pdf-touch">Smart Stylus vs. Finger-Only Touch Adaptation</h3>
+<ul>
+<li><strong>Stylus-Equipped Tablets (including battery-free EMR pens)</strong>: As soon as KineX detects a hardware stylus on a device, it remembers that local stylus profile. While <strong>Mouse/Touch Ink</strong> is off, <strong>your stylus drives all 7 annotation tools directly</strong>, while <strong>your fingers always keep 1-finger scrolling, horizontal drawer swiping, long-press word selection, and 2-finger pinch-zoom</strong>—preventing stray finger boxes or accidental erasures. Toggle <strong>Mouse/Touch Ink</strong> on anytime you travel without your pen.</li>
+<li><strong>Finger-Only Devices (or when Touch Ink is ON)</strong>: <code>T / A / H</code> use immediate 1-finger scrolling and drawer swipes; <strong>Rectangle (<code>R</code>) and Selection (<code>M</code>) start boxes via a ~<code>0.26 s</code> long press (with haptic tick)</strong> so ordinary single-finger scrolling never misfires. When a PDF is zoomed wider than the pane—or while using Eraser (<code>E</code>) / Touch-Ink Pen (<code>B</code>)—1-finger horizontal drags pan or ink smoothly while <strong>2-finger horizontal swipes</strong> open and close drawers across all 7 tools.</li>
+</ul>
+<p><strong>Table 1: Stylus-Equipped Tablets (Stylus Profile Active, Mouse/Touch Ink OFF)</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th style="text-align:left">Reader Tool</th>
 <th style="text-align:left">Stylus Action</th>
-<th style="text-align:left">1-Finger Action</th>
-<th style="text-align:left">2-Finger Action</th>
+<th style="text-align:left">1-Finger Touch</th>
+<th style="text-align:left">2-Finger Touch</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Text Select (<code>T</code>)</strong></td>
-<td style="text-align:left">Instant direct ink (no tool switch needed)</td>
-<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, tap highlight, long-press words</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (custom bindings take priority)</td>
+<td style="text-align:left">Write ink directly on contact (no tool switch)</td>
+<td style="text-align:left">Scroll, swipe left/right drawers, tap marks, hold words</td>
+<td style="text-align:left">Pinch-zoom / parallel scroll / swipe Sidebar &amp; AI drawers</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Auto-Excerpt (<code>A</code>)</strong></td>
-<td style="text-align:left">Drag across text to highlight &amp; auto-excerpt to board</td>
-<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, tap highlight, long-press words</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
+<td style="text-align:left">Drag text to highlight &amp; send straight to board</td>
+<td style="text-align:left">Scroll, swipe left/right drawers, tap marks, hold words</td>
+<td style="text-align:left">Pinch-zoom / parallel scroll / swipe Sidebar &amp; AI drawers</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Highlighter (<code>H</code>)</strong></td>
 <td style="text-align:left">Drag across text to highlight</td>
-<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, tap highlight, long-press words</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
+<td style="text-align:left">Scroll, swipe left/right drawers, tap marks, hold words</td>
+<td style="text-align:left">Pinch-zoom / parallel scroll / swipe Sidebar &amp; AI drawers</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Pen / Ink (<code>B</code>)</strong></td>
-<td style="text-align:left">Draw ink &amp; Hold-to-Shape (pen-tail eraser supported)</td>
-<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong></td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
+<td style="text-align:left"><strong>Pen (<code>B</code>)</strong></td>
+<td style="text-align:left">Pressure ink &amp; Hold-to-Shape (pen tail erases)</td>
+<td style="text-align:left">Scroll &amp; swipe drawers (prevents stray finger ink)</td>
+<td style="text-align:left">Pinch-zoom / parallel scroll / swipe Sidebar &amp; AI drawers</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Eraser (<code>E</code>)</strong></td>
-<td style="text-align:left">Erase ink, highlights, or rectangle boxes</td>
-<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong> (prevents accidental finger erasing)</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
+<td style="text-align:left">Erase ink, highlights, or rectangle crops</td>
+<td style="text-align:left">Scroll &amp; swipe drawers (prevents accidental erasing)</td>
+<td style="text-align:left">Pinch-zoom / parallel scroll / swipe Sidebar &amp; AI drawers</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Rectangle (<code>R</code>)</strong></td>
-<td style="text-align:left">Drag to draw rectangle or crop-excerpt to board</td>
-<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong> (prevents accidental finger crops)</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
+<td style="text-align:left">Drag to crop figures or excerpt to board</td>
+<td style="text-align:left">Scroll &amp; swipe drawers (prevents stray crop boxes)</td>
+<td style="text-align:left">Pinch-zoom / parallel scroll / swipe Sidebar &amp; AI drawers</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Selection (<code>M</code>)</strong></td>
-<td style="text-align:left">Marquee-select, move, resize, recolor, or delete marks</td>
-<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, or tap existing marks</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
+<td style="text-align:left">Marquee-select marks to move, resize, or recolor</td>
+<td style="text-align:left">Scroll, swipe drawers, or tap existing marks to adjust</td>
+<td style="text-align:left">Pinch-zoom / parallel scroll / swipe Sidebar &amp; AI drawers</td>
 </tr>
 </tbody>
 </table></div>
@@ -574,67 +730,80 @@
 <div class="tbl"><table>
 <thead>
 <tr>
-<th style="text-align:left">PDF Tool</th>
-<th style="text-align:left">1-Finger Action</th>
-<th style="text-align:left">2-Finger Action</th>
+<th style="text-align:left">Reader Tool</th>
+<th style="text-align:left">1-Finger Touch</th>
+<th style="text-align:left">2-Finger Touch</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><strong>Text Select (<code>T</code>)</strong></td>
-<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, tap highlight, long-press (<code>0.3 s</code>) words</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (custom bindings take priority)</td>
+<td style="text-align:left">Scroll, swipe drawers (pans page when zoomed in), tap marks, <code>0.3 s</code> hold words</td>
+<td style="text-align:left">Pinch-zoom / parallel scroll / swipe Sidebar &amp; AI drawers</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Auto-Excerpt (<code>A</code>)</strong></td>
-<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, long-press/drag text to auto-excerpt</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
+<td style="text-align:left">Scroll, swipe drawers, hold &amp; drag text to auto-excerpt on release</td>
+<td style="text-align:left">Pinch-zoom / parallel scroll / swipe Sidebar &amp; AI drawers</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Highlighter (<code>H</code>)</strong></td>
-<td style="text-align:left">Scroll page, <strong>swipe right/left to open/close Sidebar &amp; AI</strong>, tap highlight, long-press/drag to highlight</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong></td>
+<td style="text-align:left">Scroll, swipe drawers, tap mark to restyle, hold &amp; drag to highlight</td>
+<td style="text-align:left">Pinch-zoom / parallel scroll / swipe Sidebar &amp; AI drawers</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Pen / Ink (<code>B</code>)</strong></td>
-<td style="text-align:left">Draw directly with finger when Touch Ink is ON (scrolls &amp; swipes drawers when OFF)</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (auto-cancels brief draft stroke on 2nd finger)</td>
+<td style="text-align:left"><strong>Pen (<code>B</code>)</strong></td>
+<td style="text-align:left">Draws ink with Touch Ink ON; scrolls &amp; swipes drawers when OFF</td>
+<td style="text-align:left">Pinch-zoom / scroll / swipe drawers (2nd finger cancels brief stray stroke)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Eraser (<code>E</code>)</strong></td>
-<td style="text-align:left">Drag to erase ink, highlights, or rectangle boxes (1-finger erases directly; 2 fingers scroll, zoom, or swipe Sidebar &amp; AI)</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (cancels draft erase on 2nd finger)</td>
+<td style="text-align:left">Drag directly to erase ink, highlights, or rectangle crops</td>
+<td style="text-align:left">Pinch-zoom / scroll / swipe drawers (2nd finger cancels draft erase)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Rectangle (<code>R</code>)</strong></td>
-<td style="text-align:left"><strong>Long-press ~<code>0.26 s</code> (haptic tick) then drag</strong> to draw rectangle or crop-excerpt (tapping existing boxes or dragging handles stays instant); immediate drag still scrolls or swipes drawers</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (auto-discards brief draft box on 2nd finger)</td>
+<td style="text-align:left"><strong>Hold ~<code>0.26 s</code> (haptic tick) then drag</strong> to crop; immediate swipe scrolls</td>
+<td style="text-align:left">Pinch-zoom / scroll / swipe drawers (2nd finger discards draft box)</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>Selection (<code>M</code>)</strong></td>
-<td style="text-align:left"><strong>Long-press ~<code>0.26 s</code> (haptic tick) then drag</strong> to marquee-select (tapping/dragging existing marks stays instant); immediate drag still scrolls or swipes drawers</td>
-<td style="text-align:left">Pinch-zoom / parallel-scroll · <strong>Swipe Right/Left = Open/Close Sidebar, Swipe Left/Right = Open/Close AI</strong> (auto-discards brief draft marquee on 2nd finger)</td>
+<td style="text-align:left"><strong>Hold ~<code>0.26 s</code> (haptic tick) then drag</strong> marquee; immediate swipe scrolls</td>
+<td style="text-align:left">Pinch-zoom / scroll / swipe drawers (2nd finger discards draft marquee)</td>
 </tr>
 </tbody>
 </table></div>
-<h3>Selection, Dictionary, Comments, Drag-to-Board &amp; Cross-Surface Links</h3>
+    </section>
+
+    <section id="en-pinned-excerpt-targets-mixed-media-drag-to-tree-amp-notes-tab">
+      <h2><span class="no">04</span><span class="h2-txt">Pinned Excerpt Targets, Mixed-Media Drag-to-Tree &amp; Notes Tab</span></h2>
 <p><img loading="lazy" decoding="async" src="../assets/en/p04-highlight-menu.webp" alt="Reader highlight context menu"></p>
-<p class="gd-cap">Tap or click any highlight to change styles/colors, excerpt, comment, or read aloud; text selection offers flashcard creation, AI actions, copy, and Dictionary lookup.</p>
+<p class="gd-cap">Every highlight, comment, illustration, and rectangle crop connects seamlessly back and forth with your whiteboard.</p>
 <ul>
-<li><strong>0.3s Hold-to-Select &amp; Live Handles</strong>: On touchscreens/stylus, hold <code>0.3 s</code> to select cleanly by word and adjust with circular drag handles; tap existing reflow highlights to resize start/end handles in place.</li>
-<li><strong>Dictionary Lookup (<code>查词</code>)</strong>: Prioritizes enabled <strong>Lookup Plugins</strong> with an inline definition card, falling back to <strong>Bing</strong>, <strong>Youdao</strong>, or a custom <code>https://...{q}</code> URL configured under <strong>Settings → Reading</strong>.</li>
-<li><strong>4 Highlight Styles, Remembered Choice &amp; Margin Stripes</strong>: Style marks as <strong>Fill / Half-Height / Underline / Wave</strong> (<strong>Auto-Excerpt and Highlight style choices are remembered automatically</strong>); attach comments that stay synced with whiteboard comment cards (<code>Ctrl+Enter</code> / <code>Cmd+Enter</code> submits, <code>Esc</code> closes); click colored margin stripes to jump back to board cards (or pick from a card selector when linked to multiple boards; right-click comment badges to edit/delete threads).</li>
-<li><strong>Excerpt Target Chip &amp; Offline Queue</strong>: Pick per board via <strong>Target</strong> whether auto-excerpts extend an <strong>Outline Tree</strong> or enter a chosen <strong>Excerpt Group</strong> (or create a new group inline). Excerpts made in 100% Reader mode queue locally (up to 500) and land chronologically as soon as the board opens.</li>
-<li><strong>Drag Highlights, Images &amp; Code Blocks into Board Trees</strong>: Drag onto a structure card using 3 vertical zones (<strong>top 26%</strong> = sibling before, <strong>middle 48%</strong> = child, <strong>bottom 26%</strong> = sibling after) or drop into an Excerpt Group column.</li>
-<li><strong>Cross-Surface Hand-Drawn Bidirectional Link</strong>: Draw a pen stroke directly across the split divider between Reader and Whiteboard to connect an exact passage with a board card via a two-way portal link.</li>
-<li><strong>Reader Wake Lock</strong>: On by default; keeps screen awake while actively reading and releases automatically after 10 minutes of inactivity.</li>
+<li><strong>Live &quot;Excerpt to ▾&quot; Target Pill &amp; Offline Queue</strong>:
+<ul>
+<li>The Reader's <strong>&quot;Excerpt to ▾&quot;</strong> pill stays synced in real time with your active whiteboard—route excerpts into the book's <strong>Outline Tree</strong>, a specific <strong>Excerpt Group</strong> (or create one inline), or switch among your <strong>6 most recent Pinned Excerpt Parent nodes</strong> with one-click Locate and Unpin;</li>
+<li>In 100% Reader mode, excerpts queue safely on device (up to 500 items) and mount in order the moment you open the whiteboard.</li>
 </ul>
-<h3>Sidebar Notes Tab</h3>
+</li>
+<li><strong>4 Highlight Styles, Synced Comments &amp; Lookup Dictionaries</strong>:
+<ul>
+<li>Choose <strong>Fill / Half-Height / Underline / Wave</strong> (your preferred style is remembered automatically), attach comments synced two-way with whiteboard comment cards (<code>⌘↩</code> / <code>Ctrl+Enter</code> submits, <code>Esc</code> closes), and click margin stripes to jump straight to board cards;</li>
+<li><strong>Look Up</strong> prioritizes installed <strong>Lookup Plugins</strong> with an inline definition card, falling back to <strong>Bing</strong>, <strong>Youdao</strong>, or a custom <code>{q}</code> dictionary URL.</li>
+</ul>
+</li>
+<li><strong>Drag Highlights, Mixed Text+Images &amp; Crops into Structure Trees</strong>:
+<ul>
+<li><strong>Tree-Aware Drop Zones</strong>: Drag the <strong>Drag to Board</strong> handle beside any highlight (or drag a rectangle crop, illustration, or code block) onto a whiteboard card—dropping near a card's <strong>top or bottom edge</strong> inserts as a sibling (pairing standalone cards automatically), while dropping onto its <strong>center or right side</strong> attaches as a child. PDF rectangle screenshot cards preserve intrinsic page proportions regardless of how narrow your split pane is;</li>
+<li><strong>Unified Mixed Text+Image Excerpts</strong>: Selecting across paragraphs and inline figures merges them in reading order into a single rich excerpt card sharing one clean margin stripe, ready for <code>⌥X</code> / <code>⌥Z</code> (macOS) or <code>Alt+X</code> / <code>Alt+Z</code> (Windows) flashcard creation;</li>
+<li><strong>Localize External Markdown Images</strong>: Dragging remote <code>http(s)</code> images from clipped <code>.md</code> files prompts to save them locally as offline WebP assets (or right-click the Markdown file in <strong>Materials</strong> → <strong>Save web images locally</strong> anytime).</li>
+</ul>
+</li>
+<li><strong>Cross-Pane Hand-Drawn Bidirectional Links</strong>: In split view, draw a pen stroke directly across the divider from a passage onto a whiteboard card (or back) to create a clickable two-way portal link.</li>
+</ul>
+<h3>Sidebar Notes Tab &amp; Cropped Image Previews</h3>
 <p><img loading="lazy" decoding="async" src="../assets/en/p14-notes.webp" alt="Sidebar Notes tab listing highlights and annotations"></p>
-<p class="gd-cap">Switch to <strong>Notes (<code>Alt+N</code>)</strong> in the left sidebar to filter by <strong>Unexcerpted (default) / Excerpted / All</strong>, jump back in one click, send missed highlights to the board, or run installed export plugins.</p>
-<ul>
-<li><strong>Save web images locally</strong>: Imported <code>.md</code> clippings display external images directly, and you can right-click any Markdown document in <strong>Materials</strong> and choose <strong>Save web images locally</strong> to batch-download external images into local WebP files for permanent offline reading.</li>
-</ul>
+<p class="gd-cap">Open <strong>Notes (macOS <code>⌥N</code> / Windows <code>Alt+N</code>)</strong> in the left sidebar to filter all highlights, comments, and PDF rectangle boxes (including image-only crops, rendered directly as crisp cropped image previews) by <strong>Unexcerpted (default) / Excerpted / All</strong>—jump back to the page, excerpt to the board, delete, or run export plugins in one click.</p>
     </section>
     <nav class="gd-pager" aria-label="Pagination">
       <a class="gd-pager-card prev" href="../"><small>Previous</small><span><i>01</i> Quick Start & Overview</span></a>

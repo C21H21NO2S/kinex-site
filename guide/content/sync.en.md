@@ -1,58 +1,57 @@
 # Workspace, Sync & Backup Recovery
 
-Desktop workspace folders with readable JSON mirrors, E2EE cloud sync (S3, WebDAV, KineX Realtime), zero-config LAN direct sync, `.kinex` theme & `.zip` full-library archives, and 7-tier incremental Data History.
+Mount desktop workspace folders with readable JSON mirrors, synchronize across devices via end-to-end encrypted Cloud Sync (KineX Realtime, S3-compatible object storage, WebDAV) or zero-config LAN Direct Sync, archive `.kinex` themes and `.zip` workspaces, and roll back safely with 7-tier incremental Data History.
 
 <a id="workspace-sync"></a>
-## 1. Desktop Workspace Folders & Multi-Workspace Management
+## 1. Desktop Workspace Folders & Multi-Workspace Switching
 
-A **Workspace** (previously called *Library*) holds a complete set of themes, materials, whiteboards, flashcards, and study records. Desktop apps let you mount any local folder; **phones and tablets use a single workspace** synced across devices.
+A **Workspace** holds an entire library of reading themes, materials, whiteboards, flashcards, and study logs. Desktop builds let you bind a workspace to any local folder and switch across multiple independent workspaces in a second or two; **phones and tablets run a single workspace** connected via encrypted sync or LAN sync.
 
-- **Folder Layout & Readable JSON Mirrors**:
-  - `Themes/<Theme>/`: Original materials plus `Notes.json` and `AI-Study.json` (auto-splits above 1 MB);
-  - `Flashcards/<Theme>.json`: Readable flashcard exports;
-  - `.kinex/`: Internal metadata, checkpoints (`history/`), local history, and the **`.kinex/trash` 30-day recycle bin** (restore deleted materials along with highlights and board links via **Settings → Data → Trash**).
-  - *Note*: Readable JSON files are read-only mirrors for inspection or Git diffing—**external edits do not sync back into KineX**, and copying only JSON files cannot replace a full backup.
-- **Never Place Inside Third-Party Sync Folders**: Real-time cloud drives (OneDrive, Dropbox, iCloud Drive, Google Drive, Baidu Netdisk, Nutstore, Aliyun, Syncthing, Resilio Sync—20+ tools) modify files mid-write and risk corruption; KineX detects and locks these directories automatically. Use KineX Sync across devices (read-only backup tools like Kopia or restic are safe).
-- **Create, Open, Switch, Pin & Remove**: Manage workspaces under **Settings → Data**. Switching workspaces takes 1–2 seconds via isolated local storage; pin frequent workspaces to the top; installed desktop apps let you optionally wipe local cached data on removal without touching the folder itself.
-- **Auto-Save Cadence & Recovery Dialog**: Saves to disk after `2 min` idle (at least `15 min` apart) and on close (up to `3s`). If a bound folder is missing on startup, the **Repository Recovery Dialog** lets you **Retry**, **Rebind Folder**, or **Use Local Cache This Session Only**.
+- **Directory Structure & Readable JSON Mirrors**:
+  - `Themes/<Theme>/`: Original material files alongside `Notes.json` and `AI-Study.json` readable mirrors;
+  - `Flashcards/<Theme>.json`: Human-readable flashcard mirror;
+  - `.kinex/`: Internal database metadata, snapshot history (`history/`), and the **`.kinex/trash` 30-day recycle bin** (restore deleted materials along with all highlights and board links under **Settings › Data › Trash**).
+  - *Note*: Readable JSON files are one-way mirrors for external browsing or Git diffs—**editing JSON files externally does not write back into KineX**, and copying only JSON mirrors does not replace a full backup.
+- **Keep Outside Real-Time Third-Party Cloud Drives**: Sync folders managed by OneDrive, Dropbox, iCloud Drive, Google Drive, Baidu Netdisk, Nutstore, Syncthing, or Resilio Sync lock and overwrite active files mid-transaction; KineX detects and blocks these paths automatically to prevent corruption. Store workspaces on a regular local disk and sync devices through KineX Sync (read-only backup tools like Kopia or restic work fine).
+- **Auto-Save & Startup Version Choice**: KineX writes changes to your bound folder after `2 min` idle and on app exit. Whenever the folder contains a newer state on launch, KineX asks clearly how to proceed:
 
-| Folder Has a Newer Version — Choice | Result |
+| "Folder Has a Newer Version" Option | What Happens |
 | :--- | :--- |
-| **Keep This Device's Version** | Writes local state into the folder; moves the older folder version into Data History |
-| **Use Folder's Version** | Loads folder state; preserves this device's prior state in Data History |
-| **Decide Later** | Leaves both untouched and asks again next launch (pauses folder saves meanwhile) |
+| **Keep This Device's Version** | Writes your current device state to the folder while archiving the folder's previous state in Data History |
+| **Use Folder's Version** | Loads the folder's newer state while preserving this device's prior state as a protected Data History point |
+| **Decide Later** | Leaves both copies untouched and asks again next launch (pausing folder writes until decided) |
 
 <a id="sync"></a>
-## 2. E2EE Cloud Sync, S3/WebDAV & Zero-Config LAN Sync
+## 2. E2EE Cloud Sync, S3 / WebDAV & Zero-Config LAN Sync
 
 <video controls preload="none" playsinline poster="assets/en/v06-realtime-sync.webp">
   <source src="assets/en/v06-realtime-sync-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
   <source src="assets/en/v06-realtime-sync-h264.mp4" type="video/mp4">
 </video>
 
-*Synchronize themes, boards, materials, flashcards, reading positions, AI Chat/Study artifacts (incl. `.kxa`), tags, and pronunciation dictionaries across desktop, tablet, and phone.*
+*Synchronize reading themes, whiteboards, imported materials, flashcards, reading positions, AI Chat & Study vaults (`.kxa`), tags, and pronunciation dictionaries across desktop, tablet, and phone.*
 
 ![Sync settings pane showing KineX Cloud Sync, S3, and WebDAV options](assets/en/p16-sync-settings.webp)
 
-*KineX does not operate a public cloud drive—store your encrypted data on your own server, S3/WebDAV storage, or local network, encrypted locally with your `KX2-` key before upload.*
+*KineX never runs a plaintext public cloud drive—every byte is encrypted on device with your `KX2-` Sync Key before upload, and local master keys reside in app-private secure storage (eliminating repeated OS Keychain prompts on macOS).*
 
 ### Four Sync & Transfer Modes
 
-| Mode | Details & Best Use |
+| Sync Mode | Supported Providers & Setup Notes |
 | :--- | :--- |
-| **KineX Real-Time Sync** | Instant SSE push + Yjs delta sync with live online-device status, quota readout, and Realtime / Manual schedules. |
-| **S3-Compatible Storage** | MinIO, Cloudflare R2 (auto `auto` region), Aliyun OSS, Qiniu, AWS S3, etc., with Auto, Start/Close (`Bookends`), or Fully Manual schedules. |
-| **WebDAV** | **InfiniCLOUD** and personal NAS WebDAV servers (auto-creates `/kinex`; **Nutstore is blocked** due to rate-limiting incompatibility; use `https://` over public internet). |
-| **Zero-Config LAN Direct Sync** | Auto-discovery on Wi-Fi (port `9471`) with Host toggle, approval prompts or **6-digit 3-minute pairing PINs**, remembered auto-reconnect, and `Merge / Host Replaces Local / Local Replaces Host` modes. Under S3/WebDAV, **LAN Sync Acceleration** fetches verified encrypted chunks directly from LAN peers and powers LAN media streaming & AI Relay. Advanced LAN settings also include read-only **LAN Saved Cuts**. |
+| **KineX Real-Time Sync** | Sub-second SSE delta push with live online-device indicators, quota display, and Realtime or Manual schedules. |
+| **S3-Compatible Storage** | Native support for **AWS S3, Cloudflare R2, Tencent Cloud COS, Alibaba Cloud OSS, Qiniu Kodo, Huawei OBS, Volcengine TOS, Baidu BOS**, and self-hosted **MinIO / RustFS / Ceph**.<br/>• **Smart Endpoint Normalization**: Paste a bucket or service URL and KineX automatically splits regions and bucket names, trims accidental credential whitespace, and offers an **Addressing Style** toggle for self-hosted S3.<br/>• **Tencent Cloud COS Tip**: Uses native COS XML signing and atomic conditional writes—choose a **Standard single-AZ bucket without Bucket Versioning** (native desktop/mobile apps need zero CORS configuration; browser direct connections require exposing `ETag, x-cos-object-type, x-cos-next-append-position, Content-Range` in CORS headers). |
+| **WebDAV Storage** | Works with **InfiniCLOUD** and personal NAS WebDAV servers (auto-creates `/kinex`; **Nutstore is unsupported** due to strict request-rate throttling; always use `https://` over public networks). |
+| **Zero-Config LAN Direct Sync** | Auto-discovers devices on the same Wi-Fi via approval prompts or **6-digit pairing PINs** (`Merge / Host Replaces Local / Local Replaces Host`). Under S3/WebDAV, optional **LAN Sync Acceleration** (opt-in on macOS to avoid unsolicited OS network prompts) pulls verified encrypted chunks directly from nearby peers and powers LAN media streaming & AI Relay. |
 
-### Four Keys / Accounts & Joining New Devices
+### Four Keys / Accounts & Connecting Additional Devices
 
-| Name | What It Is | Where Used |
+| Credential | What It Does | Where Entered |
 | :--- | :--- | :--- |
-| **Sync Key (`KX2-...`)** | Local E2EE key (~100 chars with checksum) | Paste the identical key in **Settings → Sync** on every device (lost keys cannot decrypt cloud data) |
-| **Storage Credentials** | S3 Access/Secret Key or WebDAV username/password | Settings → Sync (S3 / WebDAV) |
-| **Sync Service Account** | Username & password on KineX Sync Service | Settings → Sync (KineX Sync Service) |
-| **KineX Account** | Email OTP login for beta activation, feedback & leaderboard | Settings → Account (never stores your notes) |
+| **Sync Key (`KX2-...`)** | ~100-character end-to-end encryption key with checksum | Paste the exact same key in **Settings › Sync** on each device (keep a safe backup; lost keys cannot decrypt cloud data) |
+| **Storage Credentials** | S3 Access/Secret Key or WebDAV username & password | **Settings › Sync** (S3 or WebDAV panel) |
+| **Sync Service Login** | Username & password for KineX Real-Time Sync | **Settings › Sync** (KineX Sync Service) |
+| **KineX Account** | Email OTP sign-in for entitlements, device seats & feedback | **Settings › Account** (never stores notes or files) |
 
 ```mermaid
 flowchart LR
@@ -71,13 +70,13 @@ flowchart LR
     S1 -->|After initial upload| S2
 ```
 
-- **What Syncs vs. Stays Local**: Themes, boards, imported materials, highlights, flashcards, study logs, reading anchors, tags, pronunciation dictionaries, OpenList connections (without login tokens), and AI settings/billing sync. Split layouts, review toolbar preferences, file handles, TTS engine choice/cache, and referenced large media originals stay local.
+- **Synced vs. Device-Local State**: Themes, boards, imported materials, highlights, flashcards, study logs, reading positions, tags, pronunciation dictionaries, and AI billing sync across devices; split-pane ratios, review toolbar order, local-path video references, and local TTS audio caches stay per device.
 
-### Sync Center, Conflict Resolution & Advanced Tools
+### Sync Center & Conflict Merging
 
 ![Library Sync Center comparing local and remote theme domains](assets/en/p11-sync-center.webp)
 
-*Open **Library Sync** from the header tray to inspect per-theme diffs and resolve conflicts.*
+*Open `…` › **Sync** to inspect per-theme status and trigger manual pulls or pushes.*
 
 ```mermaid
 flowchart TD
@@ -89,46 +88,43 @@ flowchart TD
     E --> F["Compare both versions and keep one"]
 ```
 
-- Sync Center handles **9 conflict categories** (theme/folder deletions & renames, file edits, board edits, and flashcard body/history conflicts) and warns if device clocks differ by `>2 min`. Use Merge Sync by default; **Overwrite Local with Cloud** auto-saves a Data History recovery point first, while **Overwrite Cloud with Local** preserves the replaced cloud snapshot locally under **Recoverable Candidates**.
-- **Settings → Sync → Advanced** offers **Inspect Sync Diff** (paginated Pending Upload / Pending Download / Conflicts / Errors + deduplicated byte estimate), **Download Only**, **Recoverable Candidates**, **Clean Flashcard Conflict Copies**, **Cloud Pending Uploads**, **Deactivate Encrypted Space**, and **Reclaim Unused Cloud Objects**.
+- Concurrent edits across separate cards or passages merge automatically; if two offline devices modify the exact same item incompatibly, Sync Center surfaces a side-by-side comparison (including paragraph-by-paragraph diff & merge on flashcards). Full overwrites always save a local Data History restore point or **Recoverable Candidate** first so data is never lost silently.
 
 <a id="self-hosted-sync"></a>
-## 3. Self-Hosted Docker Sync Server (Not Yet Available)
+## 3. Self-Hosted Docker Sync Server (Not Publicly Available)
 
-The self-hosted Docker sync server (`kinex-sync`) is **currently not available**. To keep your data under your own storage or local network, use **S3-Compatible Storage**, **WebDAV**, or **Zero-Config LAN Sync** described above.
+The self-hosted Docker sync daemon (`kinex-sync`) is **not publicly available**. To keep every encrypted object on your own infrastructure, NAS, or bucket, use **S3-Compatible Storage**, **WebDAV**, or **Zero-Config LAN Sync** above.
 
 <a id="backup"></a>
-## 4. Incremental Data History & Archive Backups
+## 4. Archive Backups & 7-Tier Incremental Data History
 
-### Choosing the Right Export or Backup
+### Choosing the Right Export, Backup, or Undo Tool
 
-| Purpose | Recommended Option |
+| Goal | Recommended Tool |
 | :--- | :--- |
-| Share notes or move to Obsidian / SiYuan | Whiteboard Export (`Markdown / Obsidian / SiYuan`) |
-| Preserve layout for print or reading | Whiteboard Export (`Searchable PDF` or `Images`) |
-| Back up a single complete theme | `.kinex` Theme Package (`512 MiB` max / `256 MiB` per entry) |
-| Full-workspace archive & device migration | `.zip` Workspace Archive (keeps sync config & study logs) |
-| Recover from recent mistakes | Data History (local 7-tier incremental snapshots) |
+| Share notes or move to Obsidian / SiYuan | **Whiteboard Export** (`Markdown / Obsidian / SiYuan`, with bidirectional jump links) |
+| Print handouts or share visual layouts | **Whiteboard Export** (`Searchable PDF` or high-DPI paged/long images) |
+| Back up or transfer one complete reading theme | **`.kinex` Theme Package** (import as new, replace, or merge into an existing theme) |
+| Full-workspace cold backup or machine migration | **`.zip` Workspace Archive** (import/export under **Settings › Data**) |
+| Step backward or compare recent canvas/reader edits | **Action History Panel** (macOS `⌥H` / Windows `Alt+H`, per board & document) |
+| Recover items deleted hours, days, or weeks ago | **Data History** (7-tier incremental local snapshots with selective restore) |
 
-- **`.kinex` Theme Packages & Safety Backups**: Importing from **Settings → Data** creates a new theme; using **Replace** or **Merge** from a theme's context menu/Inspector runs pre-import checks and preserves your last **3 local safety backups**.
-- **Custom Copy Templates (`Settings → Data → Advanced`)**: Customize copy format (`{content} [@](<{link}>)` default, supporting `{content}/{link}/{title}/{type}` and `kinex://` links), batch separators, headings, and numbering.
-
-### Data History (7-Tier Retention & Selective Restore)
+### Data History: 7-Tier Snapshots & Pre-Upgrade Protection
 
 ![Data History dialog displaying tiered snapshots, search, filters, and Storage & Maintenance](assets/en/p12-data-history.webp)
 
-*Open **Data History** from the header tray. Compacted automatically across 7 tiers within a `2 GiB` default budget: **`12×5m / 12×30m / 24×1h / 30×1d / 12×1wk / 24×1mo / 10×1yr`**.*
+*Open `…` › **Data History** to browse automatic incremental snapshots compacted across 7 time horizons (**5 min → 30 min → 1 hr → 1 day → 1 week → 1 month → 1 year**) within a configurable `2 GiB` default budget.*
 
-- **Protected Checkpoints, Pre-Upgrade Auto-Protection & Selective Restore**:
-  - Manual backups (press `Ctrl+Enter` to save version notes; in-progress manual backups can be cancelled anytime), starred checkpoints, and 30-day pre-restore protection points stay protected from routine thinning. Search with `&` / `|` / `-`, verify integrity, inspect net diffs, choose **Keep Newer Flashcards vs. Rollback**, **Restore Missing Annotations Only**, or save an independent copy; after restoring, a **Pending Verification** banner lets you jump back to the pre-restore point or dismiss once verified;
-  - Use **Select Versions** for batch deletion (click **Select Auto Versions** to select only unstarred auto snapshots safely), and **Storage & Maintenance** to tune the storage budget or manage history trash and independent copies;
-  - **Pre-Upgrade Auto-Protection**: Before in-app updates, manual overwrite upgrades, or schema migrations, KineX automatically saves a version-tagged, deduplicated **Pre-upgrade backup** (without duplicating large media). It auto-cleans after **14 days** by default—configurable under **Settings → Data → Advanced → Version history** (`7 / 14 / 30 days` or off)—and starring any point in **Data History → Protected** keeps it forever.
+- **Protected Snapshots & Selective Restore**:
+  - Manual backups (`⌘↩` / `Ctrl+Enter` saves notes), starred snapshots, and 30-day pre-restore checkpoints are never thinned automatically;
+  - Inspect net changes before restoring, choose **Keep Newer Flashcards** (rolling back notes without losing recent review progress) or **Restore Missing Annotations Only**, or extract a snapshot as a separate theme copy.
+- **Automatic Pre-Upgrade Backups**: Before in-app updates, manual overwrite installs, or database migrations, KineX automatically records a deduplicated **Pre-upgrade backup** (retained for 14 days by default without duplicating heavy media; star any entry to keep forever).
 
 <div class="gd-callout info">
-  <strong>Safest Way to Upgrade</strong>
-  <span>① <strong>For regular updates, install directly over the app or use in-app updates—never uninstall first</strong> (KineX auto-creates a 14-day pre-upgrade restore point and prevents older builds from overwriting newer formats); ② <strong>On desktop</strong>, bind a local Workspace Folder (outside real-time cloud drives) or enable sync so your library stays independent of the app binary; ③ <strong>On phones & tablets</strong>, uninstalling clears private storage—always export a <code>.zip</code> archive or sync before uninstalling or downgrading; ④ Android debug builds stay isolated from release data.</span>
+  <strong>Safest Upgrade Practice</strong>
+  <span>① <strong>Always install updates directly over your existing app or use in-app updates—never uninstall first</strong>; ② <strong>On desktop</strong>, bind a local Workspace Folder (outside real-time cloud drives) or enable sync; ③ <strong>On phones and tablets</strong>, uninstalling wipes app-private storage—export a <code>.zip</code> archive or finish syncing before uninstalling or downgrading.</span>
 </div>
 
 ![Settings -> Data tab for full-library archive export and maintenance](assets/en/p12-settings-data.webp)
 
-*Use **Settings → Data** to export/import `.zip` full-workspace archives, inspect the 7-bucket storage breakdown, or clean unreferenced data.*
+*Open **Settings › Data** to inspect your 7-category storage breakdown, restore items from the 30-day Trash, clean unreferenced blobs, or export/import `.zip` full-workspace archives.*

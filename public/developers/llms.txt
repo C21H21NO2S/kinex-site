@@ -1,10 +1,10 @@
 # KineX Developer & MCP Agent Specification (llms.txt)
-> Target Host: KineX 0.1.0-beta.8+ | Plugin API: "1.2" | Local MCP: http://127.0.0.1:45129/mcp (Streamable HTTP JSON-RPC 2.0)
+> Target Host: KineX 0.1.0-beta.8+ | Plugin API: "1.3" | Local MCP: http://127.0.0.1:45129/mcp (Streamable HTTP JSON-RPC 2.0)
 
 This file gives AI coding agents everything required to scaffold a valid `.kxplugin` extension or integrate with KineX over MCP without guessing field names or security boundaries.
 
 ================================================================================
-PART 1: PLUGIN API v1.2 (manifest.json + Transports + Schemas)
+PART 1: PLUGIN API v1.3 (manifest.json + Transports + Schemas)
 ================================================================================
 
 ## 1. Archive & Manifest Rules
@@ -12,7 +12,7 @@ PART 1: PLUGIN API v1.2 (manifest.json + Transports + Schemas)
 - `manifest.json` limits: <= 256 KiB; archive <= 128 files / 32 MiB extracted; NO symlinks, NO `..` path segments.
 - Required top-level fields:
   - `manifestVersion`: `1` (literal number)
-  - `apiVersion`: `"1.2"` (compatible with `"1.0"` and `"1.1"`)
+  - `apiVersion`: `"1.3"` (backward-compatible with `"1.0"`, `"1.1"`, and `"1.2"`)
   - `id`: regex `/^[a-z0-9][a-z0-9.-]{2,78}[a-z0-9]$/` (e.g. `"com.example.my-plugin"`)
   - `name`: string (1..80 chars)
   - `version`: string (1..32 chars, semver e.g. `"1.0.0"`)
@@ -32,7 +32,7 @@ PART 1: PLUGIN API v1.2 (manifest.json + Transports + Schemas)
 ## 2. Wire Framing & Execution Boundary (CRITICAL FOR WINDOWS & RUNTIME)
 - Out-of-process execution: `.kxplugin` `stdio` scripts run as standalone child processes with NO `kinex.storage` or `kinex.inbox` JS globals inside `adapter.mjs`. Read config from `req.config` and keychain secrets from `req.secrets`. For workspace content reads/writes, connect to the Local MCP Server (`http://127.0.0.1:45129/mcp`).
 - `stdio` framing: KineX writes one JSON request onto `stdin`, closes `stdin` (EOF), and parses `stdout` (accepts single-line or pretty-printed JSON; write debug logs ONLY to `stderr`).
-- `local-http` framing: KineX sends `POST` with `Content-Type: application/json` and `X-KineX-Plugin-Api: 1.2`.
+- `local-http` framing: KineX sends `POST` with `Content-Type: application/json` and `X-KineX-Plugin-Api: 1.3`.
 - Response byte caps:
   - `readAloudProviders`: `12 MiB`
   - `contentImporters` & `contentExporters`: `8 MiB`
@@ -102,10 +102,10 @@ Contribution item: `{ "id": "searxng", "title": "Local SearXNG", "isLocalLan"?: 
 - Request: `{ "schemaVersion": "kinex.search-request.v1", "requestId": "...", "providerId": "...", "query": "...", "maxResults": 6, "language"?: "...", "privacyLockEnabled": false, "config": {}, "secrets": {} }`
 - Response (<= 512 KiB): `{ "schemaVersion": "kinex.search-response.v1", "ok": true, "results": [{ "title": "...", "url": "https://...", "siteName"?: "...", "publishedAt"?: "...", "snippet": "...", "quotes"?: [{ "exact": "..." }] }] }`
 
-### G. Media Source (`contributes.mediaSources`, perm: `media.source.register`)
-Contribution item: `{ "id": "jellyfin-lan", "title": "Jellyfin", "urlPatterns": ["http://127.0.0.1:8096/*"], "renderModes": ["stream"], "supportsChapters"?: true }` (NO wildcard `"*"` allowed)
-- Request: `{ "schemaVersion": "kinex.media-source-request.v1", "requestId": "...", "action": "resolveMetadata" | "resolvePlayback", "sourceId": "...", "url": "...", "privacyLockEnabled": false, "config": {}, "secrets": {} }`
-- Response (<= 512 KiB): `{ "schemaVersion": "kinex.media-source.v1", "ok": true, "title"?: "...", "mediaType"?: "video|audio", "durationSec"?: 120, "coverUrl"?: "http://...", "canonicalUrl"?: "...", "playback"?: { "kind": "stream", "streamUrl": "http://...", "mimeType": "video/mp4", "headers"?: {} } }`
+### G. Open Media Source (`contributes.mediaSources`, perm: `media.source.register`, API v1.3)
+Contribution item: `{ "id": "jellyfin-lan", "title": "Jellyfin", "urlPatterns": ["http://127.0.0.1:8096/*"], "renderModes": ["stream" | "embed-iframe" | "webview-page"], "supportsChapters"?: true }` (NO wildcard `"*"` allowed)
+- Request: `{ "schemaVersion": "kinex.media-source-request.v1", "requestId": "...", "action": "resolveMetadata" | "resolvePlayback" | "checkAuth" | "logout", "sourceId": "...", "url": "...", "preferredQualityId"?: "1080p", "privacyLockEnabled": false, "config": {}, "secrets": {} }`
+- Response (<= 512 KiB): `{ "schemaVersion": "kinex.media-source.v1", "ok": true, "title"?: "...", "author"?: "...", "mediaType"?: "video|audio", "durationSec"?: 120, "coverUrl"?: "https://...", "canonicalUrl"?: "...", "chapters"?: [{ "title": "...", "startMs": 0, "endMs"?: 60000 }], "playback"?: { "kind": "stream" | "embed-iframe" | "webview-page", "streamUrl"?: "...", "embedUrl"?: "...", "pageUrl"?: "...", "partitionScope"?: "plugin-isolated", "bridgeProfile"?: "standard-media-v1" | "standard-media-v2" | "none" }, "auth"?: { "status": "anonymous" | "logged-in" | "vip-entitled" | "expired", "displayName"?: "<=64", "tierLabel"?: "<=48", "loginUrl"?: "https://... (must match allowedHosts)" }, "qualities"?: [{ "id": "<=32", "label": "<=48", "entitlement": "free" | "login-required" | "paid-or-vip", "active"?: true }] (max 16), "subtitleTracks"?: [{ "id": "<=48", "lang": "<=24", "label": "<=64", "source": "official" | "auto-generated" | "community" }] (max 32), "entitlementRequired"?: "none" | "login" | "paid-or-vip" }`
 
 ### H. Subtitle Provider (`contributes.mediaSubtitles`, perm: `media.subtitles.register`)
 Contribution item: `{ "id": "local-whisper-http", "title": "Local Whisper", "modes": ["local-transcribe", "file-import"], "supportedLanguages": ["zh", "en", "auto"] }`

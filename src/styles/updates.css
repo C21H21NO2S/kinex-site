@@ -181,18 +181,33 @@ html[data-js] .view[data-static] { display: none; }
 .rel-h .d { font: 500 12px/1 var(--f-mono); letter-spacing: .06em; color: var(--fg-3); }
 .rel h3 { margin: 12px 0 20px; font: 600 18px/1.4 var(--f-sans); }
 .grp { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 4px 18px; }
-.grp + .grp { margin-top: 16px; }
+.grp + .grp { margin-top: 20px; }
 .grp > span, .grp > h4 { margin: 0; padding-top: 3px; font: 500 12px/1.6 var(--f-mono); letter-spacing: .06em; color: var(--fg-3); }
-.grp ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
-.grp li { font-size: 14.5px; line-height: 1.75; color: var(--fg-body); overflow-wrap: anywhere; }
+.grp > ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.grp > ul > li { position: relative; padding-left: 14px; font-size: 14.5px; line-height: 1.72; color: var(--fg-body); overflow-wrap: anywhere; }
+.grp > ul > li::before { content: ""; position: absolute; left: 1px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); opacity: .75; }
+.grp li > p { margin: 0; }
 .grp li a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--rule-2); text-underline-offset: 3px; }
-.grp li code { padding: 1px 5px; border-radius: 5px; background: var(--field); font: 500 13px/1.4 var(--f-mono); color: var(--fg); }
-.grp li > p + p, .grp li > p + .rel-quote { margin-top: 8px; }
-.grp .rel-quote { margin: 10px 0 4px; padding: 10px 14px; border-left: 3px solid var(--cyan); border-radius: 0 10px 10px 0; background: var(--card); color: var(--fg-2); font-size: 13.5px; line-height: 1.7; }
-.grp .rel-quote p + ul { margin-top: 8px; }
-.grp .rel-quote ul { display: grid; gap: 5px; margin: 0; padding-left: 18px; list-style: disc; }
-.grp .rel-quote li { font-size: 13.5px; line-height: 1.65; color: var(--fg-body); }
+.grp li code { display: inline-block; padding: 1px 6px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--rule); background: var(--field); font: 500 12.5px/1.45 var(--f-mono); color: var(--fg); }
+.grp li > p + p, .grp li > p + .rel-quote, .grp li > p + .rel-list, .grp li > p + .rel-table-wrap { margin-top: 8px; }
+.grp .rel-list { display: grid; gap: 5px; margin: 6px 0 2px; padding-left: 18px; list-style: disc; }
+.grp ol.rel-list { list-style: decimal; }
+.grp .rel-list li { font-size: 13.75px; line-height: 1.66; color: var(--fg-body); }
+.grp .rel-list .rel-list { margin: 4px 0; padding-left: 17px; list-style: circle; }
+.grp .rel-quote { margin: 8px 0 4px; padding: 10px 14px; border-left: 3px solid var(--cyan); border-radius: 0 10px 10px 0; background: var(--card); color: var(--fg-2); font-size: 13.5px; line-height: 1.68; }
+.grp .rel-quote > :first-child { margin-top: 0; }
+.grp .rel-quote > :last-child { margin-bottom: 0; }
+.grp .rel-quote p + .rel-list, .grp .rel-quote p + .rel-table-wrap { margin-top: 8px; }
 .grp .rel-quote strong { color: var(--fg); }
+.grp .rel-subh { margin: 8px 0 4px; font: 600 13.5px/1.45 var(--f-sans); color: var(--fg); }
+.grp .rel-hr { margin: 10px 0; border: 0; border-top: 1px solid var(--rule); }
+.grp .rel-pre { margin: 8px 0 4px; padding: 10px 12px; border-radius: 8px; background: var(--field); box-shadow: inset 0 0 0 1px var(--rule); overflow-x: auto; font: 500 12.5px/1.55 var(--f-mono); color: var(--fg); }
+.grp .rel-pre code { padding: 0; background: none; box-shadow: none; }
+.grp .rel-table-wrap { margin: 8px 0 4px; overflow-x: auto; border-radius: 9px; box-shadow: inset 0 0 0 1px var(--rule); background: var(--card); }
+.grp .rel-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; text-align: left; }
+.grp .rel-table th, .grp .rel-table td { padding: 7px 11px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.grp .rel-table th { font-weight: 600; color: var(--fg); background: color-mix(in oklab, var(--fg) 4%, transparent); white-space: nowrap; }
+.grp .rel-table tbody tr:last-child td { border-bottom: 0; }
 .dl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
 .dl a { height: 32px; display: inline-flex; align-items: center; padding: 0 13px; border-radius: 999px; font-size: 12.5px; color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--rule-2); transition: color .2s, background-color .2s, box-shadow .2s; }
 .dl a:hover { color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg-3); }

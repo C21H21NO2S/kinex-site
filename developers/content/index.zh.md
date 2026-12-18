@@ -1,14 +1,14 @@
 # 插件与开放生态
 
-通过 **Plugin API v1.2** 与 **内置 MCP 服务端**，在最小权限保护下扩展 KineX 的阅读主题、语音朗读引擎、划词词典、AI 检索、笔记导出与外部助手协同能力。
+通过 **Plugin API v1.3** 与 **内置 MCP 服务端**，在最小权限保护下扩展 KineX 的阅读主题、语音朗读引擎、划词词典、AI 检索、开放媒体播放与外挂字幕、笔记导出与外部助手协同能力。
 
-> 适用于 **KineX 0.1.0-beta.8+**（Plugin API `1.2` · Streamable HTTP MCP · `23` 个内置工具）
+> 适用于 **KineX 0.1.3+**（Plugin API `1.3` · Streamable HTTP MCP · `23` 个内置工具）
 
 <div class="gd-cards">
   <a class="gd-card" href="plugin-api/">
     <small>API · 02</small>
-    <strong>Plugin API v1.2 接口规范手册</strong>
-    <span><code>manifest.json</code> 完整结构、8 个可运行扩展域、25 项权限枚举、请求/响应 Schema 与可直接打包的插件模板。</span>
+    <strong>Plugin API v1.3 接口规范手册</strong>
+    <span><code>manifest.json</code> 完整结构、8 个可运行扩展域（含开放媒体插件 v1.3 规范）、25 项权限枚举、请求/响应 Schema 与可直接打包的插件模板。</span>
   </a>
   <a class="gd-card" href="mcp/">
     <small>MCP · 03</small>
@@ -25,11 +25,11 @@
 <a id="overview"></a>
 ## 1. 架构概览与扩展能力
 
-KineX 提供 **插件系统（Plugin API v1.2）** 与 **本机 MCP 服务端** 两条互补路径，在不改动主程序数据库和原始文件的前提下扩展日常学习与研发工作流：
+KineX 提供 **插件系统（Plugin API v1.3）** 与 **本机 MCP 服务端** 两条互补路径，在不改动主程序数据库和原始文件的前提下扩展日常学习与研发工作流：
 
 | 开放路径 | 适合解决的问题 | 运行机制与安全边界 | 适用平台 |
 | :--- | :--- | :--- | :--- |
-| **插件系统<br/>Plugin API v1.2** | 扩展明/暗阅读主题、自定义语音朗读（TTS）引擎、划词词典、学术检索源、私有媒体库与外挂字幕、笔记导出与内容导入 | `declarative`（纯配置 JSON）、`local-http` 或无 Shell `stdio` 子进程；严格校验 `permissions`、`allowedHosts`、响应消毒与 3 次失败熔断 | **桌面端**：完整支持 `stdio` / `local-http` / 声明式<br/>**移动端 / 网页端**：支持声明式主题与合规 HTTP 协议 |
+| **插件系统<br/>Plugin API v1.3** | 扩展明/暗阅读主题、自定义语音朗读（TTS）引擎、划词词典、学术检索源、开放/私有媒体播放与外挂字幕、笔记导出与内容导入 | `declarative`（纯配置 JSON）、`local-http` 或无 Shell `stdio` 子进程；严格校验 `permissions`、`allowedHosts`、响应消毒与 3 次失败熔断 | **桌面端**：完整支持 `stdio` / `local-http` / 声明式<br/>**移动端 / 网页端**：支持声明式主题与合规 HTTP 协议 |
 | **本机 MCP 服务端<br/>Streamable HTTP** | 让 **Cursor、Claude Code、Codex、TRAE** 等桌面助手读取当前书籍与摘录、一键导出主题笔记精华、回写白板/闪卡/路线，或整理调研资料包导入工作区 | 仅绑定 `127.0.0.1:45129/mcp`，每客户端独立 OS Keychain Bearer Token；所有受控写入先进入 **AI 收件箱** 核验并支持 `Ctrl+Z` 撤销 | Windows / macOS（移动端可通过局域网 AI 中继连接桌面端模型） |
 
 ### 扩展能力与界面入口对照
@@ -44,7 +44,7 @@ KineX 提供 **插件系统（Plugin API v1.2）** 与 **本机 MCP 服务端** 
 | **结构化内容导入** *(v1.2)* | `contributes.contentImporters` | 素材侧栏工具栏 **`+` 导入菜单** 底部新增对应导入项 | 插件卡片点击 **自测** 测试示例数据解析；支持播客 Show Notes、RSS 摘要直接生成主题材料 |
 | **划词词典与术语查词** *(v1.2)* | `contributes.lookupProviders` | 阅读器划词浮动工具栏点击 **查词**（多词典插件可卡片内切换，并保留 **网页词典** 入口） | 插件卡片点击 **自测** 查询示例词条；支持本地术语库或 MDX/GoldenDict HTTP 服务 |
 | **AI 对话联网检索源** | `contributes.searchProviders` | **AI 对话** 联网搜索自动并入检索轨（开启隐私锁后仅保留局域网源） | 启用开关后点击 **自测**；适合自建 SearXNG、arXiv、Semantic Scholar 学术检索 |
-| **音视频源与外挂字幕** | `mediaSources` / `mediaSubtitles` | 导入课程 URL 自动识别播放器；视频播放器 **字幕/章节** 面板调用外挂字幕源 | 插件卡片点击 **自测**；支持 Jellyfin/Emby 课程库与本地 Whisper.cpp 外挂字幕 |
+| **开放媒体源与外挂字幕** *(v1.3)* | `mediaSources` / `mediaSubtitles` | 导入音视频 URL 自动解析封面、隔离会话登录态、清晰度与权益协商；播放器右侧 **伴读字幕** 一键拉取外挂字幕与转写 | 插件卡片点击 **自测**；支持开放媒体平台增强、Jellyfin/Emby 课程库与本地 Whisper.cpp 字幕 |
 | **OAuth 授权与扩展字段** | `oauth` / 其余声明字段 | `oauth` 通过 `kinex://plugin-auth/<pluginId>` 完成 PKCE 回调；其余清单字段说明见 [API 手册](plugin-api/) | `pricingSources` / `relayEndpoints` / `studyPresets` 当前为预留清单字段，详见规范手册 |
 
 > 注：内置题库 `.kxa` 密文仓、用户密钥与主同步流水线受宿主严格隔离保护，所有插件与 MCP 客户端均只能通过明确声明的权限接口交互。

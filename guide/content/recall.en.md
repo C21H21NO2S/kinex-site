@@ -1,21 +1,21 @@
 # Flashcards, Incremental Reading & Writing
 
-Turn passive re-reading into active recall with FSRS-6 spaced repetition, 4 content body types (including polygon occlusion and media clips), 30-day backlog distribution, incremental reading & writing, workload forecasting, and parameter optimization.
+Turn passive rereading into measurable active recall: FSRS-6 memory scheduling, 4 rich card body types (including multi-group cloze and polygon occlusion), stay-on-source extraction with independent Reading Points, automatic 30-day backlog distribution, incremental writing, a Study Analytics Dashboard, and batch tree management.
 
 <a id="flashcards"></a>
-## 1. Learning Science, Card Types & FSRS-6 Review
+## 1. Learning Science, Rich Card Types & FSRS-6 Review
 
-### Why It Works
+### Why Active Recall Works
 
-KineX Flashcards combine three evidence-backed principles: **spaced repetition**, **the testing effect**, and **incremental reading / writing**.
+KineX Flashcards combine three proven cognitive-science principles: **spaced repetition**, **the testing effect**, and **incremental reading / writing**.
 
 ![Illustrative FSRS forgetting curve showing interval growth on timely reviews](assets/en/fsrs-forgetting-curve.svg)
 
-*Reviewing near the forgetting threshold (default 90% target retention) maximizes stability (`S`) growth with far fewer repetitions. Solid line: reviewed on time; dashed line: never reviewed.*
+*Reviewing right near your forgetting threshold (90% default target retention) maximizes memory stability (`S`) growth with minimal effort. Solid curve: reviewed on time; dashed curve: unreviewed.*
 
-- **Topic vs. Item Distinction**:
-  - **Topics**: Schedule *what to read or write next* without hiding an answer—grade immediately with **Reread / Interested / Normal / Later** (`1`–`4`).
-  - **Items**: Test *whether you remember a fact or mechanism*—recall the answer before pressing **Show Answer (`Space`)**, then grade **Again (`1`) / Hard (`2`) / Good (`3`) / Easy (`4`)** under the 21-parameter **FSRS-6** engine.
+- **Topics vs. Items**:
+  - **Topics**: Schedule *what passage to read or draft next* with no hidden answer—grade directly via **Reread / Interested / Normal / Later (`1`–`4`)**;
+  - **Items**: Test *whether you can retrieve a fact or mechanism*—think of the answer first, press **Show Answer (`Space`)**, and grade **Again (`1`) / Hard (`2`) / Good (`3`) / Easy (`4`)** under the 21-parameter **FSRS-6** engine.
 
 ```mermaid
 flowchart LR
@@ -25,59 +25,67 @@ flowchart LR
 ```
 
 <details class="gd-fold">
-<summary>Expand: Dunlosky (2013) Utility Ratings for 10 Learning Techniques in KineX</summary>
+<summary>Expand: Dunlosky (2013) Utility Ratings for 10 Common Study Techniques</summary>
 <div class="gd-fold-body">
 
-From Dunlosky et al. (2013), *Psychological Science in the Public Interest*, 14(1), 4–58:
+From Dunlosky et al. (2013, *Psychological Science in the Public Interest*), mapped to daily workflows in KineX:
 
-| Utility | Learning Technique | How to Apply in KineX |
+| Empirical Utility | Technique | Best Practice in KineX |
 | :--- | :--- | :--- |
-| **High** | **Distributed Practice** | Grade Items on FSRS schedule; queue long books as Topics for multi-day reading |
-| **High** | **Practice Testing** | Build Q&A, Cloze, and Image-Occlusion Items; recall actively before revealing |
-| **Moderate** | **Interleaved Practice** | Mix cards across multiple books and themes in one unified review queue |
-| **Moderate** | **Self-Explanation** | Summarize *why* a step holds in your own words on whiteboard cards |
-| **Moderate** | **Elaborative Interrogation** | Phrase "Why does X happen?" on Item fronts or probe with AI Companion |
-| **Low** | **Summarization** | Use whiteboard outlines for structure, then extract key facts into Items |
-| **Low** | **Highlighting** | Treat highlights as raw input—excerpt to board or make cards to retain them |
-| **Low** | **Keyword Mnemonic / Imagery / Rereading** | Use image occlusion for vocabulary/diagrams; replace passive rereading with Topics |
+| **High** | **Distributed Practice** | Grade Items on FSRS schedule; break heavy books into incremental Topics across days |
+| **High** | **Practice Testing** | Build Q&A, multi-group Cloze, and Image-Occlusion Items; recall before revealing |
+| **Moderate** | **Interleaved Practice** | Review cards from multiple subjects and books in one unified queue |
+| **Moderate** | **Self-Explanation** | Explain *why* a step holds in your own words on whiteboard note cards |
+| **Moderate** | **Elaborative Interrogation** | Frame *"Why does X happen?"* prompts or probe with Socratic AI Companion |
+| **Low** | **Summarization / Highlighting / Rereading** | Use highlights and outlines as raw scaffolding—convert core claims into Items |
 
 </div></details>
 
-### Four Content Body Types & All Creation Methods
+### Four Rich Card Carriers & Creation Paths
 
 <video controls preload="none" playsinline poster="assets/en/v03-make-item.webp">
   <source src="assets/en/v03-make-item-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
   <source src="assets/en/v03-make-item-h264.mp4" type="video/mp4">
 </video>
 
-*Create active-recall Items from highlights, whiteboard nodes, or Topics and grade each review with calibrated intervals.*
+*Extract an Item from a passage → define your cloze or answer → reveal → grade in four calibrated steps.*
 
 ![Flashcard editor supporting rich text, math, cloze deletions, and source backlinks](assets/en/p06-item-editor.webp)
 
-*Every created flashcard retains its exact source link back to the PDF page or media timestamp.*
+*Every card preserves an exact backlink to its source book page or media timestamp.*
 
 - **4 Card Body Types**:
-  1. **Text Cards (Cloze & Q&A)**: Preserves headings, lists, code blocks, and inline marks; fine-tune answer boundaries in the editor with `±1` start/end sliders.
-  2. **Image & Region Occlusion Cards**: Supports PNG/JPEG/WebP/AVIF (≤12 MiB). Image Topics support sub-region crops; Image Items support multiple **rectangles** and **3–64 vertex polygons** with per-vertex coordinate editing.
-  3. **Whiteboard Node Trees**: A single text card creates a **bidirectionally synced Text Topic**; multi-card/tree selections create collapsible node trees where you can edit text inline, pull descendants, or batch-run **One Item per Node**; selections containing ink, Paper cards, or Groups render to crisp PNG cards.
-  4. **Whole-Material Topics & Media Clip Cards**: Whole-material Topics embed the live Reader/Media Player directly inside Review (with independent progress & screenshot capture). Media clip cards play exact `[startMs, endMs]` intervals with one-click **Loop Clip**, **Replay from start**, and per-device **Autoplay on open** (Items hide the clip player until you reveal the answer).
+  1. **Rich Text, Mixed Figures & Multi-Group Cloze Cards**: Renders LaTeX math, syntax-highlighted code blocks, tables, excerpted book figures, and pasted clipboard images (click any image for lightbox zoom, `Esc` closes); supports **`c1` / `c2` / `c3` multi-group cloze splitting** and `±1` character boundary sliders;
+  2. **Image & Polygon Occlusion Cards**: Draw and drag-adjust multiple **rectangle** and **polygon occlusions** (with per-vertex fine-tuning and single-point undo) for anatomy, maps, diagrams, and tables;
+  3. **Whiteboard Node-Tree Cards**: A single whiteboard text card creates a two-way synced Text Topic; multi-card or tree selections build collapsible outline trees with one-click **One Item per Node** batch generation;
+  4. **Whole-Material Topics & Media Clip Cards**: Whole books and lectures open a live embedded Reader or Media Player right inside Review; media clip cards play exact `[start, end]` intervals with loop, replay, and local autoplay (Items hide the player until answer reveal to prevent spoilers).
 - **Every Way to Create & Import**:
-  - `Alt+X` (Topic) / `Alt+Z` (Item) from Reader or Whiteboard (opens a lightweight floating composer without leaving your book);
-  - From existing highlights/rectangles, the embedded source screenshot tool, two-click media interval capture (`±0.1s` / `Shift ±1s` + **Use Current Frame** for occlusion), or **Copy as Independent Card**;
-  - Direct harvest from **AI Study** (FAQs, Summaries, Quizzes, Mastery Graph weak concepts), **AI Inbox (MCP)**, and **Learning Path (`Harvest Flashcards`)**;
-  - **CSV / Anki UTF-8 Text Import & Export** (Basic Q&A + nested `{{c1::answer::hint}}` cloze with mandatory diff preview, ≤10 MiB / 10,000 rows; `.apkg` not supported) and **Full JSON Backup Import/Export**.
+  - Press `⌥X` / `⌥Z` (macOS) or `Alt+X` / `Alt+Z` (Windows) from Reader, Whiteboard, or inside Review (supports mixed text+image selections and direct single-image occlusion capture);
+  - Harvest directly from **AI Study** (FAQs, Summaries, unlocked Self-Tests, Mastery Graph weak concepts), **AI Inbox**, and **Learning Paths**;
+  - Import or export **Anki-compatible UTF-8 CSV / TSV text decks** (Basic Q&A and `{{c1::answer::hint}}` cloze with diff preview) and **Full JSON Backups**.
 
-### Review Actions, Queue Mixing & 30-Day Backlog Distribution
+### Review Shortcuts, AI Leech Split & 30-Day Backlog Distribution
 
-- **Full Review Controls**: **Skip Round (`N`)** (click **Start a New Round** after finishing due cards to revisit skipped ones), **Snooze (`S`, returns after 5 other cards)**, **Postpone to Date**, **Undo Rating (`Ctrl+Z` / 2-finger tap)**, **Exclude (`Ctrl+D`)**, **Digest / Finished** (marks Topic done while keeping provenance; advances course sequences for whole-media Topics), **Reset Learning** inside Edit, **Leech (`Needs Rewrite`)** flag (triggers at `lapses ≥ 6` or `difficulty ≥ 9` with `lapses ≥ 3`, never auto-deletes, clears when edited), **Browse vs. Formal / Early Review**, and **Anti-Spoiler Source Context** (locks Item source preview until answer reveal; cards merged from multiple Topics/cards show a source-switcher dropdown). Non-material Topics can also push/update directly to the whiteboard.
-- **Smart Queue & Automatic 30-Day Distribution**: New cards spread across days **1–7**; queue interleaves **5 Items : 1 Topic**; **Sibling Burying** (max 1 day-lane Item per parent Topic/day) and **Overload Ordering** (prioritize still-recallable Items when due > 2× daily median) are enabled by default; overdue backlogs automatically distribute across up to **30 days** with Pause/Stop controls in the Background Task Bar.
+| Flashcard Action | macOS | Windows | Touch & Review Behavior |
+| :--- | :--- | :--- | :--- |
+| **Show Answer / Grade 1–4** | `Space` / `1` – `4` | `Space` / `1` – `4` | Tap the answer bar and 4 interval-preview grade cards |
+| **Skip This Round / Snooze** | `N` / `S` | `N` / `S` | `N` skips for this session without altering FSRS state; `S` returns after 5 other cards |
+| **Undo Last Rating** | `⌘Z` | `Ctrl+Z` | **2-Finger Tap** on touchscreens; restores model state while keeping any text edits |
+| **Derive Topic / Item** | `⌥X` / `⌥Z` | `Alt+X` / `Alt+Z` | Stays on your source passage silently by default; hold `⇧` / `Shift` to open the full editor |
+| **Mark / Jump to Reading Point** | `M` | `M` | Pins or returns to an explicit reference anchor on long texts and materials |
+| **Exclude Card from Review** | `⌘D` | `Ctrl+D` | Topics can also be marked **Digested** (whole-course episodes advance on **Finished**) |
+| **Toggle Left Organizer Tree** | `⌥T` | `Alt+T` | Hover the left-edge trigger strip on desktop, or drag/tap the top-left float button on mobile |
+
+- **Leech ("Needs Rewrite") Alert & AI Split Assist**: Stubborn Items with repeated lapses flag **Needs Rewrite** (never auto-deleted or silently buried) and offer **AI Split Assist** to break complex cards into crisp atomic prompts.
+- **Anti-Spoiler Source Pane**: Locks the right-side source context on Items until you reveal the answer; cards merged from multiple sources expose a quick source-switcher dropdown.
+- **Interleaved Queue & 30-Day Backlog Distribution**: Interleaves **5 Items : 1 Topic** while burying same-day sibling Items; overdue backlogs distribute smoothly across up to **30 days** prioritized by recall urgency so post-vacation queues stay manageable.
 
 <a id="incremental-reading"></a>
-## 2. Incremental Reading Across Many Books at Once
+## 2. Incremental Reading: Stay-on-Source Extracts & Reading Points
 
 ![Spaced repetition review view showing FSRS intervals, priority, and inline actions](assets/en/p06-review.webp)
 
-*Interleave Topics and Items across multiple books and courses without burning out.*
+*Queue dense textbooks and papers together—read a short slice when due, extract key passages in place, and let comprehension compound across weeks.*
 
 ```mermaid
 flowchart TD
@@ -92,14 +100,15 @@ flowchart TD
     H --> B
 ```
 
-1. **Enqueue & Course Sequences**: Right-click any material → **Add to Incremental Reading** (or enable **Ordered Incremental Sequence** when importing multi-part courses—subsequent episodes unlock only after clicking **Finished** on the current one; sidebar badges show `IR / Digested / Completed / Queued / Waiting N / N Cards`).
-2. **Priority (0–100) & Priority-Scaled Retention**: Click `Priority N` to view percentile rank among all active cards; **Priority-Scaled Target Retention** (default `±5%`) automatically assigns tighter recall targets to high-priority cards.
-3. **Sub-Topic Coverage & Reader Source Markers**: Extracting sub-Topics adds underlined coverage markers (and overlap counts) onto the parent Topic and blue **Source Markers** in the Reader margin so you can jump straight from book pages to Topics.
+1. **Enqueue & Course Sequences**: Right-click any material → **Add to Incremental Reading**; enable **Ordered Incremental Sequence** on multi-part video courses so subsequent episodes unlock automatically as you mark each one **Finished**.
+2. **Priority (`0–100`) & Priority-Scaled Retention**: Click `Priority N` to inspect active percentile rank and tune priority; high-priority cards automatically receive tighter target retention (`±5%`).
+3. **Stay-on-Source Silent Extraction & Dual Coverage Highlights**: Extracting a child Topic or Item keeps your exact place in the passage with quick **View Card** and **Undo** actions while rendering live **dual Topic / Item coverage highlights** in the source margin.
+4. **Independent Reading Point (`M`) & Navigation History**: Press **`M`** (or click the header Reading Point button) inside long articles or whole-material Topics to mark or jump back to an explicit **Reading Point**—completely independent of automatic scroll progress, so looking up earlier chapters never loses your spot, paired with Back/Forward history and bookmarks.
 
 <a id="incremental-writing"></a>
-## 3. Incremental Writing
+## 3. Incremental Writing: Grow Notes into Finished Essays
 
-*Schedule drafts and outline nodes into the review queue so half-formed essays compound steadily over multiple days.*
+*Schedule outlines and rough drafts directly inside your review queue so essays mature paragraph by paragraph over days.*
 
 ```mermaid
 stateDiagram-v2
@@ -116,19 +125,18 @@ stateDiagram-v2
     draft --> draft: Merge other Topics
 ```
 
-- **Writing Mode & Stages**: Click **Writing** on any non-material text Topic to switch to tighter writing intervals (initial `1 / 1 / 2 / 5` days; caps `14 / 30` days), track stages **`Draft → Revise → Final`**, and see **`+N / -N chars`** change after each graded session.
-- **Merge & Finalize**: Use **Merge…** to append related Topics under `H3` headings (marks sources as `Merged` without breaking Items derived from them). Choosing **Final** lets you either **Mark Digested** or **Convert to Reading Topic** for occasional `Later` review.
+- **Tighter Writing Cadence**: Click **Writing** on any text Topic for tighter review intervals, track **`Draft → Revise → Final`** stages, and see net character deltas after each session.
+- **Provenance-Safe Merging**: Click **Merge…** to append related Topics as `H3` sections into one draft while preserving original provenance on every Item previously derived from them; once **Final**, mark as **Digested** or return to low-frequency reading review.
 
 <a id="management-settings"></a>
-## 4. Organizer Tree, Review Settings (6 Tabs) & Conflict Resolution
+## 4. Study Analytics Dashboard, Batch Organizer & Review Settings
 
-- **Organizer Tree**: Virtualized tree—double-click rows to expand/collapse, use toolbar buttons for **Expand All / Collapse All / Locate Current Card**, or swipe on touch edge handles (`›`) to toggle the drawer; supports drag-and-drop reparenting, boolean search (`&` / `|` / `-`), **Organize** modal (batch branch priorities—press `Enter` to save—batch exclude/restore, **date-range distribution with per-day preview**), up to **64 Concept Tags**, **Related Roaming** (gathers up to 300 linked cards by lineage/material/concepts), Trash restore, and plugin export.
-- **Customizable Toolbar & 3 Layouts**: Swap Tree/Source panes, drag borders or focus dividers and press `←` / `→` to resize in 20 px steps, adapt cleanly across desktop, portrait phone, and landscape tablet `4×2` rails, and customize **11 fixed-slot tools** (`More → Customize Toolbar…`, reorder via drag or `↑`/`↓` keys, or toggle **Icons Only**); double-click the review font-size slider to reset to `20 px`.
-- **6 Review Settings Tabs**:
-  1. **Display**: Font size (`14–36 px`), **5 card palettes** (`Follow App / Warm Paper / Graphite / Mist Blue / Celadon`), Home due reminder toggle;
-  2. **Schedule**: Study-day cutoff hour (default 4 AM) & timezone, desired retention (`0.70–0.99`), fixed short-term steps (`1m / 10m`), max interval;
-  3. **Optimization**: Priority-scaled retention, sibling burying, priority percentile ordering, overload ordering;
-  4. **Workload Forecast**: Interactive 30-day Item/Topic bar chart comparing `0.85 / 0.90 / 0.95` retention;
-  5. **Parameter Optimizer**: Local FSRS parameter fitting once you have **≥1,000** long-term review records (previews log-loss & workload before applying; reset anytime);
-  6. **Shortcuts**.
-- **Source Rebind & Conflict Check**: Rebind missing material sources and verify quotes in place; resolve synced body or grade-history conflicts via **Check This Card**.
+- **Study Analytics Dashboard**: Open the header analytics view to inspect **30 / 90-day review heatmaps, true retention vs. target retention, median answer speed, card maturity funnels**, and your **top leeches** list.
+- **Organizer Tree Quick Toggle & Batch Multi-Select**:
+  - Toggle the organizer tree anytime via `⌥T` (macOS) / `Alt+T` (Windows), the left-edge hover trigger strip on desktop (right-click to switch to a floating button), or the draggable edge-snapping float button on mobile;
+  - Filter in one compact bar by review status, card type, or flags, and sort by Outline Tree, Due Date, Priority, Lapses, or Created Date;
+  - Hold `⌘` / `⇧` (macOS) or `Ctrl` / `Shift` (Windows) to multi-select cards and batch-update branch priorities, exclude/restore, preview date-range distribution, tag up to 64 concepts, or launch **Related Roaming** sessions (up to 300 connected cards).
+- **Workspace Layout & 6 Review Settings Tabs**:
+  - Swap left/right Organizer and Source panes, resize borders, and lock **11 customizable toolbar slots** (`More › Customize Toolbar…`);
+  - Configure **Display** (`14–36 px` type & 5 palettes), **Schedule** (study-day cutoff hour & desired retention), **Optimization**, **30-Day Workload Forecast**, **Local FSRS Parameter Optimizer** (unlocks at 1,000+ cross-day reviews), and **Shortcuts**.
+- **Source Rebinding & Paragraph-Level Conflict Merge**: Rebind moved book files by quote search, and resolve simultaneous multi-device card edits via **paragraph-by-paragraph conflict diff & merge** without losing a single sentence or grade.

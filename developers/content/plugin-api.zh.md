@@ -1,8 +1,8 @@
-# Plugin API v1.2 开发规范手册
+# Plugin API v1.3 开发规范手册
 
-面向插件开发者与 AI Coding Agent 的完整参考手册：覆盖 `manifest.json` 清单规范、已接入主界面的 8 个可运行扩展域、预留字段说明、`stdio` / `local-http` 通信协议、`configSchema` 配置表单、全部 25 项权限枚举，以及可直接复制运行的插件模板。
+面向插件开发者与 AI Coding Agent 的完整参考手册：覆盖 `manifest.json` 清单规范、已接入主界面的 8 个可运行扩展域（含 **v1.3 开放媒体插件规范**）、预留字段说明、`stdio` / `local-http` 通信协议、`configSchema` 配置表单、全部 25 项权限枚举，以及可直接复制运行的插件模板。
 
-> 适用于 **Plugin API `1.2`**（向下兼容 `1.0` / `1.1` · 宿主：**KineX 0.1.0-beta.8+** · 分发包格式：`.kxplugin` ZIP）
+> 适用于 **Plugin API `1.3`**（向下兼容 `1.0` / `1.1` / `1.2` · 宿主：**KineX 0.1.3+** · 分发包格式：`.kxplugin` ZIP）
 > 如需单文件精简版直接喂给 AI Coding Agent，请参阅 [`/developers/llms.txt`](../llms.txt)。
 
 <a id="manifest"></a>
@@ -13,14 +13,14 @@
 ```json
 {
   "manifestVersion": 1,
-  "apiVersion": "1.2",
+  "apiVersion": "1.3",
   "id": "com.example.my-kinex-plugin",
   "name": "我的扩展插件",
   "version": "1.0.0",
   "description": "一句话说明该插件的作用",
   "author": "Developer Name",
   "license": "MIT",
-  "minKinexVersion": "0.1.0-beta.8",
+  "minKinexVersion": "0.1.3",
   "platforms": ["windows", "macos"],
   "runtime": {
     "kind": "stdio",
@@ -50,7 +50,7 @@
 
 ### `stdio` 与 `local-http` 传输约定
 
-1. **请求与响应帧**：KineX 向插件进程的标准输入（`stdin`）写入单个 JSON 字符串并关闭输入流（EOF），然后读取标准输出（`stdout`）；若使用 `local-http`，宿主向 `endpointUrl` 发送 `POST` 请求并携带 `Content-Type: application/json` 与 `X-KineX-Plugin-Api: 1.2`。
+1. **请求与响应帧**：KineX 向插件进程的标准输入（`stdin`）写入单个 JSON 字符串并关闭输入流（EOF），然后读取标准输出（`stdout`）；若使用 `local-http`，宿主向 `endpointUrl` 发送 `POST` 请求并携带 `Content-Type: application/json` 与 `X-KineX-Plugin-Api: 1.3`。
 2. **换行与诊断日志**：`stdout` 兼容 `JSON.stringify(obj)` 单行输出，也兼容多行格式化 JSON；调试信息请输出到 `stderr`（仅在进程非零退出时截取作为诊断报错）。
 3. **响应体积上限**：`readAloudProviders` 为 **12 MiB**，`contentImporters` 与 `contentExporters` 为 **8 MiB**，`mediaSubtitles` 为 **4 MiB**，其余查询接口（`searchProviders`、`lookupProviders`、`mediaSources`）为 **512 KiB**。
 4. **Windows `stdin` 重要注意事项**：在 Windows 上由宿主拉起的无窗口管道为非阻塞句柄，Node.js 插件 **严禁使用 `fs.readFileSync(0, 'utf8')`**（会抛出 `EAGAIN`），请务必使用异步事件读取：
@@ -112,8 +112,8 @@ function readStdin() {
 | `contentImporters` | v1.0 / **v1.2** | `content.import` | 素材管理面板顶部 **`+` 导入菜单** 列表项 |
 | `lookupProviders` | **v1.2** | `reader.lookup.register` | 阅读器划词浮动栏点击 **查词**（多插件可卡片内切换，并保留网页词典入口） |
 | `searchProviders` | v1.1 | `ai.search.register` | **AI 对话** 联网搜索多轨检索引擎（受全局隐私锁控制） |
-| `mediaSources` | v1.1 | `media.source.register` | 音视频 URL 导入识别、主题封面解析与播放源 |
-| `mediaSubtitles` | v1.1 | `media.subtitles.register` | 音视频播放器外挂字幕与时间轴转写 |
+| `mediaSources` | v1.1 / **v1.3** | `media.source.register` | 在线/私有音视频 URL 解析、封面获取、隔离会话登录态、清晰度与权益协商、伴读播放通道 |
+| `mediaSubtitles` | v1.1 / **v1.3** | `media.subtitles.register` | 音视频播放器伴读侧栏（**伴读字幕**）一键拉取外挂字幕与本地转写 |
 
 > **其他与预留字段说明**：
 > - `oauth`（权限 `auth.oauth`）：用于配置标准 OAuth 2.0 + PKCE 授权跳转，系统浏览器授权后回调至 `kinex://plugin-auth/<pluginId>`，临时授权码存入插件独立密钥链。
@@ -328,7 +328,20 @@ KineX 会将 `lightCssVars` 编译到 `html body.light-theme, html body .light-t
 }
 ```
 
-### G. 私有音视频源解析（`mediaSources` · v1.1）
+### G. 开放媒体源插件规范（`mediaSources` · v1.3）
+
+Plugin API `1.3` 将媒体源接口升级为 **开放媒体源插件规范**，用于把视频播放通道、封面解析、隔离会话状态、清晰度切换、权益协商与外挂字幕轨道发现统一解耦到用户自主安装的插件中，宿主主程序仅保留官方合规基线与安全护栏。
+
+- **请求动作（`action`）**：`"resolveMetadata"`（仅解析标题/封面/时长/清晰度/字幕轨道元信息）、`"resolvePlayback"`（解析播放通道，可附带 `preferredQualityId`）、`"checkAuth"`（探测当前会话状态与权益）、`"logout"`（登出并清理插件自身会话）。
+- **响应扩展字段（`kinex.media-source.v1` · 上限 `512 KiB`）**：
+  - `playback`：支持 `stream`（`streamUrl` + `mimeType` + 可选 `headers`）、`embed-iframe`（`embedUrl`）、`webview-page`（`pageUrl` + `partitionScope: "plugin-isolated"` + 可选 `bridgeProfile`: `"standard-media-v1"` / `"standard-media-v2"` / `"none"`，需声明 `reader.webview.partition` / `reader.webview.bridge` 且 `platforms` 不可包含 `"ios"`）。
+  - `auth`（可选）：`status`（`"anonymous"` / `"logged-in"` / `"vip-entitled"` / `"expired"`）、`displayName`（`<= 64`）、`tierLabel`（`<= 48`）、`loginUrl`（须为 `https:` 且匹配 `allowedHosts`）。
+  - `qualities`（最多 `16` 项）：`{ id (<=32), label (<=48), entitlement: "free" | "login-required" | "paid-or-vip", active? }`，切换清晰度时携带 `preferredQualityId` 重新请求 `resolvePlayback`。
+  - `subtitleTracks`（最多 `32` 项）：`{ id (<=48), lang (<=24), label (<=64), source: "official" | "auto-generated" | "community" }`，在播放器右侧 **288px 伴读侧栏（伴读字幕）** 展示。
+  - `entitlementRequired`（可选）：`"none"` / `"login"` / `"paid-or-vip"`。
+- **合规与安全边界**：返回的 `coverUrl`、`streamUrl`、`embedUrl`、`pageUrl` 与 `auth.loginUrl` 均须命中清单声明的 `allowedHosts`；`webview-page` 运行在插件独立隔离分区中（卸载插件自动清理），或通过标准 OAuth 2.0 + PKCE 完成授权。
+
+#### 局域网私有媒体源示例（兼容 v1.1）
 
 ```json
 // 请求（action: "resolveMetadata" | "resolvePlayback"）
@@ -346,7 +359,9 @@ KineX 会将 `lightCssVars` 编译到 `html body.light-theme, html body .light-t
 }
 ```
 
-### H. 外挂字幕生成与 OAuth PKCE（`mediaSubtitles` / `oauth` · v1.1）
+### H. 外挂字幕生成与伴读侧栏（`mediaSubtitles` / `oauth` · v1.1 / v1.3）
+
+注册 `media.subtitles.register` 权限的插件会自动挂载到在线视频播放器右侧 **288px 伴读侧栏（伴读字幕）** 中，支持用户一键按当前视频 URL 拉取外挂字幕（`url-lookup`）、调用本机语音转写（`local-transcribe`）或导入字幕文件（`file-import`）：
 
 ```json
 // 字幕请求（mode: "local-transcribe" | "url-lookup" | "file-import"）

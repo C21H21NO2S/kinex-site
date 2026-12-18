@@ -3,12 +3,12 @@
      `npm run guide`. -->
 <html lang="zh-CN" class="legal guide" data-lang="zh" data-theme="dark"
   data-title-zh="插件与开放生态 — KineX 开发者文档" data-title-en="Plugins & Ecosystem — KineX Developers"
-  data-desc-zh="KineX 开放生态架构与能力矩阵：Plugin API v1.2、8 个可下载扩展、12 大扩展域与本机 MCP 服务端。" data-desc-en="KineX open ecosystem overview: Plugin API v1.2, 8 downloadable extensions, 12 contribution domains, and local MCP server.">
+  data-desc-zh="KineX 开放生态架构与能力矩阵：Plugin API v1.3、开放媒体插件规范、8 个可下载扩展与本机 MCP 服务端。" data-desc-en="KineX open ecosystem overview: Plugin API v1.3, Open Media Plugin spec, 8 downloadable extensions, and local MCP server.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>插件与开放生态 — KineX 开发者文档</title>
-<meta name="description" content="KineX 开放生态架构与能力矩阵：Plugin API v1.2、8 个可下载扩展、12 大扩展域与本机 MCP 服务端。">
+<meta name="description" content="KineX 开放生态架构与能力矩阵：Plugin API v1.3、开放媒体插件规范、8 个可下载扩展与本机 MCP 服务端。">
 <meta name="theme-color" content="#262626" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#EFEFEF" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://kinexnote.com/developers/">
@@ -67,7 +67,7 @@
       <h2>开发者文档</h2>
       <ol class="gd-nav">
         <li data-nav-item><a href="./" aria-current="page"><i>01</i><span>插件生态与开放能力总览</span></a></li>
-        <li data-nav-item><a href="plugin-api/"><i>02</i><span>Plugin API v1.2 接口手册</span></a></li>
+        <li data-nav-item><a href="plugin-api/"><i>02</i><span>Plugin API v1.3 接口手册</span></a></li>
         <li data-nav-item><a href="mcp/"><i>03</i><span>本机 MCP 与研究工作流</span></a></li>
       </ol>
       <a class="gd-side-link" href="../guide/"><strong>← 返回用户手册</strong></a>
@@ -76,15 +76,15 @@
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · 开发者文档 · 01</span></p>
     <h1>插件与开放生态</h1>
-    <p class="lg-lead gd-tag">通过 <strong>Plugin API v1.2</strong> 与 <strong>内置 MCP 服务端</strong>，在最小权限保护下扩展 KineX 的阅读主题、语音朗读引擎、划词词典、AI 检索、笔记导出与外部助手协同能力。</p>
-    <p class="lg-lead">适用于 <strong>KineX 0.1.0-beta.8+</strong>（Plugin API <code>1.2</code> · Streamable HTTP MCP · <code>23</code> 个内置工具）</p>
+    <p class="lg-lead gd-tag">通过 <strong>Plugin API v1.3</strong> 与 <strong>内置 MCP 服务端</strong>，在最小权限保护下扩展 KineX 的阅读主题、语音朗读引擎、划词词典、AI 检索、开放媒体播放与外挂字幕、笔记导出与外部助手协同能力。</p>
+    <p class="lg-lead">适用于 <strong>KineX 0.1.3+</strong>（Plugin API <code>1.3</code> · Streamable HTTP MCP · <code>23</code> 个内置工具）</p>
     
   </header>
   <details class="gd-mobile-nav">
     <summary>章节导航 · 01 插件生态与开放能力总览</summary>
     <ol>
       <li><a href="./" aria-current="page"><i>01</i><span>插件生态与开放能力总览</span></a></li>
-      <li><a href="plugin-api/"><i>02</i><span>Plugin API v1.2 接口手册</span></a></li>
+      <li><a href="plugin-api/"><i>02</i><span>Plugin API v1.3 接口手册</span></a></li>
       <li><a href="mcp/"><i>03</i><span>本机 MCP 与研究工作流</span></a></li>
     </ol>
     <a class="gd-mob-cross" href="../guide/">← 返回用户手册</a>
@@ -103,8 +103,8 @@
 <div class="gd-cards">
   <a class="gd-card" href="plugin-api/">
     <small>API · 02</small>
-    <strong>Plugin API v1.2 接口规范手册</strong>
-    <span><code>manifest.json</code> 完整结构、8 个可运行扩展域、25 项权限枚举、请求/响应 Schema 与可直接打包的插件模板。</span>
+    <strong>Plugin API v1.3 接口规范手册</strong>
+    <span><code>manifest.json</code> 完整结构、8 个可运行扩展域（含开放媒体插件 v1.3 规范）、25 项权限枚举、请求/响应 Schema 与可直接打包的插件模板。</span>
   </a>
   <a class="gd-card" href="mcp/">
     <small>MCP · 03</small>
@@ -120,7 +120,7 @@
     </section>
     <section id="overview">
       <h2><span class="no">01</span><span class="h2-txt">架构概览与扩展能力</span></h2>
-<p>KineX 提供 <strong>插件系统（Plugin API v1.2）</strong> 与 <strong>本机 MCP 服务端</strong> 两条互补路径，在不改动主程序数据库和原始文件的前提下扩展日常学习与研发工作流：</p>
+<p>KineX 提供 <strong>插件系统（Plugin API v1.3）</strong> 与 <strong>本机 MCP 服务端</strong> 两条互补路径，在不改动主程序数据库和原始文件的前提下扩展日常学习与研发工作流：</p>
 <div class="tbl"><table>
 <thead>
 <tr>
@@ -132,8 +132,8 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>插件系统<br/>Plugin API v1.2</strong></td>
-<td style="text-align:left">扩展明/暗阅读主题、自定义语音朗读（TTS）引擎、划词词典、学术检索源、私有媒体库与外挂字幕、笔记导出与内容导入</td>
+<td style="text-align:left"><strong>插件系统<br/>Plugin API v1.3</strong></td>
+<td style="text-align:left">扩展明/暗阅读主题、自定义语音朗读（TTS）引擎、划词词典、学术检索源、开放/私有媒体播放与外挂字幕、笔记导出与内容导入</td>
 <td style="text-align:left"><code>declarative</code>（纯配置 JSON）、<code>local-http</code> 或无 Shell <code>stdio</code> 子进程；严格校验 <code>permissions</code>、<code>allowedHosts</code>、响应消毒与 3 次失败熔断</td>
 <td style="text-align:left"><strong>桌面端</strong>：完整支持 <code>stdio</code> / <code>local-http</code> / 声明式<br/><strong>移动端 / 网页端</strong>：支持声明式主题与合规 HTTP 协议</td>
 </tr>
@@ -194,10 +194,10 @@
 <td style="text-align:left">启用开关后点击 <strong>自测</strong>；适合自建 SearXNG、arXiv、Semantic Scholar 学术检索</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>音视频源与外挂字幕</strong></td>
+<td style="text-align:left"><strong>开放媒体源与外挂字幕</strong> <em>(v1.3)</em></td>
 <td style="text-align:left"><code>mediaSources</code> / <code>mediaSubtitles</code></td>
-<td style="text-align:left">导入课程 URL 自动识别播放器；视频播放器 <strong>字幕/章节</strong> 面板调用外挂字幕源</td>
-<td style="text-align:left">插件卡片点击 <strong>自测</strong>；支持 Jellyfin/Emby 课程库与本地 Whisper.cpp 外挂字幕</td>
+<td style="text-align:left">导入音视频 URL 自动解析封面、隔离会话登录态、清晰度与权益协商；播放器右侧 <strong>伴读字幕</strong> 一键拉取外挂字幕与转写</td>
+<td style="text-align:left">插件卡片点击 <strong>自测</strong>；支持开放媒体平台增强、Jellyfin/Emby 课程库与本地 Whisper.cpp 字幕</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>OAuth 授权与扩展字段</strong></td>
@@ -322,7 +322,7 @@ Move-Item ./my-plugin.zip ./my-plugin.kxplugin -Force
     </section>
     <nav class="gd-pager" aria-label="Pagination">
       <span></span>
-      <a class="gd-pager-card next" href="plugin-api/"><small>下一节</small><span><i>02</i> Plugin API v1.2 接口手册</span></a>
+      <a class="gd-pager-card next" href="plugin-api/"><small>下一节</small><span><i>02</i> Plugin API v1.3 接口手册</span></a>
     </nav>
   </div>
 </article>
@@ -337,7 +337,7 @@ Move-Item ./my-plugin.zip ./my-plugin.kxplugin -Force
       <h2>Developer docs</h2>
       <ol class="gd-nav">
         <li data-nav-item><a href="./" aria-current="page"><i>01</i><span>Plugins & Ecosystem Overview</span></a></li>
-        <li data-nav-item><a href="plugin-api/"><i>02</i><span>Plugin API v1.2 Reference</span></a></li>
+        <li data-nav-item><a href="plugin-api/"><i>02</i><span>Plugin API v1.3 Reference</span></a></li>
         <li data-nav-item><a href="mcp/"><i>03</i><span>Local MCP & Study Workflows</span></a></li>
       </ol>
       <a class="gd-side-link" href="../guide/"><strong>← Back to User Guide</strong></a>
@@ -346,15 +346,15 @@ Move-Item ./my-plugin.zip ./my-plugin.kxplugin -Force
   <header class="lg-head">
     <p class="kicker"><b></b><span>KineX · Developers · 01</span></p>
     <h1>Plugins &amp; Open Ecosystem</h1>
-    <p class="lg-lead gd-tag">Extend KineX themes, Read-Aloud TTS voices, selection lookup dictionaries, scholarly search, note/flashcard exporters, structured importers, private media libraries, and MCP assistant workflows using <strong>Plugin API v1.2</strong> and the <strong>Local MCP Server</strong> under strict least-privilege sandboxing.</p>
-    <p class="lg-lead">Built for <strong>KineX 0.1.0-beta.8+</strong> (Plugin API <code>1.2</code> · Streamable HTTP MCP · <code>23</code> built-in tools)</p>
+    <p class="lg-lead gd-tag">Extend KineX themes, Read-Aloud TTS voices, selection lookup dictionaries, scholarly search, open/private media playback and external subtitles, note/flashcard exporters, structured importers, and MCP assistant workflows using <strong>Plugin API v1.3</strong> and the <strong>Local MCP Server</strong> under strict least-privilege sandboxing.</p>
+    <p class="lg-lead">Built for <strong>KineX 0.1.3+</strong> (Plugin API <code>1.3</code> · Streamable HTTP MCP · <code>23</code> built-in tools)</p>
     
   </header>
   <details class="gd-mobile-nav">
     <summary>Chapters · 01 Plugins & Ecosystem Overview</summary>
     <ol>
       <li><a href="./" aria-current="page"><i>01</i><span>Plugins & Ecosystem Overview</span></a></li>
-      <li><a href="plugin-api/"><i>02</i><span>Plugin API v1.2 Reference</span></a></li>
+      <li><a href="plugin-api/"><i>02</i><span>Plugin API v1.3 Reference</span></a></li>
       <li><a href="mcp/"><i>03</i><span>Local MCP & Study Workflows</span></a></li>
     </ol>
     <a class="gd-mob-cross" href="../guide/">← Back to User Guide</a>
@@ -373,8 +373,8 @@ Move-Item ./my-plugin.zip ./my-plugin.kxplugin -Force
 <div class="gd-cards">
   <a class="gd-card" href="plugin-api/">
     <small>API · 02</small>
-    <strong>Plugin API v1.2 Specification</strong>
-    <span>Complete <code>manifest.json</code> contract, 8 active contribution domains, 25 permission keys, exact JSON schemas, and runnable templates.</span>
+    <strong>Plugin API v1.3 Specification</strong>
+    <span>Complete <code>manifest.json</code> contract, 8 active contribution domains (including Open Media Plugin v1.3), 25 permission keys, exact JSON schemas, and runnable templates.</span>
   </a>
   <a class="gd-card" href="mcp/">
     <small>MCP · 03</small>
@@ -402,8 +402,8 @@ Move-Item ./my-plugin.zip ./my-plugin.kxplugin -Force
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>Plugin System<br/>Plugin API v1.2</strong></td>
-<td style="text-align:left">Light/dark themes, Read-Aloud TTS bridges, selection dictionaries, scholarly search, private media &amp; external subtitles, note/flashcard exporters, and structured importers</td>
+<td style="text-align:left"><strong>Plugin System<br/>Plugin API v1.3</strong></td>
+<td style="text-align:left">Light/dark themes, Read-Aloud TTS bridges, selection dictionaries, scholarly search, open/private media playback &amp; external subtitles, note/flashcard exporters, and structured importers</td>
 <td style="text-align:left"><code>declarative</code> JSON, loopback/LAN <code>local-http</code>, or shell-free <code>stdio</code> child processes scoped by <code>permissions</code>, <code>allowedHosts</code>, response sanitizers, and circuit breakers</td>
 <td style="text-align:left"><strong>Desktop</strong>: full <code>stdio</code>, <code>local-http</code>, and declarative<br/><strong>Mobile / Web</strong>: declarative themes &amp; compliant HTTP specs</td>
 </tr>
@@ -464,10 +464,10 @@ Move-Item ./my-plugin.zip ./my-plugin.kxplugin -Force
 <td style="text-align:left">Enable switch then click <strong>Self-Test</strong>; SearXNG, arXiv, Semantic Scholar</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Media &amp; Subtitles</strong></td>
+<td style="text-align:left"><strong>Open Media &amp; Subtitles</strong> <em>(v1.3)</em></td>
 <td style="text-align:left"><code>mediaSources</code> / <code>mediaSubtitles</code></td>
-<td style="text-align:left">Course URL import &amp; Media Player subtitle panel</td>
-<td style="text-align:left"><strong>Self-Test</strong> checks metadata/cue resolution; Jellyfin/Emby libraries, local Whisper.cpp</td>
+<td style="text-align:left">Media URL cover &amp; playback resolver, isolated auth/quality/entitlement negotiation, and Companion Sidebar (<strong>Subtitles</strong>)</td>
+<td style="text-align:left"><strong>Self-Test</strong> checks metadata/cue resolution; open media connectors, Jellyfin/Emby libraries, local Whisper.cpp</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>OAuth &amp; Reserved Fields</strong></td>
@@ -495,7 +495,7 @@ Move-Item ./my-plugin.zip ./my-plugin.kxplugin -Force
 <h3>Local Hot-Loading &amp; Packaging Your Own</h3>
 <ol>
 <li>Expand <strong>Advanced · Developer Local Debugging</strong> at the bottom of <strong>Settings → Plugins &amp; Extensions</strong> and point it to your source folder containing <code>manifest.json</code>;</li>
-<li>Point your AI coding assistant to <a href="llms.txt"><code>/developers/llms.txt</code></a> for exact v1.2 schemas;</li>
+<li>Point your AI coding assistant to <a href="llms.txt"><code>/developers/llms.txt</code></a> for exact v1.3 schemas;</li>
 <li>Zip the root folder containing <code>manifest.json</code> as a <code>.kxplugin</code> archive:</li>
 </ol>
 <pre><code class="language-bash"># macOS / Linux
@@ -592,7 +592,7 @@ Move-Item ./my-plugin.zip ./my-plugin.kxplugin -Force
     </section>
     <nav class="gd-pager" aria-label="Pagination">
       <span></span>
-      <a class="gd-pager-card next" href="plugin-api/"><small>Next</small><span><i>02</i> Plugin API v1.2 Reference</span></a>
+      <a class="gd-pager-card next" href="plugin-api/"><small>Next</small><span><i>02</i> Plugin API v1.3 Reference</span></a>
     </nav>
   </div>
 </article>

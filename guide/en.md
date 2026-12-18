@@ -132,7 +132,7 @@ On a computer, one key switches the layout:
 | Reader and board side by side | Alt+2 | Double-click the divider to split them evenly |
 | Board at 100% (press again to go back) | Alt+3 | Drag the divider past the other edge |
 | Switch to the other side | Alt+Q | — |
-| Left-right / top-bottom; swap sides | Alt+\; Alt+Shift+\ | — |
+| Left-right / top-bottom; swap sides | Alt+\; ⌘⌥\ (Win Ctrl+Alt+\) | — |
 
 With the board at 100%, clicking an excerpt's source switches straight to the reader at 100% and finds the place; a *Back to whiteboard* button appears at the bottom. The other way round, jumping to a board card from search, favourites or flashcards brings up *Back to reading*. When you excerpt with the reader at 100%, a note at the bottom says the excerpt is on the board, with a link to look at it.
 
@@ -1481,7 +1481,7 @@ Shown with Windows' Ctrl. Shortcuts act on the area under the pointer or with fo
 | General | Ctrl+F / Ctrl+Shift+F | Find in this area / global search |
 | General | Ctrl+, | Open settings |
 | Layout | Alt+1 / Alt+2 / Alt+3 | Reader at 100% / side by side / board at 100% |
-| Layout | Alt+Q; Alt+\; Alt+Shift+\ | Switch side; left-right / top-bottom; swap sides |
+| Layout | Alt+Q; Alt+\; ⌘⌥\ (Win Ctrl+Alt+\) | Switch side; left-right / top-bottom; swap sides |
 | Layout | Alt+M / Alt+O / Alt+W | Materials panel / contents / board list |
 | Reader | T / A / B / H / E / R / M | Text / auto-excerpt / pen / highlighter / eraser / box / selection |
 | Reader | Ctrl+= / Ctrl+- / Ctrl+0 | Zoom in / out (font size for text materials) / fit page width |

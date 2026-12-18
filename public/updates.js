@@ -9,38 +9,120 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   // plain text with its line breaks; web addresses (http, https only) become links
   const rich = value => esc(value).replace(/https?:\/\/[^\s<>"']+/g, url => `<a href="${url}" target="_blank" rel="noopener noreferrer nofollow">${url}</a>`);
-  const releaseInline = value => esc(value).replace(/\[([^\]\n]+)\]\((https:\/\/[A-Za-z0-9.\-_/#?=&%]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
-  const releaseBlock = lines => {
-    const out = [];
-    let para = [], items = [];
-    const flushPara = () => { if (para.length) { out.push(`<p>${releaseInline(para.join(' '))}</p>`); para = []; } };
-    const flushList = () => { if (items.length) { out.push(`<ul>${items.map(item => `<li>${releaseInline(item)}</li>`).join('')}</ul>`); items = []; } };
-    for (const raw of lines) {
-      const line = raw.trim();
-      if (!line) { flushPara(); flushList(); continue; }
-      const item = /^[-*]\s+(.+)$/.exec(line);
-      if (item) { flushPara(); items.push(item[1]); continue; }
-      flushList();
-      para.push(line);
-    }
-    flushPara(); flushList();
-    return out.join('');
+  const releaseInline = value => {
+    const tokens = [];
+    const stash = html => `\uE000KXT${tokens.push(html) - 1}\uE001`;
+    let working = String(value ?? '').replace(/[\uE000\uE001]/g, '');
+    working = working.replace(/`([^`\r\n]+)`/g, (_m, code) => stash(`<code>${esc(code)}</code>`));
+    working = working.replace(/\[([^\]\r\n]+)\]\((https:\/\/[A-Za-z0-9.\-_/#?=&%+:~]+)\)/g, (_m, label, url) =>
+      stash(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`));
+    let formatted = esc(working)
+      .replace(/\*\*([^\r\n*](?:[^\r\n]*?[^\r\n*])?)\*\*/g, '<strong>$1</strong>')
+      .replace(/~~([^\r\n~](?:[^\r\n]*?[^\r\n~])?)~~/g, '<del>$1</del>')
+      .replace(/\*([^\s*\r\n](?:[^\r\n]*?[^\s*\r\n])?)\*/g, '<em>$1</em>');
+    return formatted.replace(/\uE000KXT(\d+)\uE001/g, (_m, idx) => tokens[Number(idx)] || '');
   };
-  const releaseText = value => {
-    const text = String(value ?? '').replace(/\r\n?/g, '\n');
-    if (!text.includes('\n')) return releaseInline(text);
-    const out = [];
-    let para = [], quote = [];
-    const flushPara = () => { if (para.length) { out.push(`<p>${releaseInline(para.join(' '))}</p>`); para = []; } };
-    const flushQuote = () => { if (quote.length) { out.push(`<blockquote class="rel-quote">${releaseBlock(quote)}</blockquote>`); quote = []; } };
-    for (const raw of text.split('\n')) {
-      const q = /^\s*>\s?(.*)$/.exec(raw);
-      if (q) { flushPara(); quote.push(q[1]); continue; }
-      flushQuote();
-      if (!raw.trim()) { flushPara(); continue; }
-      para.push(raw.trim());
+  const splitRelTableCells = rawLine => {
+    const trimmed = rawLine.trim();
+    if (!trimmed.includes('|')) return null;
+    const cells = [];
+    let cur = '', inCode = false;
+    for (let i = 0; i < trimmed.length; i++) {
+      const ch = trimmed[i];
+      if (ch === '\\' && trimmed[i + 1] === '|') { cur += '|'; i++; continue; }
+      if (ch === '`') { inCode = !inCode; cur += ch; continue; }
+      if (ch === '|' && !inCode) { cells.push(cur.trim()); cur = ''; continue; }
+      cur += ch;
     }
-    flushPara(); flushQuote();
+    cells.push(cur.trim());
+    if (trimmed.startsWith('|')) cells.shift();
+    if (trimmed.endsWith('|') && !trimmed.endsWith('\\|')) cells.pop();
+    return cells.length >= 2 ? cells : null;
+  };
+  const parseRelTableAlign = (rawLine, cols) => {
+    const cells = splitRelTableCells(rawLine);
+    if (!cells || cells.length !== cols) return null;
+    const aligns = [];
+    for (const c of cells) {
+      if (!/^:?-{2,}:?$/.test(c)) return null;
+      aligns.push(c.startsWith(':') && c.endsWith(':') ? 'center' : c.endsWith(':') ? 'right' : 'left');
+    }
+    return aligns;
+  };
+  const REL_BLOCK_RE = /^(?: {0,3}(?:#{1,4}\s+|>\s?|```|\|.+\||[-*+]\s+|\d+\.\s+|(?:-\s*){3,}$))/;
+  const releaseText = (value, depth = 0) => {
+    const text = String(value ?? '').replace(/\r\n?/g, '\n').trim();
+    if (!text) return '';
+    if (!text.includes('\n') && !REL_BLOCK_RE.test(text)) return releaseInline(text);
+    const lines = text.split('\n');
+    const out = [], listStack = [];
+    let inFence = false, fenceLines = [], quote = [], para = [];
+    const flushPara = () => { if (para.length) { out.push(`<p>${para.map(releaseInline).join('<br>')}</p>`); para = []; } };
+    const flushQuote = () => {
+      if (!quote.length) return;
+      const inner = quote.join('\n');
+      out.push(`<blockquote class="rel-quote">${depth < 3 ? releaseText(inner, depth + 1) : releaseInline(inner)}</blockquote>`);
+      quote = [];
+    };
+    const closeTopList = () => { const top = listStack.pop(); if (!top) return; if (top.liOpen) out.push('</li>'); out.push(`</${top.tag}>`); };
+    const closeDeeperLists = indent => { while (listStack.length && listStack[listStack.length - 1].indent > indent) closeTopList(); };
+    const closeAllLists = () => { while (listStack.length) closeTopList(); };
+
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i], trimmedRight = raw.replace(/\s+$/, '');
+      if (/^ {0,3}```/.test(trimmedRight)) {
+        flushPara(); flushQuote(); closeAllLists();
+        if (!inFence) { inFence = true; fenceLines = []; }
+        else { out.push(`<pre class="rel-pre"><code>${esc(fenceLines.join('\n'))}</code></pre>`); inFence = false; fenceLines = []; }
+        continue;
+      }
+      if (inFence) { fenceLines.push(raw); continue; }
+      if (!trimmedRight.trim()) { flushPara(); flushQuote(); closeAllLists(); continue; }
+      if (/^ {0,3}(?:-\s*){3,}$/.test(trimmedRight)) { flushPara(); flushQuote(); closeAllLists(); out.push('<hr class="rel-hr">'); continue; }
+      const h = /^ {0,3}(#{1,4})\s+(.+?)\s*#*$/.exec(trimmedRight);
+      if (h) { flushPara(); flushQuote(); closeAllLists(); out.push(`<h4 class="rel-subh">${releaseInline(h[2])}</h4>`); continue; }
+      const q = /^ {0,3}>\s?(.*)$/.exec(trimmedRight);
+      if (q) { flushPara(); closeAllLists(); quote.push(q[1]); continue; }
+      flushQuote();
+      if (i + 1 < lines.length && trimmedRight.includes('|')) {
+        const headers = splitRelTableCells(trimmedRight);
+        const aligns = headers ? parseRelTableAlign(lines[i + 1], headers.length) : null;
+        if (headers && aligns) {
+          flushPara(); closeAllLists();
+          const rows = [];
+          i += 2;
+          while (i < lines.length) {
+            const rl = lines[i].replace(/\s+$/, '');
+            if (!rl.trim() || /^ {0,3}(?:>|```|#{1,4}\s+|[-*+]\s+|\d+\.\s+)/.test(rl)) { i--; break; }
+            const cells = splitRelTableCells(rl);
+            if (!cells) { i--; break; }
+            rows.push(cells);
+            i++;
+          }
+          const attr = idx => aligns[idx] && aligns[idx] !== 'left' ? ` style="text-align:${aligns[idx]}"` : '';
+          out.push(`<div class="rel-table-wrap"><table class="rel-table"><thead><tr>${headers.map((c, idx) => `<th${attr(idx)}>${releaseInline(c)}</th>`).join('')}</tr></thead>${rows.length ? `<tbody>${rows.map(r => `<tr>${headers.map((_h, idx) => `<td${attr(idx)}>${releaseInline(r[idx] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody>` : ''}</table></div>`);
+          continue;
+        }
+      }
+      const lm = /^(\s*)([-*+]|\d+\.)\s+(.*)$/.exec(trimmedRight);
+      if (lm) {
+        flushPara();
+        const indent = lm[1].replace(/\t/g, '  ').length;
+        const tag = /\d+\./.test(lm[2]) ? 'ol' : 'ul';
+        const body = releaseInline(lm[3]);
+        closeDeeperLists(indent);
+        const cur = listStack[listStack.length - 1];
+        if (!cur || indent > cur.indent) { out.push(`<${tag} class="rel-list"><li>${body}`); listStack.push({ tag, indent, liOpen: true }); }
+        else if (cur.tag !== tag) { closeTopList(); out.push(`<${tag} class="rel-list"><li>${body}`); listStack.push({ tag, indent, liOpen: true }); }
+        else { if (cur.liOpen) out.push('</li>'); out.push(`<li>${body}`); cur.liOpen = true; }
+        continue;
+      }
+      if (listStack.length && /^\s{2,}\S/.test(raw)) { out.push(`<br>${releaseInline(trimmedRight.trim())}`); continue; }
+      closeAllLists();
+      para.push(trimmedRight.trim());
+    }
+    if (inFence) out.push(`<pre class="rel-pre"><code>${esc(fenceLines.join('\n'))}</code></pre>`);
+    flushPara(); flushQuote(); closeAllLists();
     return out.join('');
   };
   const beijing = ms => new Date(ms + 8 * 3_600_000).toISOString();
